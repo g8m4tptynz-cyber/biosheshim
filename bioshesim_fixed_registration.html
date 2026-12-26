@@ -1,0 +1,2724 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bioшешім</title>
+<meta name="claude:search" content="bioшешім – 9-сынып биологиясының 12-бөліміне (тұқымқуалаушылық пен өзгергіштік заңдылықтары, §33–§43) арналған қазақ тіліндегі интерактивті оқу сайты. Әр параграфта теория, оқулық есептері, қосымша генетикалық жаттығулар және YouTube видеосабақ сілтемесі бар. Оқушы жауабын генетикалық белгілермен жазады немесе дәптер суретін жүктейді; екі әрекеттен кейін 10 қадамдық «Шешім паспорты» түріндегі толық шығару жолы ашылады. Мектеп дәптері стиліндегі генетика тренажері.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: дос мұғалімдей – анық, қысқа, жігерлендіретін
+   IDEA: оқушы дәптері – тор сызықты бет, жиегінде бұршақ бүршігі
+   PICTURE: бұршақ қауашағы мен Пеннет торы – тақырыптың белгісі
+   COLOUR+TYPE: бұршақ жасылы, бұршақ сарысы, сия көгі; PT Serif тақырып, PT Sans мәтін
+   LAYOUT: сол жақта параграфтар мәзірі, оң жақта дәптер беті; телефонда мәзір көлденең */
+:root{color-scheme:light;--bg:#eef1e6;--paper:#fffef8;--ink:#1b2a1f;--mute:#5b6b5e;--line:#d9e2f0;--green:#2e6b34;--deep:#1f4a27;--accent:#e3a917;--blue:#2a4fa8;--red:#b3372b;--ok:#e7f4e3;--warnbg:#fff4d6;--k1:#fff3c4;--k2:#fde6c8;--k3:#e1f1d6;--k4:#fde0e6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121a14;--paper:#1a241c;--ink:#e8efe4;--mute:#a9b8ab;--line:#2a3a2e;--green:#7fc286;--deep:#0d1a10;--accent:#f2c443;--blue:#8fb0ff;--red:#ff8a7c;--ok:#183a20;--warnbg:#3a3014;--k1:#3a3212;--k2:#3a2a14;--k3:#1d3420;--k4:#3a1d24}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121a14;--paper:#1a241c;--ink:#e8efe4;--mute:#a9b8ab;--line:#2a3a2e;--green:#7fc286;--deep:#0d1a10;--accent:#f2c443;--blue:#8fb0ff;--red:#ff8a7c;--ok:#183a20;--warnbg:#3a3014;--k1:#3a3212;--k2:#3a2a14;--k3:#1d3420;--k4:#3a1d24}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "PT Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"PT Serif",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+sup{font-size:.7em}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;var h=c.closest('table').rows[0].cells[i];c.dataset.l=h?h.textContent:''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.top{background:var(--deep);color:#f4f7ee;padding:clamp(22px,3.5vw,40px) max(4vw,16px);position:relative;overflow:hidden}
+.top .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.logo{font:700 clamp(40px,7vw,64px)/1 "PT Serif",serif;letter-spacing:-.01em}
+.logo b{color:var(--accent);font-weight:700}
+.sub{margin:10px 0 0;font-size:18px;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{border:1px solid #ffffff40;border-radius:99px;padding:4px 12px;font-size:14px}
+.pod{width:clamp(150px,24vw,290px);height:auto}
+@media(max-width:600px){.top .in{grid-template-columns:1fr}.pod{width:200px;justify-self:center;order:-1}}
+</style>
+<header class="top"><div class="in"><div><div class="logo">bio<b>шешім</b></div><p class="sub">9-сынып Биология • 12-бөлім: Тұқымқуалаушылық</p><div class="chips"><span>Асанов, Соловьева, Ибраимова – «Атамұра», 2019</span><span>§33–§43</span><span>10 қадамдық «БиоШешім» алгоритмі</span></div></div>
+<svg class="pod" viewBox="0 0 300 170" role="img" aria-label="Бұршақ қауашағы және Пеннет торы">
+<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcf6b"/><stop offset="1" stop-color="#3f8a3a"/></linearGradient><radialGradient id="py" cx=".35" cy=".35"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#e3a917"/></radialGradient><radialGradient id="pgr" cx=".35" cy=".35"><stop offset="0" stop-color="#d4f0b0"/><stop offset="1" stop-color="#4f9a3c"/></radialGradient></defs>
+<g transform="translate(14 20) rotate(-8 140 60)"><path d="M8 70 C40 10 220 0 262 40 C230 92 60 112 8 70Z" fill="url(#pg)"/><path d="M8 70 C60 58 200 50 262 40" stroke="#2c6a2a" stroke-width="3" fill="none"/>
+<circle cx="62" cy="66" r="17" fill="url(#py)"/><circle cx="104" cy="60" r="18" fill="url(#py)"/><circle cx="148" cy="55" r="18" fill="url(#py)"/><circle cx="192" cy="50" r="17" fill="url(#pgr)"/><path d="M262 40 q14 -6 22 -22" stroke="#3f8a3a" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(176 104)" font-family="PT Sans" font-size="14" font-weight="700"><rect width="112" height="56" rx="6" fill="#fffef8"/><path d="M56 0V56M0 28H112" stroke="#9fb4d8"/><text x="28" y="19" text-anchor="middle" fill="#1b2a1f">AA</text><text x="84" y="19" text-anchor="middle" fill="#1b2a1f">Aa</text><text x="28" y="47" text-anchor="middle" fill="#1b2a1f">Aa</text><text x="84" y="47" text-anchor="middle" fill="#2e6b34">aa</text></g>
+</svg></div></header>
+<style>
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;padding:28px max(4vw,16px) 60px}
+#nav{display:flex;flex-direction:column;gap:6px;position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}
+.nv{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:start;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.3}
+.nv:hover{background:var(--paper)}.nv.on{background:var(--paper);box-shadow:inset 4px 0 0 var(--green)}
+.pn{font-weight:700;color:var(--green)}.pr{font-size:13px;color:var(--mute);white-space:nowrap}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}#nav{position:static;flex-direction:row;overflow-x:auto;max-height:none;scroll-snap-type:x mandatory;padding-bottom:6px}.nv{flex:none;width:220px;scroll-snap-align:start;background:var(--paper)}}
+#main{background:var(--paper);border-radius:16px;padding:clamp(18px,3vw,36px);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px;box-shadow:0 1px 0 #0000000d,0 10px 30px -18px #1f4a2760}
+.ptitle{display:flex;gap:14px;align-items:baseline;margin-bottom:18px}
+.pnum{font:700 22px "PT Serif",serif;color:var(--paper);background:var(--green);border-radius:8px;padding:4px 10px;flex:none}
+.ptitle h2{font-size:clamp(24px,3vw,34px)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--green);margin-bottom:20px}
+.tab{padding:10px 16px;min-height:44px;display:flex;align-items:center;border-radius:10px 10px 0 0;color:var(--ink);text-decoration:none;font-weight:700;background:var(--bg)}
+.tab.on{background:var(--green);color:var(--paper)}
+.tab:focus-visible,.btn:focus-visible,.sym:focus-visible,.mode:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tbody{background:var(--paper)}
+.theory{max-width:76ch}.theory h4{font-size:20px;margin:22px 0 6px;color:var(--green)}
+.theory p,.theory ul{margin:8px 0}
+.scheme{font:700 17px/1.7 "PT Sans",sans-serif;background:var(--bg);border-left:4px solid var(--accent);border-radius:8px;padding:10px 16px;margin:12px 0;white-space:normal}
+.terms{color:var(--mute);font-size:15px;border-top:1px dashed var(--line);padding-top:10px;margin-top:18px}
+table.mini,table.pun,table.cmp{border-collapse:collapse;margin:10px 0;background:var(--paper)}
+.mini th,.mini td,.cmp th,.cmp td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.mini th,.cmp th{background:var(--bg)}
+.pun th,.pun td{border:2px solid var(--ink);padding:6px 8px;text-align:center;min-width:72px}
+.pun th{background:var(--bg)}
+.pun td b{display:block;font-size:17px}.pun td small{display:block;font-size:13px;color:var(--mute);line-height:1.2}
+.pun td.k-d,.pun td.k-dd,.pun td.k-Fd,.pun td.k-Md,.pun td.k-II{background:var(--k1)}
+.pun td.k-dr{background:var(--k2)}.pun td.k-rd{background:var(--k3)}.pun td.k-hd,.pun td.k-hr{background:var(--k4)}
+.pun td.k-h,.pun td.k-Fh{background:var(--k4)}
+.pun td.dead{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--line) 6px 8px);color:var(--mute)}
+.alg{columns:2;gap:24px}@media(max-width:600px){.alg{columns:1}}
+.lead{color:var(--mute);margin:0 0 14px}
+.info{background:var(--warnbg);border-radius:12px;padding:14px 18px;margin-bottom:16px}
+</style>
+<div id="stbar" class="stbar" aria-live="polite" hidden></div>
+<div class="wrap"><nav id="nav" aria-label="12-бөлім параграфтары"></nav><main id="main" aria-live="polite"><p id="loading">Жүктелуде… Егер бұл жазу кетпесе, файлды Chrome немесе Safari браузерінде ашыңыз (мессенджердің ішкі көрсеткішінде сайт жұмыс істемейді).</p><noscript><p><b>Сайт жұмыс істеуі үшін JavaScript қосулы болуы керек.</b> Файлды Chrome, Safari, Edge немесе Firefox браузерінде ашыңыз.</p></noscript></main></div>
+<style>
+.card{border:2px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 18px;background:var(--paper)}
+.card.ok{border-color:var(--green)}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.num{font-weight:700;color:var(--green)}
+.cnt{font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.q{margin:8px 0 12px;font-size:17px}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.mode{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--green);background:transparent;color:var(--green);font:700 15px "PT Sans",sans-serif;cursor:pointer}
+.mode.on{background:var(--green);color:var(--paper)}
+.syms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.sym{min-width:44px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 17px "PT Sans",sans-serif;cursor:pointer}
+.sym:active{background:var(--accent)}
+.photo{margin-bottom:10px}
+.up{display:inline-flex;flex-direction:column;gap:6px;font-weight:700}
+.up input{font-size:15px}
+.pv img{max-width:100%;max-height:340px;border-radius:10px;margin-top:8px;border:1px solid var(--line)}
+.note{font-size:14px;color:var(--mute)}
+.fields{display:grid;gap:10px}
+.fl{display:grid;gap:4px}.fl span{font-size:15px;font-weight:700}
+.fl input{font:16px "PT Sans",sans-serif;padding:10px 12px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.fl input:disabled{opacity:.75}
+.chq{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0}
+.chq legend{font-weight:700;font-size:15px;padding:0 4px}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 0;min-height:36px}
+.opt input{width:20px;height:20px;margin-top:2px;flex:none}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;font:700 16px "PT Sans",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.main{background:var(--accent);color:#1b2a1f;border:0}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;color:var(--blue);font:700 16px "PT Sans",sans-serif;text-decoration:underline;cursor:pointer;padding:6px 0;min-height:44px}
+.fb p{margin:10px 0 0}.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+.warn,.warn1{background:var(--warnbg);border-radius:10px;padding:8px 14px;margin-top:10px}.warn p{margin:4px 0}
+.sol{margin-top:14px;border-top:2px dashed var(--green);padding-top:12px}
+.sol h4{font-size:19px;color:var(--green);margin-bottom:6px}
+.pass{padding-left:0;list-style:none;margin:0;counter-reset:none}
+.pass>li{padding:10px 12px;border-left:4px solid var(--green);background:var(--bg);border-radius:0 10px 10px 0;margin:8px 0}
+.pass ul{margin:6px 0 0;padding-left:20px}
+.cmp td:last-child{font-weight:700;text-align:center}
+.video{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:start;max-width:720px}
+.video h3{font-size:22px;margin-bottom:6px}.yt{width:120px}
+@media(max-width:600px){.video{grid-template-columns:1fr}}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+@media(max-width:600px){.wrap{padding:16px 8px 40px;gap:14px}#main{padding:14px 12px;border-radius:12px}.card{padding:12px}.tab{padding:8px 12px;font-size:15px}.pass>li{padding:8px}.ptitle{gap:10px}}
+
+/* --- ойын көріністері --- */
+.org{width:100%;height:auto;display:block}
+.parents{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--bg);border-radius:14px;padding:10px 12px;margin:0 0 12px;position:relative}
+.ptag{position:absolute;top:8px;left:12px;font-size:13px;font-weight:700;color:var(--green)}
+.pa{margin:18px 0 0;width:92px;text-align:center;animation:bob 2.4s ease-in-out infinite}
+.pa1{animation-delay:.6s}
+.pa figcaption{font-size:13px;line-height:1.2;margin-top:2px}
+.heart{font:700 30px "PT Sans",sans-serif;color:var(--red);animation:pulse 1.2s ease-in-out infinite}
+.q-off{margin-left:auto;width:56px;height:56px;border-radius:50%;border:3px dashed var(--green);display:grid;place-items:center;font:700 28px "PT Serif",serif;color:var(--green)}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.scene{background:linear-gradient(180deg,#bfe3f7 0%,#e9f6e1 62%,#cfe7b5 100%);border-radius:16px;padding:12px;margin:0 0 14px;color:#1b2a1f;overflow:hidden}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 18px "PT Serif",serif}
+.shead .link{color:#1f4a27}
+.stage{padding:6px 0 10px}
+.stage+.stage{border-top:2px dashed #2e6b3466;margin-top:8px}
+.srow{display:flex;justify-content:center;align-items:center;gap:clamp(10px,4vw,40px)}
+.sp{margin:0;width:clamp(86px,18vw,120px);text-align:center;animation:inL .7s ease-out both}
+.sp1{animation-name:inR}
+.sp figcaption,.kid figcaption{display:grid;font-size:13px;line-height:1.2}
+.sp figcaption b,.kid figcaption b{font-size:15px}
+.sx{font:700 34px "PT Sans",sans-serif;color:#b3372b;animation:pop .5s ease-out both}
+.grow{display:flex;justify-content:center;align-items:center;gap:14px;margin:8px 0}
+.gams{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.gl{font-weight:700;color:#5b6b5e}
+.gam{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 6px;border-radius:50%;background:#fffef8;border:2px solid #2a4fa8;font-weight:700;animation:fall .6s ease-out both}
+.g1 .gam{border-color:#b3372b}
+.krow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:600px;margin:4px auto 0}.krow .kid{width:88px}
+.kid{margin:0;text-align:center;background:#fffef8cc;border-radius:12px;padding:4px;animation:hatch .5s cubic-bezier(.3,1.6,.5,1) both}
+.kid.dead{opacity:.55}
+.ghostx{font-size:40px;line-height:80px;color:#888}
+.banner{margin:10px auto 0;max-width:560px;text-align:center;border-radius:12px;padding:8px 12px;font-size:16px;animation:rise .6s ease-out both}
+.banner.uni{background:#fff3c4}.banner.split{background:#fde0e6}
+.snext{text-align:center;font-weight:700;margin-top:8px;animation:rise .5s ease-out both}
+@keyframes inL{from{opacity:0;transform:translateX(-60px) rotate(-8deg)}}
+@keyframes inR{from{opacity:0;transform:translateX(60px) rotate(8deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.2)}}
+@keyframes fall{from{opacity:0;transform:translateY(-40px) scale(.4)}}
+@keyframes hatch{from{opacity:0;transform:translateY(-24px) scale(.2)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.mut{display:flex;align-items:center;gap:12px;background:#2b1630;color:#ffe9f4;border-radius:14px;padding:10px 14px;margin-top:10px;overflow:hidden}
+.mfig{width:74px;flex:none;animation:glitch 1.1s steps(2) infinite}
+.lv2 .mfig{animation-duration:.6s}
+.dna{width:34px;height:60px;flex:none;animation:twist 1.4s ease-in-out infinite}
+.mtxt{display:grid}.mtxt b{font:700 20px "PT Serif",serif;color:#ff8ac0}
+@keyframes glitch{0%{transform:translate(0) skewX(0);filter:hue-rotate(0)}25%{transform:translate(-3px,1px) skewX(-8deg);filter:hue-rotate(120deg) saturate(2)}50%{transform:translate(3px,-2px) scale(1.08,.9);filter:hue-rotate(240deg)}75%{transform:translate(-2px,2px) skewX(6deg);filter:invert(.2) hue-rotate(60deg)}}
+@keyframes twist{50%{transform:scaleX(-1) rotate(8deg)}}
+.win{position:relative;margin-top:8px;min-height:20px}
+.win i{position:absolute;top:-6px;left:calc(var(--i)*10% + 2%);width:8px;height:14px;border-radius:2px;background:hsl(calc(var(--i)*36),80%,55%);animation:conf 1.4s ease-in both;animation-delay:calc(var(--i)*.05s)}
+.wrow{display:flex;gap:8px;flex-wrap:wrap}
+.wk{width:64px;animation:hatch .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes conf{from{opacity:1;transform:translateY(-10px) rotate(0)}to{opacity:0;transform:translateY(70px) rotate(300deg)}}
+@media(max-width:600px){.pa{width:74px}.q-off{width:44px;height:44px;font-size:22px}.krow .kid{width:calc(25% - 5px)}.kid figcaption span{font-size:11px}}
+
+
+/* --- ойын раундтары --- */
+.round{background:var(--bg);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.round h5{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:700 17px "PT Sans",sans-serif}
+.rn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--green);color:var(--paper);display:grid;place-items:center;font-size:16px}
+.rhint{margin:-4px 0 8px;font-size:14px;color:var(--mute)}
+.pcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pcols.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pcol{background:var(--paper);border-radius:12px;padding:10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ppic{width:86px;animation:bob 2.4s ease-in-out infinite}
+.pt{font-size:14px;font-weight:700;line-height:1.2}
+.slot{min-width:96px;min-height:44px;border:3px dashed var(--line);border-radius:12px;display:grid;place-items:center;font:700 20px "PT Sans",sans-serif;color:var(--mute);padding:2px 10px}
+.slot.full{border-style:solid;border-color:var(--green);color:var(--ink);background:var(--k1);animation:pop .35s ease-out both}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tiles.col{flex-direction:column;align-items:stretch}
+.tile{min-width:48px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:700 17px "PT Sans",sans-serif;cursor:pointer;transition:transform .15s}
+.tile:hover:not(:disabled){transform:translateY(-2px);border-color:var(--green)}
+.tile.on{background:var(--green);border-color:var(--green);color:var(--paper);transform:scale(1.06)}
+.tile.gt{border-radius:50%;min-width:52px;height:52px;padding:0 6px}
+.tile.wide{text-align:left;font-weight:400;font-size:16px;line-height:1.35;padding:10px 12px}
+.tile.wide.on{font-weight:700}
+.tile:disabled{cursor:default;opacity:.75}
+.tile:focus-visible,.offc:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.gcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.gcol{background:var(--paper);border-radius:12px;padding:10px;text-align:center;display:grid;gap:8px}
+.offs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.offc{background:var(--paper);border:3px solid var(--line);border-radius:14px;padding:10px 8px;cursor:pointer;color:var(--ink);font:inherit;display:grid;gap:6px;text-align:center;transition:transform .15s}
+.offc:hover:not(:disabled){transform:translateY(-2px);border-color:var(--green)}
+.offc.on{border-color:var(--green);box-shadow:0 0 0 3px var(--k3);background:var(--k3)}
+.offc:disabled{cursor:default}
+.offp{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px}
+.offp i{font-style:normal;font-weight:700;color:var(--mute)}
+.og{display:grid;justify-items:center;width:64px}
+.og b{font-size:20px;line-height:1}
+.og .org{width:48px}
+.og small{font-size:12px;line-height:1.15}
+.offg{font-size:13px;color:var(--mute)}
+.qq{margin:0 0 10px}.ql{font-weight:700;margin:0 0 6px}
+@media(max-width:600px){.pcols.three{grid-template-columns:repeat(2,minmax(0,1fr))}.pcols.three .pcol:last-child{grid-column:1/-1}.offs{grid-template-columns:1fr}.ppic{width:70px}.round{padding:10px}}
+
+
+/* --- журнал --- */
+.stbar{max-width:1240px;margin:16px auto 0;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--paper);border-radius:12px;width:calc(100% - 2*max(4vw,16px))}
+.stbar[hidden]{display:none}
+.stbar .qn{font-size:14px;color:var(--mute)}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.mbox{background:var(--paper);color:var(--ink);border-radius:16px;padding:20px;width:100%;max-width:420px;display:grid;gap:10px;box-shadow:0 20px 50px #0006}
+.mbox h3{font-size:24px}.mbox p{margin:0;color:var(--mute)}
+.tpanel{background:var(--bg);border-radius:14px;padding:14px;margin:0 0 14px}
+.tpanel summary{cursor:pointer;min-height:32px}
+.steps{padding-left:20px}.steps li{margin:6px 0}
+.jt td{vertical-align:middle}
+.bar{display:inline-block;width:70px;height:10px;border-radius:5px;background:var(--line);vertical-align:middle;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.nv.tlink{margin-top:8px;border-top:1px dashed var(--line);border-radius:0 0 10px 10px}
+@media(max-width:600px){.stbar{width:calc(100% - 16px);margin-top:10px}}
+
+
+/* --- кіру беті және мұғалім --- */
+body.land .wrap{grid-template-columns:1fr}body.land #nav{display:none}
+.landing{text-align:center}.landing h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+.lcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:left;max-width:860px;margin:10px auto 0}
+.lcard{background:var(--bg);border-radius:18px;padding:20px;display:grid;gap:10px;align-content:start;border:3px solid transparent}
+.lcard:focus-within{border-color:var(--green)}
+.lcard.tc{background:var(--k1)}
+.lcard h3{font-size:26px}.lcard p{margin:0}
+.lic{width:90px;animation:bob 2.4s ease-in-out infinite}
+.stbar .who{background:var(--green);color:var(--paper);border-radius:99px;padding:3px 12px;font-weight:700;font-size:14px}
+.stbar .who.t{background:var(--blue)}
+.stbar .tl{color:var(--ink);font-weight:700;text-decoration:none;padding:6px 8px;border-radius:8px;min-height:36px;display:inline-flex;align-items:center}
+.stbar .tl.on{background:var(--bg);box-shadow:inset 0 -3px 0 var(--blue)}
+.tbar{display:grid;grid-template-columns:minmax(150px,200px) minmax(180px,1fr) auto auto;gap:10px;align-items:end;margin-bottom:6px}@media(max-width:700px){.tbar{grid-template-columns:1fr 1fr}.tbar .grow{grid-column:1/-1;order:-1}}.tbar .grow{flex:1;min-width:180px}
+.tbar select{font:16px "PT Sans",sans-serif;padding:10px 12px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 14px}
+.stats div{background:var(--bg);border-radius:12px;padding:12px;display:grid}
+.stats b{font:700 30px "PT Serif",serif;color:var(--green)}.stats b.sm{font-size:17px;font-family:"PT Sans",sans-serif;color:var(--red)}
+.stats span{font-size:14px;color:var(--mute)}
+.gr{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;font-weight:700;color:#fff}
+.gr.g5{background:#2e6b34}.gr.g4{background:#5c9a3a}.gr.g3{background:#d39b12}.gr.g2{background:#b3372b}
+.jt tr.det>td{background:var(--bg)}
+.okc{color:var(--green);font-weight:700}.badc{color:var(--red);font-weight:700}
+@media(max-width:700px){.lcards{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--mute);font-size:14px}
+</style>
+<footer>Сайт мазмұны: Н.Г. Асанов, А.Р. Соловьева, Б.Т. Ибраимова. Биология: 9-сыныпқа арналған оқулық. – Алматы: Атамұра, 2019 (12-бөлім, 146–191-беттер). Есептерді шығару «БиоШешім» авторлық әдістемесінің 10 қадамдық алгоритміне сүйенеді. Есеп нәтижелері оқушының аты-жөнімен мұғалім журналына жіберіледі.</footer>
+<script>
+window.onerror=function(m){var x=document.getElementById('main');if(x&&document.getElementById('loading'))x.innerHTML='<p><b>Сайт бұл браузерде іске қосылмады.</b> Файлды Chrome немесе Safari браузерінің жаңа нұсқасында ашып көріңіз.</p><p style="color:#888;font-size:13px">'+String(m).replace(/</g,'&lt;')+'</p>';};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Supabase public configuration. Fill these two values from Project Settings → API.
+const SUPABASE_URL = 'https://vnwxbvgcyelhuazduzoc.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_N9D4rXvZt25Os0JUvDVjIA_jNoUC_m1';
+const sb = (window.supabase && SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && !SUPABASE_ANON_KEY.includes('PASTE_'))
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+</script>
+<script>
+var __defProp = Object.defineProperty;
+var __defProps = Object.defineProperties;
+var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
+var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __propIsEnum = Object.prototype.propertyIsEnumerable;
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (__hasOwnProp.call(b, prop))
+      __defNormalProp(a, prop, b[prop]);
+  if (__getOwnPropSymbols)
+    for (var prop of __getOwnPropSymbols(b)) {
+      if (__propIsEnum.call(b, prop))
+        __defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
+const SUPMAP = { "ᴬ": "A", "ᵃ": "a", "ᴮ": "B", "ᵇ": "b", "ᴴ": "H", "ʰ": "h", "ᴰ": "D", "ᵈ": "d" };
+function tr(s, kind) {
+  const m = { "А": "A", "а": "a", "В": "B", "в": "b", "Х": "X", "х": "X", "x": "X", "У": "Y", "у": "Y", "y": "Y", "Н": "H", "н": "h", "Д": "D", "д": "d", "І": "I", "і": "i", "Ғ": "F" };
+  if (kind === "blood") {
+    m["О"] = "0";
+    m["о"] = "0";
+    m["O"] = "0";
+    m["o"] = "0";
+  }
+  let o = "";
+  for (const ch of String(s)) {
+    o += SUPMAP[ch] || m[ch] || ch;
+  }
+  return o.replace(/\^/g, "");
+}
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const isUp = (c) => c !== c.toLowerCase();
+function tokX(str, P) {
+  return P.kind === "sex" ? str.match(/X|Y/g) : str.match(/X[A-Za-z]?|Y/g);
+}
+function splitGeno(str, P) {
+  if (P.kind === "g") {
+    const r = [];
+    for (let i = 0; i < str.length; i += 2) r.push([str[i], str[i + 1]]);
+    return r;
+  }
+  if (P.kind === "blood") return [[str[0], str[1]]];
+  return [tokX(str, P)];
+}
+function canonPair(pair, P) {
+  const p = pair.slice();
+  if (P.kind === "g") p.sort((x, y) => isUp(y) - isUp(x) || x.localeCompare(y));
+  else if (P.kind === "blood") {
+    const o = "AB0";
+    p.sort((x, y) => o.indexOf(x) - o.indexOf(y));
+  } else {
+    p.sort((x, y) => {
+      if (x === "Y") return 1;
+      if (y === "Y") return -1;
+      return isUp(y[1] || "") - isUp(x[1] || "");
+    });
+  }
+  return p.join("");
+}
+function canonGeno(pairs, P) {
+  return pairs.map((p) => canonPair(p, P)).join("");
+}
+function gametesOf(str, P) {
+  const pairs = splitGeno(str, P);
+  let res = [""];
+  for (const pr of pairs) {
+    const u = [...new Set(pr)];
+    if (P.kind === "g") u.sort((x, y) => isUp(y) - isUp(x));
+    const n = [];
+    for (const r of res) for (const a of u) n.push(r + a);
+    res = n;
+  }
+  if (P.kind === "g") return res;
+  return res.map((r) => r);
+}
+function gamToAlleles(g, P) {
+  if (P.kind === "g") return g.split("");
+  if (P.kind === "blood") return [g];
+  return [g];
+}
+function zyg(gf, gm, P) {
+  const a = gamToAlleles(gf, P), b = gamToAlleles(gm, P);
+  if (P.kind === "g") return canonGeno(a.map((x, i) => [x, b[i]]), P);
+  return canonPair([a[0], b[0]], P);
+}
+function words(s) {
+  return s.split("|");
+}
+function phenoOf(geno, P) {
+  if (P.kind === "blood") {
+    const A = geno.includes("A"), B = geno.includes("B");
+    const v = A && B ? "IV" : A ? "II" : B ? "III" : "I";
+    return { key: v, name: v + " топ" };
+  }
+  if (P.kind === "g") {
+    const pairs = splitGeno(geno, P);
+    const keys = [], names = [];
+    pairs.forEach((pr, i) => {
+      const G2 = P.genes[i];
+      const u2 = pr.filter(isUp).length;
+      let k2 = u2 === 0 ? "r" : u2 === 2 || !G2.h ? "d" : "h";
+      if (G2.h && u2 === 2) k2 = "d";
+      keys.push(k2);
+      names.push(words(G2[k2])[0]);
+    });
+    return { key: keys.join("|"), name: names.join(" ") };
+  }
+  const t = tokX(geno, P);
+  const male = t.includes("Y");
+  const sex = male ? "M" : "F";
+  const sexName = male ? "ұл" : "қыз";
+  if (P.kind === "sex") return { key: sex, name: sexName };
+  const G = P.genes[0];
+  const al = t.filter((x) => x !== "Y").map((x) => x[1]);
+  const u = al.filter(isUp).length;
+  let k = u === 0 ? "r" : "d";
+  if (!male && G.h && u === 1) k = "h";
+  const sx = P.sexWords ? P.sexWords[sex] : sexName;
+  return { key: sex + "|" + k, name: words(G[k])[0] + " " + sx };
+}
+function cross(f, m, P) {
+  const gf = gametesOf(f, P), gm = gametesOf(m, P);
+  const grid = gf.map((a) => gm.map((b) => zyg(a, b, P)));
+  const counts = {};
+  let total = 0;
+  const dead = {};
+  for (const row of grid) for (const g of row) {
+    if (P.lethal && P.lethal.includes(g)) {
+      dead[g] = (dead[g] || 0) + 1;
+      continue;
+    }
+    counts[g] = (counts[g] || 0) + 1;
+    total++;
+  }
+  const ph = {};
+  const phName = {};
+  for (const g in counts) {
+    const p = phenoOf(g, P);
+    ph[p.key] = (ph[p.key] || 0) + counts[g];
+    phName[p.key] = p.name;
+  }
+  return { gf, gm, grid, counts, total, ph, phName, dead };
+}
+function gcd(a, b) {
+  return b ? gcd(b, a % b) : a;
+}
+function genoOrder(a, b, P) {
+  if (P.kind === "g") {
+    const ua = [...a].filter(isUp).length, ub = [...b].filter(isUp).length;
+    return ub - ua || a.localeCompare(b);
+  }
+  return a.localeCompare(b);
+}
+function phOrder(keys) {
+  const o = (k) => k.split("|").map((x) => ({ d: 0, h: 1, r: 2, F: 0, M: 1, I: 0, II: 1, III: 2, IV: 3 })[x] !== void 0 ? { d: 0, h: 1, r: 2, F: 0, M: 1, I: 0, II: 1, III: 2, IV: 3 }[x] : 5).join("");
+  return keys.sort((a, b) => o(a).localeCompare(o(b)));
+}
+function fmtPct(x) {
+  let s = (Math.round(x * 10) / 10).toString().replace(".", ",");
+  return s + "%";
+}
+function ratio(map, keysSorted, label) {
+  const vals = keysSorted.map((k) => map[k]);
+  const g = vals.reduce((a, b) => gcd(a, b));
+  const tot = vals.reduce((a, b) => a + b, 0);
+  return { nums: vals.map((v) => v / g), parts: keysSorted.map((k, i) => ({ k, n: vals[i] / g, pct: fmtPct(vals[i] / tot * 100), label: label(k) })) };
+}
+function solveP(P) {
+  const r = {};
+  if (P.f2) {
+    r.c1 = cross(P.P[0], P.P[1], P);
+    const f1 = Object.keys(r.c1.counts);
+    r.f1 = f1;
+    r.c2 = cross(f1[0], f1[0], P);
+    r.main = r.c2;
+    r.gParents = [f1[0], f1[0]];
+  } else {
+    r.c1 = cross(P.P[0], P.P[1], P);
+    r.main = r.c1;
+    r.gParents = P.P;
+  }
+  const c = r.main;
+  r.gk = Object.keys(c.counts).sort((a, b) => genoOrder(a, b, P));
+  r.pk = phOrder(Object.keys(c.ph));
+  r.gr = ratio(c.counts, r.gk, (k) => dispG(k, P));
+  r.pr = ratio(c.ph, r.pk, (k) => c.phName[k]);
+  return r;
+}
+function dispG(g, P) {
+  if (P.kind === "x") return g.replace(/X([A-Za-z])/g, "X<sup>$1</sup>");
+  return esc(g);
+}
+function plainG(g, P) {
+  if (P.kind === "x") return g.replace(/X([A-Za-z])/g, "X^$1");
+  return g;
+}
+function dispGam(g, P) {
+  return dispG(g, P);
+}
+function scan(s, spec) {
+  const re = new RegExp(spec.re.source, "g");
+  const out = [];
+  let m;
+  while (m = re.exec(s)) {
+    const t = m[1] || m[0], i = m.index;
+    const bad = typeof spec.pre === "function" ? spec.pre(t) : spec.pre;
+    if (bad && i > 0 && bad.test(s.charAt(i - 1))) {
+      re.lastIndex = i + 1;
+      continue;
+    }
+    out.push({ t, a: i, b: i + t.length });
+    if (m[0].length === 0) re.lastIndex++;
+  }
+  return out;
+}
+const NUMSPEC = { re: /\d+(?:[.,]\d+)?/, pre: /[A-Za-z\d.,]/ };
+function numsIn(seg) {
+  return scan(seg, NUMSPEC).map((x) => x.t);
+}
+function genoRe(P) {
+  if (P.kind === "g") {
+    const body = P.genes.map((G) => {
+      const s2 = G.s;
+      return "[" + s2 + s2.toLowerCase() + "][" + s2 + s2.toLowerCase() + "]";
+    }).join("");
+    return { re: new RegExp("(" + body + ")(?![A-Za-z])"), pre: /[A-Za-z]/ };
+  }
+  if (P.kind === "blood") return { re: /(AA|BB|AB|BA|A0|B0|0A|0B|00)(?![A-Za-z0-9%])/, pre: (t) => t.charAt(0) === "0" ? /[A-Za-z0-9]/ : /[A-Za-z]/ };
+  if (P.kind === "sex") return { re: /(XX|XY|YX)/, pre: null };
+  const s = P.genes[0].s, c = "[" + s + s.toLowerCase() + "]";
+  return { re: new RegExp("(X" + c + "X" + c + "|X" + c + "Y|YX" + c + ")"), pre: null };
+}
+function gamRe(P) {
+  if (P.kind === "g") {
+    const body = P.genes.map((G) => "[" + G.s + G.s.toLowerCase() + "]").join("");
+    return { re: new RegExp("(" + body + ")(?![A-Za-z])"), pre: /[A-Za-z]/ };
+  }
+  if (P.kind === "blood") return { re: /([AB0])(?![A-Za-z0-9])/, pre: /[A-Za-z0-9]/ };
+  if (P.kind === "sex") return { re: /(X|Y)(?![A-Za-z])/, pre: null };
+  const s = P.genes[0].s;
+  return { re: new RegExp("(X[" + s + s.toLowerCase() + "](?![A-Za-z])|Y)"), pre: null };
+}
+function canonStr(tok, P) {
+  if (P.kind === "g") {
+    const pr = [];
+    for (let i = 0; i < tok.length; i += 2) pr.push([tok[i], tok[i + 1]]);
+    return canonGeno(pr, P);
+  }
+  if (P.kind === "blood") return canonPair([tok[0], tok[1]], P);
+  return canonPair(tokX(tok, P), P);
+}
+function toNum(s) {
+  return parseFloat(s.replace(",", "."));
+}
+function lastNum(seg) {
+  const m = numsIn(seg);
+  return m.length ? toNum(m[m.length - 1]) : null;
+}
+function firstNum(seg) {
+  const m = numsIn(seg);
+  return m.length ? toNum(m[0]) : null;
+}
+function parseGenoRatio(raw, P) {
+  const s = tr(raw, P.kind);
+  const toks = scan(s, genoRe(P)).map((x) => ({ g: canonStr(x.t, P), a: x.a, b: x.b }));
+  if (!toks.length) return null;
+  const map = {};
+  const eq = s.indexOf("=");
+  if (eq > -1 && toks.every((t) => t.b <= eq)) {
+    const nums = numsIn(s.slice(eq + 1)).map(toNum);
+    if (nums.length !== toks.length) return null;
+    toks.forEach((t, i) => map[t.g] = (map[t.g] || 0) + nums[i]);
+    return map;
+  }
+  const pre = toks.map((t, i) => lastNum(s.slice(i ? toks[i - 1].b : 0, t.a)));
+  const post = toks.map((t, i) => firstNum(s.slice(t.b, i < toks.length - 1 ? toks[i + 1].a : s.length)));
+  const usePost = pre[0] === null && post[toks.length - 1] !== null;
+  toks.forEach((t, i) => {
+    let n = usePost ? post[i] : pre[i];
+    if (n === null) n = 1;
+    map[t.g] = (map[t.g] || 0) + n;
+  });
+  return map;
+}
+function propEq(a, b, lethal) {
+  a = __spreadValues({}, a);
+  if (lethal) for (const l of lethal) delete a[l];
+  const ka = Object.keys(a).filter((k) => a[k] > 0), kb = Object.keys(b);
+  if (ka.length !== kb.length) return false;
+  const sa = ka.reduce((x, k) => x + a[k], 0), sb = kb.reduce((x, k) => x + b[k], 0);
+  if (!sa) return false;
+  return kb.every((k) => a[k] !== void 0 && Math.abs(a[k] / sa - b[k] / sb) < 0.012);
+}
+function featList(P) {
+  const f = [];
+  if (P.kind === "g") P.genes.forEach((G) => {
+    const v = { d: words(G.d), r: words(G.r) };
+    if (G.h) v.h = words(G.h);
+    f.push(v);
+  });
+  else if (P.kind === "blood") f.push({ IV: ["IV"], III: ["III"], II: ["II"], I: ["I"], _exact: true });
+  else {
+    f.push({ F: ["қыз", "әйел", "аналық", "мекиен", "тауық"], M: ["ұл", "ер", "аталық", "еркек", "қораз"] });
+    if (P.kind === "x") {
+      const G = P.genes[0];
+      const v = { d: words(G.d), r: words(G.r) };
+      if (G.h) v.h = words(G.h);
+      if (!G.h) v.d = v.d.concat(["тасымалдаушы"]);
+      f.push(v);
+    }
+  }
+  return f;
+}
+function hasWord(seg, w, exact) {
+  const e = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|[^A-Za-z\\u0400-\\u04FF])${e}${exact ? "(?![A-Za-z\\u0400-\\u04FF])" : ""}`, "i").test(seg);
+}
+function segPheno(seg, P, feats, expectKeys) {
+  const vals = [];
+  const s = P.kind === "blood" ? tr(seg, "g") : seg.toLowerCase();
+  for (let i = 0; i < feats.length; i++) {
+    const F = feats[i];
+    let found = null, best = 0;
+    for (const k in F) {
+      if (k === "_exact") continue;
+      for (const w of F[k]) {
+        const ww = P.kind === "blood" ? w : w.toLowerCase();
+        if (hasWord(s, ww, F._exact) && ww.length > best) {
+          found = k;
+          best = ww.length;
+        }
+      }
+    }
+    if (found === null) {
+      const opts = new Set(expectKeys.map((k) => k.split("|")[i]));
+      if (opts.size === 1) found = [...opts][0];
+      else return null;
+    }
+    vals.push(found);
+  }
+  return vals.join("|");
+}
+function parsePheno(raw, P, expectKeys) {
+  const feats = featList(P);
+  const s = String(raw);
+  const map = {};
+  let any = false;
+  const eq = s.indexOf("=");
+  let segs, nums = null;
+  if (eq > -1) {
+    segs = s.slice(0, eq).split(/:|;|\n|,(?!\d)/).filter((x) => x.trim());
+    nums = numsIn(s.slice(eq + 1)).map(toNum);
+  } else segs = s.split(/:|;|\n|,(?!\d)/).filter((x) => x.trim());
+  const plainNums = [];
+  const keyed = segs.map((seg) => ({ seg, key: segPheno(seg, P, feats, expectKeys) }));
+  let ni = 0;
+  keyed.forEach(({ seg, key }) => {
+    let n;
+    if (nums) {
+      if (key === null) return;
+      n = nums[ni++];
+    } else n = firstNum(seg);
+    if (key === null) {
+      if (n !== null) plainNums.push(n);
+      return;
+    }
+    any = true;
+    if (n === null || n === void 0) n = 1;
+    map[key] = (map[key] || 0) + n;
+  });
+  if (nums && !any) nums.forEach((x) => plainNums.push(x));
+  if (!any) return { nums: plainNums };
+  return { map };
+}
+function multisetEq(a, b) {
+  if (a.length !== b.length || !a.length) return false;
+  const sa = a.reduce((x, y) => x + y, 0), sb = b.reduce((x, y) => x + y, 0);
+  const A = a.map((x) => x / sa).sort(), B = b.map((x) => x / sb).sort();
+  return A.every((x, i) => Math.abs(x - B[i]) < 0.012);
+}
+function parseSet(raw, P, re) {
+  return scan(tr(raw, P.kind), re).map((x) => x.t);
+}
+function checkField(f, val, P, S) {
+  if (f === "P") {
+    const t = parseSet(val, P, genoRe(P)).map((x) => canonStr(x, P)).sort();
+    const e = P.P.map((x) => canonStr(x, P)).sort();
+    return t.length === 2 && t[0] === e[0] && t[1] === e[1];
+  }
+  if (f === "F1") {
+    const t = [...new Set(parseSet(val, P, genoRe(P)).map((x) => canonStr(x, P)))].sort();
+    const e = [...S.f1].sort();
+    return t.length === e.length && t.every((x, i) => x === e[i]);
+  }
+  if (f === "G") {
+    const t = new Set(parseSet(val, P, gamRe(P)).map((x) => x));
+    const e = /* @__PURE__ */ new Set([...S.main.gf, ...S.main.gm]);
+    return t.size === e.size && [...e].every((x) => t.has(x));
+  }
+  if (f === "geno") {
+    const m = parseGenoRatio(val, P);
+    if (!m) return false;
+    return propEq(m, S.main.counts, P.lethal);
+  }
+  if (f === "pheno") {
+    const r = parsePheno(val, P, Object.keys(S.main.ph));
+    if (r.map) return propEq(r.map, S.main.ph);
+    return multisetEq(r.nums, Object.values(S.main.ph));
+  }
+  return false;
+}
+const PEA = { s: "A", d: "сары", r: "жасыл", tr: "тұқым түсі" };
+const MOUSE = { s: "A", d: "сұр", r: "ақ", tr: "тышқанның түсі" };
+const HAIRC = { s: "A", d: "қара|қою", r: "ашық|сары", tr: "шаш түсі" };
+const HAIRF = { s: "B", d: "бұйра", r: "тік", tr: "шаш пішіні" };
+const BL = { kind: "blood" };
+const HEMO = { s: "H", d: "сау|қалыпты", r: "гемофилик|гемофилия|ауру", tr: "қанның ұюы" };
+const DALT = { s: "D", d: "сау|қалыпты", r: "дальтоник|дальтонизм|ауру", tr: "түсті ажырату" };
+const CAT = { s: "A", d: "сарғыш", r: "қара", h: "тасбақа|тасбақарең", tr: "мысықтың түсі" };
+const DIS = { s: "A", d: "сау|қалыпты", r: "ауру|науқас", tr: "тұқым қуалайтын ауру" };
+const PARAS = [
+  /* ---------------- §33 ---------------- */
+  {
+    id: "p33",
+    num: "§33",
+    title: "Г. Мендель ашқан белгілердің тұқым қуалау заңдылығы",
+    youtubeUrl: "",
+    ytQuery: "Мендель заңдары 9 сынып биология қазақша",
+    theory: `
+<p><b>Генетика</b> – белгілердің тұқым қуалау заңдылығы мен өзгергіштігін зерттейтін ғылым. Оның негізін чех ғалымы <b>Грегор Мендель</b> қалады: 1866 жылы «Өсімдік будандарымен тәжірибелер» мақаласын жариялады.</p>
+<h4>Неге бұршақ?</h4>
+<ul><li>әр белгінің тек екі баламалы көрінісі бар (сары – жасыл, тегіс – бұдыр);</li>
+<li>зерттелген белгілер саны аз – 7;</li>
+<li>бұршақ өздігінен тозаңданады, сондықтан Мендель <b>таза сорттармақтар</b> (гомозиготалар) алды.</li></ul>
+<h4>Тәжірибе 1. Біркелкілік заңы (Мендельдің I заңы, басымдылық заңы)</h4>
+<div class="scheme">P: ♀ AA (сары) × ♂ aa (жасыл)<br>G: A &nbsp;&nbsp;&nbsp;&nbsp; a<br>F₁: Aa – 100% сары</div>
+<p>Бірінші ұрпақ будандары біркелкі болады және ата-ананың біреуінің белгісін алады. Басым белгі – <b>доминантты</b> (A, бас әріп), басылатын белгі – <b>рецессивті</b> (a, кіші әріп).</p>
+<h4>Тәжірибе 2. Ажырау заңы (Мендельдің II заңы)</h4>
+<div class="scheme">P (F₁): ♀ Aa (сары) × ♂ Aa (сары)<br>F₂: 3 сары : 1 жасыл (75% : 25%)</div>
+<p>Мендель F₂-де 7324 бұршақ санады: 5474 сары, 1850 жасыл, яғни 2,96 : 1 ≈ 3 : 1. F₁-де жоғалған жасыл түс F₂-де қайта пайда болды.</p>
+<h4>Гаметалар тазалығы заңы</h4>
+<p>Әр гаметаға тұқым қуалау факторының (геннің) тек <b>біреуі</b> түседі: Aa дарасы A гаметасын да, a гаметасын да түзеді.</p>
+<p class="terms"><b>Терминдер:</b> генетика, ген, будандастыру (гибридизация), таза сорттармақ, будан, доминантты және рецессивті белгі, гибридологиялық әдіс, біркелкілік заңы, ажырау заңы, гаметалар тазалығы заңы.</p>`,
+    book: [
+      {
+        id: "b33-1",
+        n: "Синтез, 2-тапсырма",
+        q: "Бірінші ұрпақ будандары – сары бұршақтар (Aa) өздігінен тозаңданды. Будандастыру сызбасын жасап, гаметаларды және екінші ұрпақты анықта. F₂-дегі 75% сары дараның бәрі бірдей AA генотипті ме?",
+        kind: "g",
+        genes: [PEA],
+        P: ["Aa", "Aa"],
+        off: "F₂",
+        par: "P (F₁ будандары)",
+        s1: "Бірінші ұрпақтың екі сары гетерозиготалы (Aa) бұршағы өздігінен тозаңданады. Екінші ұрпақты табу керек.",
+        find: "F₂ генотиптері мен фенотиптері; сары даралардың генотипі",
+        ch: [{ l: "F₂-дегі 75% сары дараның бәрі AA ма?", o: ["Иә, бәрі AA", "Жоқ: сары даралардың 1/3 бөлігі AA, 2/3 бөлігі Aa", "Жоқ: бәрі Aa"], a: 1 }],
+        concl: "Сары даралардың бәрі бірдей емес: 25% AA және 50% Aa. Демек, сары бұршақтардың 1/3 бөлігі – гомозигота, 2/3 бөлігі – гетерозигота."
+      }
+    ],
+    extra: [
+      {
+        id: "x33-1",
+        n: "1-жаттығу",
+        q: "Мендель тәжірибесін қайтала: таза сары бұршақ (AA) таза жасыл бұршақпен (aa) айқас тозаңдандырылды. F₁ будандары өздігінен тозаңданды. F₁ және F₂ ұрпақты анықта.",
+        kind: "g",
+        genes: [PEA],
+        P: ["AA", "aa"],
+        f2: true
+      },
+      {
+        id: "x33-2",
+        n: "2-жаттығу",
+        q: "Бұршақтың тегіс тұқымы (A) бұдыр тұқымынан (a) басым. Тегіс тұқымды гетерозиготалы өсімдік бұдыр тұқымды өсімдікпен будандастырылды. Ұрпақты анықта.",
+        kind: "g",
+        genes: [{ s: "A", d: "тегіс", r: "бұдыр", tr: "тұқым пішіні" }],
+        P: ["Aa", "aa"]
+      },
+      {
+        id: "x33-3",
+        n: "3-жаттығу",
+        q: "Бұршақ гүл тәжісінің қызыл күрең түсі (A) ақ түсінен (a) басым. Қызыл күрең гүлді таза сорттармақ ақ гүлді өсімдікпен будандастырылды, F₁ өздігінен тозаңданды. F₁ мен F₂ ұрпақты анықта.",
+        kind: "g",
+        genes: [{ s: "A", d: "қызыл күрең|күрең", r: "ақ", tr: "гүл тәжісінің түсі" }],
+        P: ["AA", "aa"],
+        f2: true
+      },
+      {
+        id: "x33-4",
+        n: "4-жаттығу",
+        q: "Мендель F₂-де 7324 бұршақ жинады, оның 5474-і сары болды. Жасыл бұршақ саны қанша? Сары мен жасыл бұршақтың арақатынасын (сары санын жасылға бөліп, жүздікке дейін) есепте.",
+        kind: "q",
+        nums: [{ l: "Жасыл бұршақ саны", a: 1850, tol: 0 }, { l: "Сары : жасыл арақатынасы (мысалы, 2,96)", a: 2.96, tol: 6e-3 }],
+        steps: [[1, "Барлық бұршақ – 7324, сары – 5474. Жасыл бұршақ санын және арақатынасты табу керек."], [6, "Мендельдің II заңы бойынша F₂-де сары : жасыл ≈ 3 : 1 болуы керек."], [8, "Жасыл: 7324 − 5474 = 1850. Арақатынас: 5474 : 1850 = 2,96."], [9, "2,96 саны 3-ке өте жақын – бұл 3 : 1 ажырауына сәйкес."], [10, "Жасыл бұршақ – 1850, арақатынас 2,96 : 1 ≈ 3 : 1. Ұрпақ неғұрлым көп болса, нәтиже теориялық 3 : 1-ге соғұрлым жақын болады."]]
+      }
+    ]
+  },
+  /* ---------------- §34 ---------------- */
+  {
+    id: "p34",
+    num: "§34",
+    title: "Тұқым қуалау заңдарының цитологиялық негіздері. Моногибридті будандастыру",
+    youtubeUrl: "",
+    ytQuery: "моногибридті будандастыру Пеннет торы 9 сынып",
+    theory: `
+<p>Тұқым қуалау ақпаратын <b>хромосомалар</b> және олардың бөліктері – <b>гендер</b> тасымалдайды. Диплоидты ағзада әр геннің екі данасы болады: біреуі әкесінен, біреуі анасынан келеді. Олар <b>гомологты хромосомалардың</b> бірдей учаскелерінде орналасады.</p>
+<p><b>Аллельді гендер (аллельдер)</b> – гомологты хромосомалардың бірдей учаскелерінде орналасқан, бір белгінің әртүрлі көрінісін анықтайтын гендер (мысалы, сары түс A мен жасыл түс a).</p>
+<p><b>Моногибридті будандастыру</b> – тек бір белгі зерттелетін будандастыру.</p>
+<table class="mini"><tr><th>Генотип</th><th>Атауы</th><th>Гаметалары</th></tr>
+<tr><td>AA</td><td>доминантты гомозигота</td><td>тек A</td></tr>
+<tr><td>Aa</td><td>гетерозигота</td><td>50% A, 50% a</td></tr>
+<tr><td>aa</td><td>рецессивті гомозигота</td><td>тек a</td></tr></table>
+<p><b>Генотип</b> – ағза гендерінің жиынтығы (AA, Aa, aa). <b>Фенотип</b> – белгілердің сыртқы көрінісі (AA мен Aa – сары, aa – жасыл).</p>
+<h4>Генетикалық белгілер</h4>
+<p>P – ата-ана; ♀ – аналық; ♂ – аталық; × – будандастыру; G – гаметалар; F₁ – бірінші ұрпақ; F₂ – екінші ұрпақ.</p>
+<h4>Пеннет торы</h4>
+<p>Тордың жоғарғы жағына әкесінің (♂), сол жағына анасының (♀) гаметалары жазылады, ал торшаларға ұрпақтың генотиптері жазылады. Ұрпақ неғұрлым көп болса, нәтиже теориялық күтілгенге соғұрлым жақын.</p>
+<h4>Моногибридті будандастырудың 6 нұсқасы</h4>
+<div id="six-crosses"></div>`,
+    book: [
+      { id: "b34-1", n: "Синтез 1(1)", q: "Тышқанның сұр түсі ақ түсінен басым. Гетерозиготалы сұр аналық гомозиготалы ақ аталықпен шағылыстырылды. Қандай ұрпақ күтуге болады?", kind: "g", genes: [MOUSE], P: ["Aa", "aa"] },
+      { id: "b34-2", n: "Синтез 1(2)", q: "Тышқанның сұр түсі ақ түсінен басым. Ата-ананың екеуі де ақ. Қандай ұрпақ күтуге болады?", kind: "g", genes: [MOUSE], P: ["aa", "aa"] },
+      { id: "b34-3", n: "Синтез 1(3)", q: "Тышқанның сұр түсі ақ түсінен басым. Ата-ананың екеуі де сұр: біреуі (аналық) гомозигота, екіншісі (аталық) гетерозигота. Қандай ұрпақ күтуге болады?", kind: "g", genes: [MOUSE], P: ["AA", "Aa"] },
+      {
+        id: "b34-4",
+        n: "Синтез 2",
+        q: "Ақ ата-анадан сұр ұрпақ немесе сұр ата-анадан ақ ұрпақ туа ма? Генетикалық есеп ретінде рәсімде: екі сұр гетерозиготалы тышқан (Aa × Aa) шағылыстырылды.",
+        kind: "g",
+        genes: [MOUSE],
+        P: ["Aa", "Aa"],
+        ch: [{ l: "Ақ ата-анадан (aa × aa) сұр ұрпақ туа ма?", o: ["Иә, туады", "Жоқ, тек ақ ұрпақ туады"], a: 1 }, { l: "Сұр ата-анадан ақ ұрпақ туа ма?", o: ["Жоқ, ешқашан", "Иә, егер екеуі де гетерозигота (Aa) болса, 25% ықтималдықпен"], a: 1 }],
+        concl: "Ақ тышқандар тек aa болғандықтан, олардан тек ақ ұрпақ туады. Сұр гетерозиготалы ата-анадан (Aa × Aa) ұрпақтың 25%-ы ақ болуы мүмкін."
+      }
+    ],
+    extra: [
+      { id: "x34-1", n: "1-жаттығу", q: "Қызанақтың қызыл түсі (A) сары түсінен (a) басым. Екі гетерозиготалы өсімдік будандастырылды. Ұрпақты анықта.", kind: "g", genes: [{ s: "A", d: "қызыл", r: "сары", tr: "жеміс түсі" }], P: ["Aa", "Aa"] },
+      { id: "x34-2", n: "2-жаттығу", q: "Бұршақтың биік сабағы (A) аласадан (a) басым. Биік гомозиготалы өсімдік биік гетерозиготалы өсімдікпен будандастырылды. Ұрпақты анықта.", kind: "g", genes: [{ s: "A", d: "биік", r: "аласа", tr: "сабақ биіктігі" }], P: ["AA", "Aa"] },
+      {
+        id: "x34-3",
+        n: "3-жаттығу",
+        q: "Бұршақтың сары түсі (A) жасылдан (a) басым. Гетерозиготалы сары өсімдік өздігінен тозаңданып, бір ғана тұқым түзді. Оның жасыл болу ықтималдығы неше пайыз? Ұрпақтың генотип пен фенотип арақатынасын да жаз.",
+        kind: "g",
+        genes: [PEA],
+        P: ["Aa", "Aa"],
+        nums: [{ l: "Бір тұқымның жасыл болу ықтималдығы, %", a: 25, tol: 0.5 }],
+        concl: "Әр тұқымның жасыл (aa) болу ықтималдығы – 1/4, яғни 25%."
+      }
+    ]
+  },
+  /* ---------------- §35 ---------------- */
+  {
+    id: "p35",
+    num: "§35",
+    title: "Дигибридті будандастыру",
+    youtubeUrl: "",
+    ytQuery: "дигибридті будандастыру 9 сынып биология",
+    theory: `
+<p><b>Дигибридті будандастыру</b> – ата-ана формалары бір-бірінен <b>екі жұп</b> баламалы белгі бойынша ерекшеленетін будандастыру. Дарада екі жұп аллельді ген болады.</p>
+<p>Мендель сары, тегіс тұқымды (AABB) өсімдікті жасыл, бұдыр тұқымды (aabb) өсімдікпен будандастырды (A – сары, a – жасыл, B – тегіс, b – бұдыр).</p>
+<div class="scheme">P: ♀ AABB (сары, тегіс) × ♂ aabb (жасыл, бұдыр)<br>G: AB &nbsp;&nbsp;&nbsp;&nbsp; ab<br>F₁: AaBb – 100% сары, тегіс (дигетерозигота)</div>
+<p>Дигетерозигота AaBb гаметалардың <b>4 түрін</b> береді: AB, Ab, aB, ab. Сондықтан F₂-де 4 × 4 = <b>16</b> комбинация, <b>9</b> генотиптік және <b>4</b> фенотиптік класс түзіледі.</p>
+<p>Мендель F₂-де 556 тұқым алды: 315 сары тегіс, 101 сары бұдыр, 108 жасыл тегіс, 32 жасыл бұдыр – шамамен <b>9 : 3 : 3 : 1</b>.</p>
+<p>Әр белгіні жеке қарасақ: сары 9 + 3 = 12, жасыл 3 + 1 = 4, яғни 12 : 4 = 3 : 1. Демек, әр белгі бойынша II заң сақталады.</p>
+<h4>Тәуелсіз тұқым қуалау заңы (Мендельдің III заңы)</h4>
+<p>Әртүрлі гомологты емес хромосомаларда орналасқан гендер бір-біріне тәуелсіз тұқым қуалайды. Будан ұрпақта <b>генетикалық рекомбинация</b> – ата-анада болмаған белгілердің жаңа үйлесімі пайда болады.</p>
+<div id="di-grid"></div>
+<p class="terms"><b>Терминдер:</b> дигибридті будандастыру, дигетерозигота, дигомозигота, тәуелсіз тұқым қуалау.</p>`,
+    book: [
+      { id: "b35-1", n: "Синтез және бағалау, 1", q: "Адамның бұйра шашы (B) тік шашынан (b), ал қара (қою) түсі (A) ашық түсінен (a) басым. Әкесі – дигетерозиготалы, қара бұйра шашты; анасы – рецессивті дигомозигота. Келесі ұрпақ қандай болуы ықтимал?", kind: "g", genes: [HAIRC, HAIRF], P: ["aabb", "AaBb"] },
+      { id: "b35-2", n: "Синтез және бағалау, 2", q: "Адамның бұйра шашы (B) тік шашынан (b), ал қара түсі (A) ашық түсінен (a) басым. Әкесі – ашық түсті, бұйра шаш гені бойынша гетерозиготалы; анасы – қара, тік шашты гомозигота. Келесі ұрпақ қандай болуы ықтимал?", kind: "g", genes: [HAIRC, HAIRF], P: ["AAbb", "aaBb"] },
+      { id: "b35-3", n: "Синтез және бағалау, 3", q: "Адамның бұйра шашы (B) тік шашынан (b), ал қара түсі (A) ашық түсінен (a) басым. Әкесі екі ген бойынша да гомозиготалы, шашы ашық (сары) әрі бұйра; анасы – дигетерозигота. Келесі ұрпақ қандай болуы ықтимал?", kind: "g", genes: [HAIRC, HAIRF], P: ["AaBb", "aaBB"] },
+      { id: "b35-4", n: "Синтез және бағалау, 4", q: "Адамның бұйра шашы (B) тік шашынан (b), ал қара түсі (A) ашық түсінен (a) басым. Әкесі – рецессивті дигомозигота, анасы – дигетерозигота. Келесі ұрпақ қандай болуы ықтимал?", kind: "g", genes: [HAIRC, HAIRF], P: ["AaBb", "aabb"] }
+    ],
+    extra: [
+      { id: "x35-1", n: "1-жаттығу", q: "Мендель тәжірибесі: сары тегіс тұқымды дигомозиготалы бұршақ (AABB) жасыл бұдыр тұқымды бұршақпен (aabb) будандастырылды. F₁ өздігінен тозаңданды. F₁ мен F₂ ұрпақты анықта.", kind: "g", genes: [PEA, { s: "B", d: "тегіс", r: "бұдыр", tr: "тұқым пішіні" }], P: ["AABB", "aabb"], f2: true },
+      { id: "x35-2", n: "2-жаттығу", q: "Бұршақтың сары түсі (A) жасылдан, тегіс пішіні (B) бұдырдан басым. Дигетерозиготалы сары тегіс бұршақ жасыл бұдыр бұршақпен будандастырылды. Ұрпақты анықта.", kind: "g", genes: [PEA, { s: "B", d: "тегіс", r: "бұдыр", tr: "тұқым пішіні" }], P: ["AaBb", "aabb"] },
+      { id: "x35-3", n: "3-жаттығу", q: "Бұршақтың сары түсі (A) жасылдан, тегіс пішіні (B) бұдырдан басым. Сары тегіс бұршақ (AaBB) жасыл тегіс бұршақпен (aaBb) будандастырылды. Ұрпақты анықта.", kind: "g", genes: [PEA, { s: "B", d: "тегіс", r: "бұдыр", tr: "тұқым пішіні" }], P: ["AaBB", "aaBb"] }
+    ]
+  },
+  /* ---------------- §36 ---------------- */
+  {
+    id: "p36",
+    num: "§36",
+    title: "Аллельді гендердің өзара әрекеттесуі. Толық және толымсыз доминанттылық. Талдаушы шағылыстыру",
+    youtubeUrl: "",
+    ytQuery: "толымсыз доминанттылық талдаушы будандастыру 9 сынып",
+    theory: `
+<p>Мендель заңдары 1901 жылы қайта ашылғаннан кейін 3 : 1 арақатынасы әрдайым байқала бермейтіні анықталды. <b>Доминанттылықтың 3 типі</b> бар; бұл параграфта екеуі қарастырылады.</p>
+<h4>Толық доминанттылық</h4>
+<p>Доминантты ген рецессивті геннің жұмысын толық басады: гетерозигота Aa доминантты фенотипті (сары) болады. F₂-де фенотип 3 : 1, генотип 1 : 2 : 1.</p>
+<h4>Толымсыз (жартылай) доминанттылық</h4>
+<p>Доминантты ген рецессивтіні жартылай басады: гетерозиготада <b>аралық фенотип</b> көрінеді. Мысалы, қызыл (AA) және ақ (aa) гүлді түнсұлугүл будандастырылса, F₁ – бәрі қызғылт (Aa). F₂-де <b>1 : 2 : 1</b> – 25% қызыл, 50% қызғылт, 25% ақ: фенотиптер арақатынасы генотиптерге сәйкес келеді.</p>
+<p>Толымсыз доминанттылық арыстанауыз гүлінің түсінде, андалуз тауықтарының қауырсынында, сиыр мен қой жүнінің түсінде кездеседі.</p>
+<h4>2 : 1 арақатынасы</h4>
+<p>Гомозиготалы күйде өлімге әкелетін аллель болса, ажырау 2 : 1 болады. Тышқандарда: сұр – aa, сары – Aa, ал AA гомозиготалар тіршілікке қабілетсіз. Сары тышқандар өзара шағылыстырылса, 2 сары : 1 сұр ұрпақ туады.</p>
+<h4>Талдаушы будандастыру</h4>
+<p>Доминантты фенотипті дараның генотипін (AA ма, Aa ма) анықтау үшін оны <b>рецессивті гомозиготамен (aa)</b> будандастырады:</p>
+<ul><li>AA × aa → ұрпақтың бәрі доминантты (Aa);</li><li>Aa × aa → ұрпақ 1 : 1 (50% доминантты, 50% рецессивті) ажырайды.</li></ul>
+<p class="terms"><b>Терминдер:</b> толық және толымсыз доминанттылық, аралық фенотип, талдаушы будандастыру.</p>`,
+    book: [
+      { id: "b36-1", n: "Мәтіндегі мысал", q: "Қызыл гүлді (AA) және ақ гүлді (aa) түнсұлугүл өсімдіктері будандастырылды (толымсыз доминанттылық). F₁ өздігінен тозаңданды. F₁ мен F₂ ұрпақты анықта.", kind: "g", genes: [{ s: "A", d: "қызыл", r: "ақ", h: "қызғылт", tr: "гүл түсі" }], P: ["AA", "aa"], f2: true },
+      {
+        id: "b36-2",
+        n: "Мәтіндегі мысал",
+        q: "Тышқандарда сұр түс – aa, сары түс – Aa, ал AA гомозиготалар тіршілікке қабілетсіз (өледі). Екі сары тышқан шағылыстырылды. Тірі ұрпақтың генотипі мен фенотипі қандай?",
+        kind: "g",
+        genes: [{ s: "A", d: "сары", r: "сұр", tr: "тышқанның түсі" }],
+        P: ["Aa", "Aa"],
+        lethal: ["AA"],
+        law: "Ажырау заңы және гаметалар тазалығы; AA гомозиготалар тіршілікке қабілетсіз болғандықтан, ажырау 3 : 1 емес, 2 : 1 болады.",
+        concl: "AA ұрықтары тіршілікке қабілетсіз, сондықтан тірі ұрпақта 2 сары : 1 сұр арақатынасы байқалады."
+      },
+      {
+        id: "b36-3",
+        n: "Мәтіндегі мысал",
+        q: "Шығу тегі белгісіз сары бұршақ (A – сары, a – жасыл) жасыл бұршақпен будандастырылды (талдаушы будандастыру). Ұрпақтың жартысы сары, жартысы жасыл болды. Сары бұршақтың генотипі қандай?",
+        kind: "g",
+        genes: [PEA],
+        P: ["Aa", "aa"],
+        given: ["A – сары (доминантты); a – жасыл (рецессивті)", "P: ♀ сары (генотипі белгісіз) × ♂ жасыл", "F₁: 50% сары, 50% жасыл"],
+        find: "Сары бұршақтың генотипі; ұрпақтың генотиптері",
+        reason: "Жасыл бұршақ тек aa болады және тек a гаметасын береді. Ұрпақта жасыл (aa) дара шықты, демек сары ата-ана да a гаметасын берген, оның генотипі – Aa.",
+        law: "Талдаушы будандастыру: белгісіз генотипті дара рецессивті гомозиготамен (aa) будандастырылады.",
+        concl: "Ұрпақ 1 : 1 ажырағандықтан, сары бұршақ гетерозиготалы (Aa). Егер ол AA болса, ұрпақтың бәрі сары болар еді."
+      },
+      {
+        id: "b36-4",
+        n: "Талдау, 2",
+        q: "Сиыр табынан қай белгіден оңай арылуға болады: рецессивті мүйізсіздік белгісінен бе, әлде тұяқ деформациясының доминантты белгісінен бе?",
+        kind: "q",
+        ch: [{ l: "Қай белгіден оңай арылуға болады?", o: ["Рецессивті мүйізсіздік белгісінен", "Доминантты тұяқ деформациясы белгісінен"], a: 1 }],
+        steps: [[1, "Екі белгі берілген: рецессивті (мүйізсіздік) және доминантты (тұяқ деформациясы)."], [6, "Рецессивті белгі гетерозиготада (Aa) сыртқа көрінбейді, ал доминантты белгі бір аллель болса да көрінеді."], [7, "Доминантты белгісі бар малдың бәрі сырттан көрінеді – оларды табыннан бірден іріктеп шығаруға болады. Рецессивті аллель Aa малдарда жасырын сақталып, ұрпаққа беріле береді."], [10, "Доминантты белгіден (тұяқ деформациясы) оңай арылуға болады, себебі оны тасымалдаушылардың бәрі фенотипі бойынша көрінеді. Жасырын рецессивті аллельдерді анықтау үшін талдаушы будандастыру қажет."]]
+      }
+    ],
+    extra: [
+      { id: "x36-1", n: "1-жаттығу", q: "Арыстанауыз гүлінің түсі толымсыз доминанттылықпен тұқым қуалайды: AA – қызыл, Aa – қызғылт, aa – ақ. Қызыл гүлді өсімдік қызғылт гүлдімен будандастырылды. Ұрпақты анықта.", kind: "g", genes: [{ s: "A", d: "қызыл", r: "ақ", h: "қызғылт", tr: "гүл түсі" }], P: ["AA", "Aa"] },
+      { id: "x36-2", n: "2-жаттығу", q: "Арыстанауыз гүлінің түсі: AA – қызыл, Aa – қызғылт, aa – ақ. Екі қызғылт гүлді өсімдік будандастырылды. Ұрпақты анықта.", kind: "g", genes: [{ s: "A", d: "қызыл", r: "ақ", h: "қызғылт", tr: "гүл түсі" }], P: ["Aa", "Aa"] },
+      {
+        id: "x36-3",
+        n: "3-жаттығу",
+        q: "Сары бұршақ (A – сары, a – жасыл) талдаушы будандастыру үшін жасыл бұршақпен будандастырылды. Ұрпақтың бәрі сары болды. Сары бұршақтың генотипі қандай?",
+        kind: "g",
+        genes: [PEA],
+        P: ["AA", "aa"],
+        given: ["A – сары; a – жасыл", "P: ♀ сары (генотипі белгісіз) × ♂ жасыл (aa)", "F₁: 100% сары"],
+        find: "Сары бұршақтың генотипі",
+        reason: "Ұрпақта жасыл дара жоқ. Егер сары ата-ана a гаметасын берсе, жасыл (aa) ұрпақ шығар еді. Демек ол тек A гаметасын береді – AA.",
+        law: "Талдаушы будандастыру (рецессивті гомозиготамен)."
+      }
+    ]
+  },
+  /* ---------------- §37 ---------------- */
+  {
+    id: "p37",
+    num: "§37",
+    title: "Моногибридті және дигибридті будандастыруға генетикалық есептер шығару",
+    youtubeUrl: "",
+    ytQuery: "генетикалық есептер шығару моногибридті дигибридті 9 сынып",
+    theory: `
+<p>Генетикалық есеп әрқашан <b>белгілеулерден</b> басталады: алдымен доминантты және рецессивті белгілер мен олардың аллельдері белгіленеді.</p>
+<div class="scheme">Берілгені:<br>A – қызыл; a – сары<br>P: ♀ қызыл гетерозигота × ♂ сары дара<br>F₁ – ?</div>
+<p>Содан кейін ата-ана генотиптері анықталады: «гетерозигота» – Aa; рецессивті белгісі бар дара – тек aa. Одан кейін гаметалар жазылып, Пеннет торы толтырылады.</p>
+<h4>Дигибридті есептер</h4>
+<ul><li>Алдымен әр ата-ананың гамета <b>түрлерінің санын</b> анықта: дигомозигота (AABB) – 1 түр; бір ген бойынша гетерозигота (AaBB) – 2 түр; дигетерозигота (AaBb) – 4 түр.</li>
+<li>Пеннет торын гаметалар санына сай қысқартуға болады: AaBB × AaBb үшін 2 × 4 = 8 торша жеткілікті.</li>
+<li>Ата-ананың генотипін ұрпақтың арақатынасынан да анықтауға болады: 9 : 3 : 3 : 1 → AaBb × AaBb; 1 : 1 : 1 : 1 → AaBb × aabb.</li></ul>
+<h4>«БиоШешім» алгоритмі</h4>
+<ol class="alg"><li>Есептің шартын оқу</li><li>Есептің түрін анықтау</li><li>Берілген ақпаратты ажырату</li><li>Белгісіз шаманы анықтау</li><li>Белгілеулер енгізу</li><li>Биологиялық заңдылықты таңдау</li><li>Шешу моделін құру (P, G, Пеннет торы)</li><li>Есептеуді орындау</li><li>Нәтижені тексеру</li><li>Жауап пен биологиялық қорытынды жазу</li></ol>`,
+    book: [
+      { id: "b37-e1", n: "№1 есеп (үлгі)", q: "Қызанақтың қызыл түсі сары түстен басым. Қызыл гетерозигота мен сары дарадан қандай ұрпақ күтуге болады? Олардың барлық генотипі мен фенотипін сипаттап жазыңдар.", kind: "g", genes: [{ s: "A", d: "қызыл", r: "сары", tr: "жеміс түсі" }], P: ["Aa", "aa"] },
+      { id: "b37-e2", n: "№2 есеп (үлгі)", q: "Адамда солақайлық – басылыңқы белгі, оң қолды жақсы меңгеру – басымдық. Оңқай гомозиготалы әйел мен солақай еркектің ұрпағы қандай болады?", kind: "g", genes: [{ s: "A", d: "оңқай", r: "солақай", tr: "қолды меңгеру" }], P: ["AA", "aa"] },
+      { id: "b37-1", n: "№1", q: "Теңіз шошқасында қара түс ақ түсіне қарағанда басым. Қара және ақ түсті гомозиготадан қандай ұрпақ күтуге болады? Барлық дараның генотипі мен фенотипін сипаттаңдар.", kind: "g", genes: [{ s: "A", d: "қара", r: "ақ", tr: "жүн түсі" }], P: ["AA", "aa"] },
+      { id: "b37-2", n: "№2", q: "Тауықтарда тегіс қауырсын жібек тәрізді қауырсыннан басым. Тегіс гомозигота мен гетерозиготаны шағылыстырудан қандай ұрпақ алуға болады?", kind: "g", genes: [{ s: "A", d: "тегіс", r: "жібек", tr: "қауырсын түрі" }], P: ["AA", "Aa"] },
+      { id: "b37-3", n: "№3", q: "Бұршақтың қалыпты өсуі аласасынан басым. Гетерозигота мен аласа гомозиготаны қайта тозаңдандырудан қандай ұрпақ алуға болады?", kind: "g", genes: [{ s: "A", d: "қалыпты", r: "аласа", tr: "өсімдік бойы" }], P: ["Aa", "aa"] },
+      { id: "b37-4a", n: "№4 (1-нұсқа)", q: "Сасық меңдуананың тікенекті қауашағы тегіс қауашақтан басым. Тікенекті гетерозигота мен гомозиготадан қандай ұрпақ алуға болады? (Шартта гомозиготаның белгісі айтылмаған. 1-нұсқа: гомозигота – тікенекті, AA.)", kind: "g", genes: [{ s: "A", d: "тікенекті", r: "тегіс", tr: "қауашақ пішіні" }], P: ["Aa", "AA"] },
+      { id: "b37-4b", n: "№4 (2-нұсқа)", q: "Сасық меңдуананың тікенекті қауашағы тегіс қауашақтан басым. Тікенекті гетерозигота мен гомозиготадан қандай ұрпақ алуға болады? (2-нұсқа: гомозигота – тегіс қауашақты, aa.)", kind: "g", genes: [{ s: "A", d: "тікенекті", r: "тегіс", tr: "қауашақ пішіні" }], P: ["Aa", "aa"] },
+      {
+        id: "b37-5",
+        n: "№5",
+        q: "Андалуз тауықтарында ақ түсінен қара түс басым (есеп шарты бойынша). Ақ және қара гомозиготадан қандай ұрпақ күтуге болады?",
+        kind: "g",
+        genes: [{ s: "A", d: "қара", r: "ақ", tr: "қауырсын түсі" }],
+        P: ["aa", "AA"],
+        concl: "Есеп шартында қара түс толық басым деп берілген, сондықтан F₁-дің бәрі қара. Ескерту: §36-да андалуз тауықтарында толымсыз доминанттылық кездесетіні айтылады."
+      },
+      { id: "b37-6", n: "№6", q: "Иттерде қысқа аяқтардан қалыпты ұзын аяқтылары басым. Гетерозигота мен ергежейлі (қысқа аяқты) гомозиготадан қандай ұрпақтар күтуге болады?", kind: "g", genes: [{ s: "A", d: "ұзын|қалыпты", r: "қысқа|ергежейлі", tr: "аяқ ұзындығы" }], P: ["Aa", "aa"] },
+      {
+        id: "b37-7",
+        n: "№7",
+        q: "Сары бұршақ өсімдігі жасыл бұршақ өсімдігімен будандастырылды. Бірінші ұрпақта барлық ұрпақтары сары болды. Қандай түс басым? Бірінші ұрпақ будандарының өздігінен тозаңдануынан қандай ұрпақ күтуге болады?",
+        kind: "g",
+        genes: [PEA],
+        P: ["AA", "aa"],
+        f2: true,
+        ch: [{ l: "Қандай түс басым?", o: ["Сары", "Жасыл"], a: 0 }],
+        reason: "F₁-дің бәрі сары болғандықтан сары түс басым (Мендельдің I заңы), ал ата-аналар – гомозиготалар: сары AA, жасыл aa."
+      },
+      {
+        id: "b37-8",
+        n: "№8",
+        q: "Қара саулық сұр қошқармен шағылыстырылды. Бірінші ұрпақта барлық қозылар қара болды. Қандай түс басым? Қара будандарды өзара шағылыстырғаннан қандай ұрпақ алынуы мүмкін?",
+        kind: "g",
+        genes: [{ s: "A", d: "қара", r: "сұр", tr: "жүн түсі" }],
+        P: ["AA", "aa"],
+        f2: true,
+        ch: [{ l: "Қандай түс басым?", o: ["Сұр", "Қара"], a: 1 }],
+        reason: "F₁-дің бәрі қара – демек қара түс басым, ата-аналар гомозиготалы: қара саулық AA, сұр қошқар aa."
+      },
+      {
+        id: "b37-9",
+        n: "№9",
+        q: "Тегіс жүнді теңіз шошқасы бұйра жүнді дарамен шағылыстырылды. Барлық ұрпақ тегіс жүнді болып шықты. Қандай белгі басым? Бірінші ұрпақ будандарын шағылыстырғаннан қандай ұрпақ күтуге болады?",
+        kind: "g",
+        genes: [{ s: "A", d: "тегіс", r: "бұйра", tr: "жүн пішіні" }],
+        P: ["AA", "aa"],
+        f2: true,
+        ch: [{ l: "Қандай белгі басым?", o: ["Тегіс жүн", "Бұйра жүн"], a: 0 }],
+        reason: "Барлық ұрпақ тегіс жүнді – демек тегіс жүн басым, ата-аналар гомозиготалы: AA және aa."
+      },
+      { id: "b37-10", n: "№10", q: "Адамда көк көз – рецессивті белгі, қой көз – доминантты белгі. Қой көзді гетерозиготалы әйел мен көк көзді еркектің ұрпағы қандай болады?", kind: "g", genes: [{ s: "A", d: "қой көз|қой", r: "көк көз|көк", tr: "көз түсі" }], P: ["Aa", "aa"] },
+      { id: "b37-11", n: "№11", q: "Адамда жұқа ерін – рецессивті белгі, қалыпты ерін – доминантты белгі. Жұқа ерінді әйел мен жұқа ерінді еркектің ұрпағы қандай болады?", kind: "g", genes: [{ s: "A", d: "қалыпты", r: "жұқа", tr: "ерін пішіні" }], P: ["aa", "aa"] },
+      { id: "b37-12", n: "№12", q: "Адамда тік шаш – рецессивті белгі, бұйра шаш – доминантты белгі. Доминант және рецессив бойынша гомозиготадан қандай ұрпақ күтуге болады?", kind: "g", genes: [{ s: "A", d: "бұйра", r: "тік", tr: "шаш пішіні" }], P: ["AA", "aa"] },
+      { id: "b37-13", n: "№13", q: "Тышқанда ақ түс қара түсінен басым (есеп шарты бойынша). Гетерозиготалы аналық пен қара аталықтан қандай ұрпақ күтуге болады?", kind: "g", genes: [{ s: "A", d: "ақ", r: "қара", tr: "жүн түсі" }], P: ["Aa", "aa"] },
+      {
+        id: "b37-d1",
+        n: "Дигибридті, 1-есеп (үлгі)",
+        q: "Қарбыз түсі жасыл немесе ала, пішіні дөңгелек немесе сопақ. Жемісі жасыл, сопақ гомозиготалы өсімдік гомозиготалы дөңгелек ала өсімдікпен будандастырылды. F₁-де барлық жеміс дөңгелек және жасыл болды. Қандай белгілер басым? F₂-де ұрпақ қандай болады?",
+        kind: "g",
+        genes: [{ s: "A", d: "дөңгелек|домалақ", r: "сопақ", tr: "жеміс пішіні" }, { s: "B", d: "жасыл", r: "ала", tr: "жеміс түсі" }],
+        P: ["aaBB", "AAbb"],
+        f2: true,
+        ch: [{ l: "Қандай белгілер басым?", o: ["Сопақ және ала", "Дөңгелек және жасыл", "Дөңгелек және ала"], a: 1 }],
+        reason: "F₁-де барлық жеміс дөңгелек әрі жасыл болды, демек дөңгелек (A) пен жасыл (B) басым. Ата-аналар: ♀ сопақ жасыл – aaBB, ♂ дөңгелек ала – AAbb."
+      },
+      {
+        id: "b37-d2a",
+        n: "Дигибридті, 2-есеп (1-нұсқа)",
+        q: "Шығу тегі белгісіз сары бұдыр бұршақ (A – сары, a – жасыл, B – тегіс, b – бұдыр) егілді. Ол өздігінен тозаңданғанда ұрпақтың бәрі сары бұдыр болды. Өсімдіктің генотипі қандай? Ұрпағын сипатта.",
+        kind: "g",
+        genes: [PEA, { s: "B", d: "тегіс", r: "бұдыр", tr: "тұқым пішіні" }],
+        P: ["AAbb", "AAbb"],
+        given: ["A – сары; a – жасыл; B – тегіс; b – бұдыр", "P: сары бұдыр (генотипі белгісіз), өздігінен тозаңдану", "F₁: 100% сары бұдыр"],
+        reason: "Бұдыр – рецессивті белгі, сондықтан екінші ген бойынша генотипі тек bb. Ұрпақта жасыл дара жоқ, демек түсі бойынша гомозигота – AA. Ата-ана: AAbb.",
+        find: "Өсімдіктің генотипі; ұрпақтың генотипі мен фенотипі"
+      },
+      {
+        id: "b37-d2b",
+        n: "Дигибридті, 2-есеп (2-нұсқа)",
+        q: "Шығу тегі белгісіз сары бұдыр бұршақ өздігінен тозаңданғанда ұрпақта сары бұдыр және жасыл бұдыр тұқымдар шықты. Өсімдіктің генотипі қандай? Ұрпақтың арақатынасын анықта.",
+        kind: "g",
+        genes: [PEA, { s: "B", d: "тегіс", r: "бұдыр", tr: "тұқым пішіні" }],
+        P: ["Aabb", "Aabb"],
+        given: ["A – сары; a – жасыл; B – тегіс; b – бұдыр", "P: сары бұдыр (генотипі белгісіз), өздігінен тозаңдану", "F₁: сары бұдыр және жасыл бұдыр"],
+        reason: "Бұдыр белгісі рецессивті – bb. Ұрпақта жасыл (aa) шықты, демек сары ата-ана a аллелін тасымалдайды – Aa. Ата-ана: Aabb.",
+        find: "Өсімдіктің генотипі; ұрпақтың арақатынасы"
+      },
+      { id: "b37-d3a", n: "Дигибридті, 3-есеп (а)", q: "Теңіз шошқаларында бұйра жүн – A, тегіс – a, қысқа жүн – B, ұзын – b. Дигетерозигота мен доминантты дигомозиготаны шағылыстырудан F₁ қандай болады?", kind: "g", genes: [{ s: "A", d: "бұйра", r: "тегіс", tr: "жүн пішіні" }, { s: "B", d: "қысқа", r: "ұзын", tr: "жүн ұзындығы" }], P: ["AaBb", "AABB"] },
+      { id: "b37-d3b", n: "Дигибридті, 3-есеп (ә)", q: "Теңіз шошқаларында бұйра жүн – A, тегіс – a, қысқа жүн – B, ұзын – b. Дигетерозигота мен тегіс ұзын жүнді шошқадан қандай ұрпақ күтуге болады?", kind: "g", genes: [{ s: "A", d: "бұйра", r: "тегіс", tr: "жүн пішіні" }, { s: "B", d: "қысқа", r: "ұзын", tr: "жүн ұзындығы" }], P: ["AaBb", "aabb"] },
+      {
+        id: "b37-d4",
+        n: "Дигибридті, 4-есеп",
+        q: "Тауықта қара түс – A, қоңыр – a; айдарының болуы – B, болмауы – b. Қоңыр айдарлы қораз айдары жоқ қара тауықпен шағылыстырылды. F₁-де 50% балапан қара айдарлы, 50% қоңыр айдарлы. Ата-анасының генотипі қандай?",
+        kind: "g",
+        genes: [{ s: "A", d: "қара", r: "қоңыр", tr: "қауырсын түсі" }, { s: "B", d: "айдарлы|айдары бар", r: "айдарсыз|айдары жоқ", tr: "айдар" }],
+        P: ["Aabb", "aaBB"],
+        given: ["A – қара; a – қоңыр; B – айдарлы; b – айдарсыз", "P: ♀ қара, айдарсыз × ♂ қоңыр, айдарлы", "F₁: 50% қара айдарлы, 50% қоңыр айдарлы"],
+        find: "Ата-ананың генотиптері",
+        reason: "Қораз қоңыр (aa), тауық айдарсыз (bb). Ұрпақтың бәрі айдарлы – демек қораз тек B гаметасын береді: BB. Ұрпақтың жартысы қоңыр (aa) – демек тауық a аллелін тасымалдайды: Aa. Ата-ана: ♀ Aabb × ♂ aaBB."
+      },
+      {
+        id: "b37-d5",
+        n: "Дигибридті, 5-есеп",
+        q: "Тауықта қара түс – A, қоңыр – a; айдарының болуы – B, болмауы – b. Тауық пен қораз – қара және айдарлы. F₁-де 13 балапан алынды: 7 қара айдарлы, 3 қоңыр айдарлы, 2 қара айдарсыз, 1 қоңыр айдарсыз. Ата-ананың генотипін анықта және теориялық арақатынасты жаз.",
+        kind: "g",
+        genes: [{ s: "A", d: "қара", r: "қоңыр", tr: "қауырсын түсі" }, { s: "B", d: "айдарлы|айдары бар", r: "айдарсыз|айдары жоқ", tr: "айдар" }],
+        P: ["AaBb", "AaBb"],
+        given: ["A – қара; a – қоңыр; B – айдарлы; b – айдарсыз", "P: ♀ қара айдарлы × ♂ қара айдарлы", "F₁: 7 қара айдарлы, 3 қоңыр айдарлы, 2 қара айдарсыз, 1 қоңыр айдарсыз"],
+        find: "Ата-ананың генотиптері; теориялық арақатынас",
+        reason: "Ата-ана екеуі де қара әрі айдарлы, ал ұрпақта қоңыр (aa) және айдарсыз (bb) балапандар шықты. Демек ата-ананың екеуі де екі ген бойынша гетерозигота: AaBb. 7 : 3 : 2 : 1 балапан аз болғандықтан 9 : 3 : 3 : 1-ге жуық келеді.",
+        concl: "Ата-ана – дигетерозиготалар (AaBb). Теориялық арақатынас 9 : 3 : 3 : 1; балапан саны аз (13) болғандықтан нақты сандар одан сәл ауытқиды."
+      },
+      {
+        id: "b37-d6",
+        n: "Дигибридті, 6-есеп",
+        q: "Сасық меңдуанада қызыл күрең түс ақ түстен, тікенекті қауашақ тегіс қауашақтан басым. Қызыл күрең, тегіс қауашақты өсімдік ақ, тікенекті өсімдікпен будандастырылды. 320 қызыл күрең тікенекті және 312 қызыл күрең тегіс ұрпақ алынды. Ата-анасы мен ұрпақ генотипі қандай болады?",
+        kind: "g",
+        genes: [{ s: "A", d: "қызыл күрең|күрең", r: "ақ", tr: "гүл түсі" }, { s: "B", d: "тікенекті", r: "тегіс", tr: "қауашақ пішіні" }],
+        P: ["AAbb", "aaBb"],
+        given: ["A – қызыл күрең; a – ақ; B – тікенекті; b – тегіс", "P: ♀ қызыл күрең, тегіс × ♂ ақ, тікенекті", "F₁: 320 қызыл күрең тікенекті, 312 қызыл күрең тегіс"],
+        find: "Ата-ана мен ұрпақтың генотиптері",
+        reason: "Ұрпақтың бәрі қызыл күрең – демек қызыл күрең ата-ана AA. Тегіс қауашақты ата-ана – bb. Ұрпақ тікенекті : тегіс ≈ 1 : 1 ажырады – демек тікенекті ата-ана гетерозигота: Bb. Ата-ана: ♀ AAbb × ♂ aaBb."
+      },
+      {
+        id: "b37-d7",
+        n: "Дигибридті, 7-есеп",
+        q: "Жидегі қызыл түсті және мұртшасы бар бүлдіргенді жидегі ақ түсті және мұртшасы жоқ бүлдіргенмен будандастырғанда F₁-де жидегі қызғылт түсті және мұртшасы бар өсімдік алынды. Барлық генотиптер қандай? Белгілер қалай тұқым қуалайды? Жидегі қызғылт түсті, мұртшасы жоқ сорт алуға бола ма?",
+        kind: "g",
+        genes: [{ s: "A", d: "қызыл", r: "ақ", h: "қызғылт", tr: "жидек түсі" }, { s: "B", d: "мұртшалы|мұртшасы бар", r: "мұртшасыз|мұртшасы жоқ", tr: "мұртша" }],
+        P: ["AABB", "aabb"],
+        reason: "F₁-де аралық (қызғылт) түс шықты – жидек түсі толымсыз доминанттылықпен тұқым қуалайды (AA – қызыл, Aa – қызғылт, aa – ақ). Мұртшаның болуы толық басым (B). Ата-аналар: AABB және aabb.",
+        ch: [{ l: "Жидегі қызғылт түсті, мұртшасы жоқ тұрақты сорт алуға бола ма?", o: ["Иә, F₂-деги Aabb өсімдіктерінен тұрақты сорт алынады", "Жоқ: қызғылт түс тек гетерозиготада (Aa) болады, ол ұрпақта ажырайды"], a: 1 }],
+        concl: "Түс толымсыз, мұртша толық доминанттылықпен тұқым қуалайды. Қызғылт мұртшасыз өсімдіктер (Aabb) F₂-де шығады, бірақ олар гетерозигота болғандықтан тұрақты сорт бермейді."
+      },
+      {
+        id: "b37-d8",
+        n: "Дигибридті, 8-есеп",
+        q: "Тауық пен қораз – қара және айдарлы (A – қара, a – қоңыр, B – айдарлы, b – айдарсыз). F₁-де 26 балапан алынды: 15 қара айдарлы, 6 қоңыр айдарлы, 4 қара айдарсыз, 1 қоңыр айдарсыз. Барлық генотипті сипаттаңдар.",
+        kind: "g",
+        genes: [{ s: "A", d: "қара", r: "қоңыр", tr: "қауырсын түсі" }, { s: "B", d: "айдарлы|айдары бар", r: "айдарсыз|айдары жоқ", tr: "айдар" }],
+        P: ["AaBb", "AaBb"],
+        given: ["A – қара; a – қоңыр; B – айдарлы; b – айдарсыз", "P: ♀ қара айдарлы × ♂ қара айдарлы", "F₁: 15 : 6 : 4 : 1"],
+        find: "Ата-ананың генотиптері; теориялық арақатынас",
+        reason: "Қара айдарлы ата-анадан қоңыр айдарсыз (aabb) балапан шықты – ата-ананың екеуі де a және b аллельдерін тасымалдайды: AaBb × AaBb. 15 : 6 : 4 : 1 саны 9 : 3 : 3 : 1-ге жуық."
+      }
+    ],
+    extra: [
+      {
+        id: "x37-1",
+        n: "1-жаттығу",
+        q: "Теңіз шошқасында қара түс (A) ақтан (a) басым. Қара шошқа ақ шошқамен шағылыстырылғанда ұрпақтың 50%-ы ақ болды. Қара ата-ананың генотипі қандай? Ұрпақты сипатта.",
+        kind: "g",
+        genes: [{ s: "A", d: "қара", r: "ақ", tr: "жүн түсі" }],
+        P: ["Aa", "aa"],
+        given: ["A – қара; a – ақ", "P: ♀ қара (генотипі белгісіз) × ♂ ақ", "F₁: 50% қара, 50% ақ"],
+        reason: "Ақ шошқа – aa. Ұрпақта ақ (aa) шықты, демек қара ата-ана a аллелін тасымалдайды – Aa.",
+        find: "Қара ата-ананың генотипі"
+      },
+      { id: "x37-2", n: "2-жаттығу", q: "Бұршақтың сары түсі (A) жасылдан, тегіс пішіні (B) бұдырдан басым. AaBb өсімдігі Aabb өсімдігімен будандастырылды. Ұрпақтың генотиптік және фенотиптік арақатынасын анықта.", kind: "g", genes: [PEA, { s: "B", d: "тегіс", r: "бұдыр", tr: "тұқым пішіні" }], P: ["AaBb", "Aabb"] },
+      {
+        id: "x37-3",
+        n: "3-жаттығу",
+        q: "Адамда қой көз (A) көк көзден (a) басым. Ата-ананың екеуі де қой көзді, ал баласы көк көзді болды. Ата-ананың генотипі қандай? Осы отбасында көк көзді бала туу ықтималдығы неше пайыз?",
+        kind: "g",
+        genes: [{ s: "A", d: "қой көз|қой", r: "көк көз|көк", tr: "көз түсі" }],
+        P: ["Aa", "Aa"],
+        given: ["A – қой көз; a – көк көз", "P: ♀ қой көз × ♂ қой көз", "Баласы – көк көз (aa)"],
+        reason: "Көк көзді бала – aa, ол a аллелінің бірін анасынан, бірін әкесінен алған. Демек ата-ананың екеуі де гетерозигота – Aa.",
+        find: "Ата-ана генотиптері; көк көзді бала туу ықтималдығы",
+        nums: [{ l: "Көк көзді бала туу ықтималдығы, %", a: 25, tol: 0.5 }]
+      }
+    ]
+  },
+  /* ---------------- §38 ---------------- */
+  {
+    id: "p38",
+    num: "§38",
+    title: "Жыныс генетикасы, оны анықтау механизмдері",
+    youtubeUrl: "",
+    ytQuery: "жыныс генетикасы жынысты анықтау 9 сынып",
+    theory: `
+<p>Жынысты анықтаудың 2 әдісі бар:</p>
+<ul><li><b>Генотиптік</b> – жыныс ұрықтану сәтінде гаметалардың генетикалық материалы арқылы анықталады және кейін өзгермейді (көп таралған).</li>
+<li><b>Фенотиптік</b> – жыныс қоршаған орта жағдайымен анықталады: мысалы, қолтырауынның жынысы жұмыртқа дамитын температураға байланысты.</li></ul>
+<h4>Аутосомалар және жыныс хромосомалары</h4>
+<p>Адамда 46 хромосома бар: <b>44 аутосома</b> (22 жұп) ер мен әйелде бірдей, ал <b>2 жыныс хромосомасы</b> ерекшеленеді: әйелде – XX, ер адамда – XY. Аутосомадағы гендердің белгілері Мендель заңдарына бағынады (аутосомалы тұқым қуалау).</p>
+<table class="mini"><tr><th></th><th>Соматикалық жасуша</th><th>Гаметалар</th></tr>
+<tr><td>Әйел</td><td>44 + XX</td><td>22 + X (бәрі бірдей) – гомогаметалы жыныс</td></tr>
+<tr><td>Ер</td><td>44 + XY</td><td>50% 22 + X, 50% 22 + Y – гетерогаметалы жыныс</td></tr></table>
+<div class="scheme">P: ♀ XX × ♂ XY<br>G: X &nbsp;&nbsp;&nbsp; X, Y<br>F: XX (қыз) : XY (ұл) = 1 : 1</div>
+<p>Баланың жынысын <b>әкесінің</b> сперматозоидындағы жыныс хромосомасы анықтайды. Сүтқоректілер мен шегірткеде аталық, құстар мен көбелектерде аналық гетерогаметалы болады. Y-хромосомасы бар сперматозоидтар жеңілірек әрі қозғалғыш, сондықтан ұл балалар сәл көбірек туады.</p>
+<p class="terms"><b>Терминдер:</b> аутосома, жыныс хромосомасы, гомогаметалы және гетерогаметалы жыныс, жынысты генотиптік және фенотиптік анықтау.</p>`,
+    book: [
+      {
+        id: "b38-1",
+        n: "Қолдану, 2",
+        q: "Адамзатта әртүрлі жыныстардың шамамен 1 : 1 арақатынаста қалыптасуын сызба арқылы көрсет: әйел (XX) мен ер адамның (XY) ұрпағындағы жыныс арақатынасын анықта.",
+        kind: "sex",
+        P: ["XX", "XY"],
+        find: "Ұрпақтың жыныс хромосомалары және ұл мен қыздың арақатынасы",
+        concl: "Әйел тек X гаметасын, ер адам 50% X және 50% Y гаметасын береді, сондықтан ұл мен қыз 1 : 1 арақатынаста туады. Баланың жынысын әкесінің гаметасы анықтайды."
+      },
+      {
+        id: "b38-2",
+        n: "Білу және түсіну, 1",
+        q: "Адамда аутосомалар мен жыныс хромосомалары неше? Баланың жынысын кімнің гаметасы анықтайды?",
+        kind: "q",
+        nums: [{ l: "Адамның соматикалық жасушасындағы аутосома саны", a: 44, tol: 0 }, { l: "Жыныс хромосомаларының саны", a: 2, tol: 0 }],
+        ch: [{ l: "Баланың жынысын кімнің гаметасы анықтайды?", o: ["Анасының жұмыртқа жасушасы", "Әкесінің сперматозоиды", "Екеуі тең дәрежеде"], a: 1 }],
+        steps: [[1, "Адамның хромосомалар жиынтығы мен жынысты анықтау механизмі сұралады."], [3, "Адамда 46 хромосома бар."], [6, "44 хромосома (22 жұп) ер мен әйелде бірдей – аутосомалар; 2 хромосома – жыныс хромосомалары (XX немесе XY)."], [7, "Әйелдің барлық жұмыртқа жасушасында X бар; ер адам сперматозоидтарының жартысында X, жартысында Y болады."], [10, "Аутосома – 44, жыныс хромосомасы – 2. Баланың жынысын әкесінің сперматозоиды анықтайды."]]
+      }
+    ],
+    extra: [
+      {
+        id: "x38-1",
+        n: "1-жаттығу",
+        q: "Әйелдің жұмыртқа жасушасында және ер адамның сперматозоидында хромосомалардың қандай жиынтығы болады?",
+        kind: "q",
+        ch: [{ l: "Жұмыртқа жасушасы", o: ["44 + XX", "22 + X", "22 + Y", "23 + X"], a: 1 }, { l: "Сперматозоидтар", o: ["барлығы 22 + Y", "50% 22 + X және 50% 22 + Y", "44 + XY", "барлығы 22 + X"], a: 1 }],
+        steps: [[1, "Гаметалардағы хромосома жиынтығын анықтау керек."], [6, "Мейоз кезінде гаметаларға әр жұптан бір хромосома түседі – гаплоидты жиынтық."], [8, "Әйел: 44 + XX → гаметасы 22 + X. Ер: 44 + XY → гаметалары 22 + X немесе 22 + Y."], [10, "Жұмыртқа жасушасы – 22 + X; сперматозоидтардың 50%-ы 22 + X, 50%-ы 22 + Y."]]
+      },
+      {
+        id: "x38-2",
+        n: "2-жаттығу",
+        q: "Жынысты анықтау әдістеріне сұрақтар.",
+        kind: "q",
+        ch: [{ l: "Қолтырауынның жынысы немен анықталады?", o: ["Жыныс хромосомаларымен", "Жұмыртқа дамитын температурамен", "Аналық жұмыртқа жасушасымен"], a: 1 }, { l: "Құстарда қай жыныс гетерогаметалы?", o: ["Аталық", "Аналық", "Екеуі де гомогаметалы"], a: 1 }],
+        steps: [[1, "Жынысты анықтаудың әртүрлі жолдары сұралады."], [6, "Фенотиптік анықтауда жыныс орта жағдайына, генотиптікте гаметалардың хромосомаларына байланысты."], [10, "Қолтырауынның жынысы температураға байланысты (фенотиптік анықтау). Құстар мен көбелектерде аналық жыныс гетерогаметалы."]]
+      }
+    ]
+  },
+  /* ---------------- §39 ---------------- */
+  {
+    id: "p39",
+    num: "§39",
+    title: "Гемофилия және дальтонизм – жыныспен тіркес тұқым қуалау мысалдары",
+    youtubeUrl: "",
+    ytQuery: "жыныспен тіркес тұқым қуалау гемофилия дальтонизм",
+    theory: `
+<p><b>Жыныспен тіркес белгілер</b> – жыныс хромосомасында орналасқан гендердің белгілері. Адамда Y-хромосомасында тіршілікке маңызды ген іс жүзінде болмайды, сондықтан жыныспен тіркес гендер – <b>X-хромосомадағы</b> гендер.</p>
+<p>Ұл бала X-хромосоманы анасынан, Y-ті әкесінен алады. Сондықтан жыныспен тіркес белгілер анасынан ұлы мен қызына, ал әкесінен тек қызына беріледі.</p>
+<h4>Гемофилия және дальтонизм</h4>
+<p>Екі ауруды да X-хромосомадағы геннің <b>рецессивті аллелі</b> анықтайды; доминантты аллель аурудың болмауына жауап береді. Бұл сайтта: X<sup>H</sup> – қалыпты ұю, X<sup>h</sup> – гемофилия; X<sup>D</sup> – түсті қалыпты ажырату, X<sup>d</sup> – дальтонизм.</p>
+<table class="mini"><tr><th>Генотип</th><th>Фенотип</th></tr>
+<tr><td>X<sup>H</sup>X<sup>H</sup></td><td>сау әйел</td></tr>
+<tr><td>X<sup>H</sup>X<sup>h</sup></td><td>сау әйел – <b>тасымалдаушы</b></td></tr>
+<tr><td>X<sup>h</sup>X<sup>h</sup></td><td>ауру әйел</td></tr>
+<tr><td>X<sup>H</sup>Y</td><td>сау ер</td></tr>
+<tr><td>X<sup>h</sup>Y</td><td>ауру ер</td></tr></table>
+<p>Ер адамда X-хромосома біреу ғана, сондықтан бір рецессивті аллельдің өзі аурудың көрінуіне жеткілікті.</p>
+<h4>Мысықтардың түсі</h4>
+<p>Ген X-хромосомада: X<sup>A</sup> – сарғыш (доминантты), X<sup>a</sup> – қара. Аталықтар тек қара (X<sup>a</sup>Y) немесе сарғыш (X<sup>A</sup>Y) болады. Аналықтар: қара X<sup>a</sup>X<sup>a</sup>, сарғыш X<sup>A</sup>X<sup>A</sup> немесе «тасбақарең» X<sup>A</sup>X<sup>a</sup>.</p>
+<p><b>Жыныс бақылауындағы белгілер</b> – аутосомада орналасқан, бірақ көрінуі жынысқа байланысты белгілер (мысалы, ер адамда шаштың түсуі).</p>
+<p class="terms"><b>Терминдер:</b> жыныспен тіркес ген (белгі), жыныс бақылауындағы ген (белгі), тасымалдаушы.</p>`,
+    book: [
+      {
+        id: "b39-1",
+        n: "Талдау, 1",
+        q: "Гетерозиготалы әйелдегі X-хромосомада болатын рецессивті белгінің ұлдары мен қыздарына берілуін сызба түрінде көрсет: гемофилия генін тасымалдаушы әйел сау еркекке тұрмысқа шықты. Балалары қандай болуы мүмкін?",
+        kind: "x",
+        genes: [HEMO],
+        P: ["XHXh", "XHY"],
+        concl: "Қыздарының бәрі сау (жартысы – тасымалдаушы), ал ұлдарының жартысы гемофилиямен ауырады. Ауру гені ұлдарға анасынан беріледі."
+      },
+      {
+        id: "b39-2",
+        n: "Талдау, 2",
+        q: "X-хромосомада болатын белгіні ұлдың әкесінен ала алмайтынын мысалмен дәлелде: дальтоник еркек (XᵈY) түсті қалыпты ажырататын гомозиготалы әйелге (XᴰXᴰ) үйленді. Балалары қандай болады?",
+        kind: "x",
+        genes: [DALT],
+        P: ["XDXD", "XdY"],
+        concl: "Ұлдардың бәрі сау: олар X-хромосоманы анасынан алады. Қыздардың бәрі сау, бірақ әкесінен Xᵈ алғандықтан тасымалдаушы болады."
+      }
+    ],
+    extra: [
+      { id: "x39-1", n: "1-жаттығу", q: "Дальтонизм генін тасымалдаушы әйел дальтоник еркекке тұрмысқа шықты. Балалары қандай болуы мүмкін?", kind: "x", genes: [DALT], P: ["XDXd", "XdY"] },
+      { id: "x39-2", n: "2-жаттығу", q: "Мысықтарда X<sup>A</sup> – сарғыш, X<sup>a</sup> – қара, X<sup>A</sup>X<sup>a</sup> – тасбақарең. Қара аналық мысық сарғыш аталықпен шағылыстырылды. Ұрпақты анықта.", kind: "x", genes: [CAT], P: ["XaXa", "XAY"], sexWords: { F: "аналық", M: "аталық" } },
+      { id: "x39-3", n: "3-жаттығу", q: "Тасбақарең аналық мысық (X<sup>A</sup>X<sup>a</sup>) қара аталықпен (X<sup>a</sup>Y) шағылыстырылды. Ұрпақты анықта.", kind: "x", genes: [CAT], P: ["XAXa", "XaY"], sexWords: { F: "аналық", M: "аталық" } }
+    ]
+  },
+  /* ---------------- §40 ---------------- */
+  {
+    id: "p40",
+    num: "§40",
+    title: "Адам қан топтарының тұқым қуалау заңдылықтары және резус-факторы",
+    youtubeUrl: "",
+    ytQuery: "қан топтарының тұқым қуалауы резус фактор 9 сынып",
+    theory: `
+<p>Доминирлеудің 3 типі бар: толық, толымсыз және <b>кодоминирлеу</b> – екі доминантты аллель бірге әрекеттесіп, жаңа белгі береді. Адамның қан топтары осылай тұқым қуалайды.</p>
+<p>Қан тобы эритроциттердегі <b>агглютиногендер</b> (A және B антигендері) мен плазмадағы <b>агглютининдер</b> (α және β антиденелері) арқылы анықталады. Кітаптағы белгілеу: A, B – доминантты аллельдер, 0 – рецессивті аллель.</p>
+<table class="mini"><tr><th>Қан тобы</th><th>Генотип</th><th>Плазмадағы антидене</th><th>Гаметалар</th></tr>
+<tr><td>I (0)</td><td>00</td><td>α және β</td><td>тек 0</td></tr>
+<tr><td>II (A)</td><td>AA немесе A0</td><td>β</td><td>A; A және 0</td></tr>
+<tr><td>III (B)</td><td>BB немесе B0</td><td>α</td><td>B; B және 0</td></tr>
+<tr><td>IV (AB)</td><td>AB</td><td>жоқ</td><td>A және B</td></tr></table>
+<p>I топ – <b>әмбебап донор</b>, IV топ – <b>әмбебап реципиент</b>. Сәйкес келмейтін қан құйылса, эритроциттер жабысады – <b>агглютинация</b>. I топта гетерозигота, IV топта гомозигота болмайды.</p>
+<div class="scheme">P: I (00) × IV (AB)<br>G: 0 &nbsp;&nbsp;&nbsp; A, B<br>F: A0 (II) : B0 (III) = 1 : 1 – балалар ата-анасының қан тобын алмайды</div>
+<h4>Резус-фактор</h4>
+<p>Резус-фактор – эритроцит бетіндегі ерекше нәруыз. Оң резус (Rh⁺) – AA немесе Aa, теріс резус (Rh⁻) – aa. Оң резусты гетерозиготалы ата-анадан (Aa × Aa) теріс резусты бала туу ықтималдығы – 25%.</p>
+<p><b>Резус-конфликт</b> анасы теріс резусты, ал баласы оң резусты болғанда дамиды: ана ағзасы бала эритроциттеріне антидене түзеді, нәрестеде гемолитикалық сарыауру пайда болуы мүмкін. Әкесі теріс, анасы оң резусты болса, резус-конфликт дамымайды.</p>
+<p class="terms"><b>Терминдер:</b> кодоминирлеу, әмбебап донор, әмбебап реципиент, агглютиногендер, агглютининдер, резус-фактор, резус-конфликт.</p>`,
+    book: [
+      __spreadProps(__spreadValues({ id: "b40-1", n: "Талдау 1(1)", q: "P: ♀ I × ♂ III гетерозиготалы. Балалардың қан тобы қандай болуы мүмкін?" }, BL), { P: ["00", "B0"] }),
+      __spreadProps(__spreadValues({ id: "b40-2", n: "Талдау 1(2)", q: "P: ♀ IV × ♂ II гомозиготалы. Балалардың қан тобы қандай болуы мүмкін?" }, BL), { P: ["AB", "AA"] }),
+      __spreadProps(__spreadValues({ id: "b40-3", n: "Талдау 1(3)", q: "P: ♀ IV × ♂ III гомозиготалы. Балалардың қан тобы қандай болуы мүмкін?" }, BL), { P: ["AB", "BB"] }),
+      __spreadProps(__spreadValues({ id: "b40-4", n: "Талдау 1(4)", q: "P: ♀ I × ♂ II гетерозиготалы. Балалардың қан тобы қандай болуы мүмкін?" }, BL), { P: ["00", "A0"] }),
+      __spreadProps(__spreadValues({ id: "b40-5", n: "Талдау 1(5)", q: "P: ♀ IV × ♂ III гетерозиготалы. Балалардың қан тобы қандай болуы мүмкін?" }, BL), { P: ["AB", "B0"] }),
+      __spreadProps(__spreadValues({ id: "b40-6", n: "Талдау 1(6)", q: "P: ♀ I × ♂ III гомозиготалы. Балалардың қан тобы қандай болуы мүмкін?" }, BL), { P: ["00", "BB"] }),
+      __spreadProps(__spreadValues({
+        id: "b40-7",
+        n: "Синтез, 2",
+        q: "Қан тобы IV ағайынды екі жігіттің біреуі I топты қызға үйленді. Олардың ұлдарының біреуінде II, екіншісінде III қан тобы (ата-анасының екеуінде де жоқ) анықталды. Будандастыру сызбасы арқылы генетикалық заңдылық сақталатынын дәлелде."
+      }, BL), {
+        P: ["00", "AB"],
+        ch: [{ l: "Ата-анасында жоқ II және III топты балалар тууы мүмкін бе?", o: ["Жоқ, бұл мүмкін емес", "Иә: I × IV некесінде балалар тек II немесе III топты болады"], a: 1 }],
+        concl: "I × IV некесінде барлық бала II (A0) немесе III (B0) топты болады. Ұлдардың қан тобы генетикалық заңдылыққа толық сәйкес."
+      }),
+      {
+        id: "b40-8",
+        n: "Мәтіндегі мысал",
+        q: "Ата-ананың екеуі де оң резусты гетерозиготалар (Aa). Теріс резусты бала туу ықтималдығы қандай?",
+        kind: "g",
+        genes: [{ s: "A", d: "оң резус|оң|резус-оң|rh+", r: "теріс резус|теріс|резус-теріс|rh-", tr: "резус-фактор" }],
+        P: ["Aa", "Aa"],
+        nums: [{ l: "Теріс резусты бала туу ықтималдығы, %", a: 25, tol: 0.5 }],
+        concl: "Оң резусты гетерозиготалы ата-анадан теріс резусты (aa) бала туу ықтималдығы – 25%."
+      }
+    ],
+    extra: [
+      __spreadProps(__spreadValues({ id: "x40-1", n: "1-жаттығу", q: "Анасының қан тобы II (гетерозиготалы), әкесінікі III (гетерозиготалы). Балалардың қан тобы қандай болуы мүмкін?" }, BL), { P: ["A0", "B0"] }),
+      {
+        id: "x40-2",
+        n: "2-жаттығу",
+        q: "Анасы – теріс резусты (aa), әкесі – оң резусты гомозигота (AA). Балалары қандай резусты болады? Резус-конфликт қаупі бар ма?",
+        kind: "g",
+        genes: [{ s: "A", d: "оң резус|оң|резус-оң|rh+", r: "теріс резус|теріс|резус-теріс|rh-", tr: "резус-фактор" }],
+        P: ["aa", "AA"],
+        ch: [{ l: "Резус-конфликт қаупі бар ма?", o: ["Жоқ", "Иә: анасы теріс резусты, ал балалардың бәрі оң резусты"], a: 1 }],
+        concl: "Барлық бала оң резусты (Aa), ал анасы теріс резусты, сондықтан резус-конфликт қаупі бар."
+      },
+      {
+        id: "x40-3",
+        n: "3-жаттығу",
+        q: "Баланың қан тобы I, анасынікі II. Әкесінің қан тобы IV болуы мүмкін бе?",
+        kind: "q",
+        ch: [{ l: "Әкесі IV топ болуы мүмкін бе?", o: ["Иә, мүмкін", "Жоқ: IV топта (AB) 0 аллелі жоқ, ал I топты бала (00) әкесінен 0 алуы керек"], a: 1 }],
+        steps: [[1, "Бала – I топ, анасы – II топ. Әкесі IV топ бола ма?"], [3, "I топ – 00; II топ – AA немесе A0; IV топ – AB."], [6, "Бала аллельдің бірін анасынан, бірін әкесінен алады (гаметалар тазалығы)."], [7, "Бала 00 болуы үшін анасы да (A0), әкесі де 0 гаметасын беруі керек."], [8, "IV топ (AB) тек A немесе B гаметасын береді, 0 гаметасы жоқ."], [10, "Әкесі IV топ бола алмайды."]]
+      }
+    ]
+  },
+  /* ---------------- §41 ---------------- */
+  {
+    id: "p41",
+    num: "§41",
+    title: "Адам генетикасы және оның зерттеу әдістері",
+    youtubeUrl: "",
+    ytQuery: "адам генетикасы зерттеу әдістері генеалогиялық егіздік",
+    theory: `
+<p>Тұқым қуалаудың негізгі заңдылықтары адамға да толық сәйкес келеді, бірақ адам генетикасында <b>гибридологиялық әдіс қолданылмайды</b>: адамға тәжірибе жасауға болмайды, ұрпақ саны аз, ұрпақ ауысуы ұзақ.</p>
+<table class="mini"><tr><th>Әдіс</th><th>Не анықтайды?</th></tr>
+<tr><td>Генеалогиялық (шежіре)</td><td>Белгінің тұқым қуалау типін: доминантты не рецессивті, аутосомалы не жыныспен тіркес</td></tr>
+<tr><td>Цитогенетикалық</td><td>Хромосомалар санының, пішінінің өзгерісін (1956 ж. – адамда 46 хромосома; 1959 ж. – Даун ауруында 47 хромосома)</td></tr>
+<tr><td>Егіздік</td><td>Белгінің дамуына тұқым қуалау мен ортаның үлесін (монозиготалы және дизиготалы егіздерді салыстыру)</td></tr>
+<tr><td>Иммуногенетикалық</td><td>Қан топтары, резус-конфликт, трансплантацияда донорды таңдау</td></tr>
+<tr><td>Биохимиялық</td><td>Ферменттердің бұзылуы (қант диабеті, фенилкетонурия)</td></tr>
+<tr><td>Популяциялық-статистикалық</td><td>Популяциядағы аллельдер мен генотиптердің жиілігін (Харди–Вайнберг теңдеуі, 1908 ж.)</td></tr></table>
+<p>Шежіре құруда ұрпақтар рим цифрларымен, бір ұрпақтағы адамдар туу реті бойынша араб цифрларымен белгіленеді. <b>Пенетранттылық</b> – геннің дара фенотипінде көріну пайызы.</p>
+<p>Егіздер жалпы туудың шамамен 1%-ын құрайды, олардың 1/3 бөлігі – монозиготалы (бір жұмыртқалы). Монозиготалы егіздердің хромосома жиынтығы бірдей, ал дизиготалы егіздердің шамамен 50% гені бірдей.</p>
+<p class="terms"><b>Терминдер:</b> генеалогиялық, егіздік, цитогенетикалық, иммуногенетикалық, биохимиялық, популяциялық-статистикалық әдіс; генофонд, пенетранттылық.</p>`,
+    bookNote: "Бұл параграфта оқулық есептеу есептерін бермейді, тек сұрақтар бар. Мысалы: «Неге гибридологиялық әдіс адам генетикасына қолданылмайды, ал негізгісі генеалогиялық әдіс болып табылады?», «Биохимиялық және иммунологиялық әдісті салыстырыңдар». Әдістерді бекіту үшін «Қосымша есептер» қойындысына өтіңдер.",
+    book: [],
+    extra: [
+      {
+        id: "x41-1",
+        n: "1-жаттығу (шежіре)",
+        q: "Шежіре бойынша ата-ананың екеуі де сау, бірақ олардың баласы аутосомалы-рецессивті тұқым қуалайтын аурумен ауырады (A – сау, a – ауру). Ата-ананың генотипі қандай? Келесі баланың ауру болу ықтималдығы қандай?",
+        kind: "g",
+        genes: [DIS],
+        P: ["Aa", "Aa"],
+        given: ["A – сау (доминантты); a – ауру (рецессивті)", "P: ♀ сау × ♂ сау", "Баласы – ауру (aa)"],
+        reason: "Ауру бала – aa: ол a аллелінің бірін анасынан, бірін әкесінен алған. Ата-ана сау, демек екеуі де Aa (тасымалдаушы).",
+        find: "Ата-ана генотиптері; ауру бала туу ықтималдығы",
+        nums: [{ l: "Келесі баланың ауру болу ықтималдығы, %", a: 25, tol: 0.5 }],
+        law: "Генеалогиялық әдіспен анықталған аутосомалы-рецессивті тұқым қуалау; Мендельдің ажырау заңы."
+      },
+      {
+        id: "x41-2",
+        n: "2-жаттығу",
+        q: "Адам генетикасының әдістеріне сұрақтар.",
+        kind: "q",
+        ch: [{ l: "Даун ауруындағы хромосома санының өзгерісін қай әдіс анықтайды?", o: ["Генеалогиялық", "Цитогенетикалық", "Егіздік", "Популяциялық-статистикалық"], a: 1 }, { l: "Белгінің дамуына орта мен тұқым қуалаудың үлесін қай әдіс анықтайды?", o: ["Егіздік", "Биохимиялық", "Цитогенетикалық", "Иммуногенетикалық"], a: 0 }],
+        nums: [{ l: "Даун ауруында хромосома саны", a: 47, tol: 0 }],
+        steps: [[1, "Адам генетикасы әдістерінің мүмкіндіктері сұралады."], [6, "Цитогенетикалық әдіс хромосомаларды бояп, микроскоппен зерттейді; егіздік әдіс монозиготалы және дизиготалы егіздерді салыстырады."], [10, "Даун ауруы цитогенетикалық әдіспен анықталады (47 хромосома, 21-жұпта артық хромосома). Орта мен тұқым қуалаудың үлесін егіздік әдіс анықтайды."]]
+      },
+      {
+        id: "x41-3",
+        n: "3-жаттығу",
+        q: "Егіздер жалпы туудың шамамен 1%-ын құрайды, олардың 1/3 бөлігі монозиготалы. 3000 егіз жұптың шамамен нешеуі монозиготалы болады?",
+        kind: "q",
+        nums: [{ l: "Монозиготалы егіз жұптар саны", a: 1e3, tol: 0 }],
+        steps: [[1, "Барлығы 3000 егіз жұп, оның 1/3 бөлігі монозиготалы."], [8, "3000 × 1/3 = 1000."], [10, "Шамамен 1000 жұп монозиготалы, қалған 2000 жұп – дизиготалы."]]
+      }
+    ]
+  },
+  /* ---------------- §42 ---------------- */
+  {
+    id: "p42",
+    num: "§42",
+    title: "Адамның тұқым қуалайтын ауруларының алдын алу. Генеалогиялық шежіре құрастыру",
+    youtubeUrl: "",
+    ytQuery: "генеалогиялық шежіре құрастыру тұқым қуалайтын аурулар",
+    theory: `
+<p><b>Медициналық генетика</b> тұқым қуалайтын аурулардың алдын алуды зерттейді. Зиянды мутациялар қоршаған ортаның мутагендермен ластануына сай көбейеді.</p>
+<ul><li><b>Мутагендер:</b> радиоактивті сәуле, ультракүлгін сәуле, жоғары электрмагниттік өріс, кофеин; алкоголь мен никотин жыныс жасушаларының сапасына әсер етеді.</li>
+<li><b>Хромосомалық аурулар:</b> Даун ауруы – 47 хромосома.</li>
+<li>Гемофилия гені үшін жаңа мутацияның жиілігі – шамамен 1 : 50 000.</li></ul>
+<h4>Туыстық некенің қаупі</h4>
+<p>Рецессивті мутациялар гетерозиготада жасырын беріледі. Жақын туыстардың екеуі де бір рецессивті аллельді тасымалдауы ықтимал, сондықтан олардың балаларында рецессивті ауру жиі көрінеді. Қазақ дәстүрінде <b>жеті атаға дейін</b> қыз алыспау – популяцияны генетикалық тұрғыда қорғаған салт.</p>
+<h4>Шежіре белгілері</h4>
+<p>□ – ер адам, ○ – әйел; ■ / ● – белгісі бар адам. Ұрпақтар рим цифрларымен (I, II, III), бір ұрпақтағылар туу реті бойынша араб цифрларымен белгіленеді.</p>
+<p>Тек аурулар ғана емес, белгілі бір ауруларға бейімділік те тұқым қуалайды. Дегенмен денсаулықты сақтаудағы шешуші фактор – <b>салауатты өмір салты</b>.</p>
+<p class="terms"><b>Терминдер:</b> медициналық генетика, мутация, радиоактивті сәуле, Даун ауруы, гемофилия.</p>`,
+    bookNote: "Оқулықтағы практикалық жұмыс (№6 модельдеу): кез келген тұқым қуалайтын белгіні (көз, шаш түсі, бұйралық, оңқайлық, сепкіл, иектегі шұқыр т.б.) таңдап, туыстарыңда оның байқалуын сипатта. Сосын осы белгі бойынша өз шежіреңді құрастырып, оқулықтағы 63-суретпен салыстыр. Таңдаған белгінің тұқым қуалау типін анықтауға бола ма, қорытынды жаса. Шежіре белгілері: □ – ер адам, ○ – әйел, ■ / ● – белгісі бар адам. Бұл тапсырма дәптерде орындалады.",
+    book: [],
+    extra: [
+      {
+        id: "x42-1",
+        n: "1-жаттығу",
+        q: "Немере туыстар (ағасы мен қарындасы) – екеуі де сау, бірақ екеуі де аутосомалы-рецессивті ауру генін тасымалдайды (Aa). Олардың балаларында ауру көріну ықтималдығы қандай?",
+        kind: "g",
+        genes: [DIS],
+        P: ["Aa", "Aa"],
+        nums: [{ l: "Ауру бала туу ықтималдығы, %", a: 25, tol: 0.5 }],
+        concl: "Тасымалдаушылар некесінде әр баланың ауру болу ықтималдығы – 25%. Сондықтан жақын туыстар арасындағы неке қауіпті."
+      },
+      {
+        id: "x42-2",
+        n: "2-жаттығу",
+        q: "Гемофилиямен ауыратын еркек (XʰY) сау гомозиготалы әйелге (XᴴXᴴ) үйленді. Балалары қандай болады? Қыздарының неше пайызы тасымалдаушы?",
+        kind: "x",
+        genes: [HEMO],
+        P: ["XHXH", "XhY"],
+        nums: [{ l: "Тасымалдаушы қыздардың үлесі (қыздардың ішінде), %", a: 100, tol: 0 }],
+        concl: "Балалардың бәрі сау. Ұлдар X-ті анасынан алады, сондықтан сау; қыздардың бәрі әкесінен Xʰ алып, тасымалдаушы болады."
+      },
+      {
+        id: "x42-3",
+        n: "3-жаттығу",
+        q: "Тұқым қуалайтын аурулардың алдын алуға сұрақтар.",
+        kind: "q",
+        ch: [{ l: "Төмендегілердің қайсысы мутаген?", o: ["Радиоактивті сәуле", "Дәрумендер", "Таза ауа", "Салауатты ұйқы"], a: 0 }, { l: "Неге жақын туыстар арасындағы неке қауіпті?", o: ["Балалардың бойы аласа болады", "Екі ата-ана бір рецессивті аллельді тасымалдауы ықтимал, сондықтан рецессивті ауру жиі көрінеді", "Доминантты белгілер жоғалады"], a: 1 }],
+        steps: [[1, "Мутагендер мен туыстық некенің қаупі сұралады."], [6, "Мутагендер – мутация жиілігін арттыратын факторлар. Рецессивті мутациялар гетерозиготада жасырын беріледі."], [10, "Радиоактивті сәуле – мутаген. Туыстардың екеуі де бір рецессивті аллельді тасымалдауы ықтимал, сондықтан олардың балаларында рецессивті ауру көбірек көрінеді."]]
+      }
+    ]
+  },
+  /* ---------------- §43 ---------------- */
+  {
+    id: "p43",
+    num: "§43",
+    title: "Заманауи ауылшаруашылық технологиялары және өнімділігі жоғары ауылшаруашылықты енгізудің баламалы жолдары",
+    youtubeUrl: "",
+    ytQuery: "гетерозис полиплоидия гендік инженерия селекция",
+    theory: `
+<p><b>Гетерозис</b> – туыс емес формаларды будандастырғанда <b>бірінші ұрпақ</b> будандарында өнімділіктің, тіршілік қабілетінің, өсімталдықтың артуы. Келесі ұрпақта гетерозис әсері төмендейді, сондықтан мұндай будандар тұқым алу үшін қолданылмайды. Өсімдік шаруашылығында (жүгері, құмай, пияз, қызылша, қияр) кең қолданылады.</p>
+<p><b>Бағытталған мутагенез</b> – мутация мөлшерін саналы түрде арттыру. Ең тиімді нысан – микроағзалар мен саңырауқұлақтар (пеницилл, ашытқылар), өсімдіктерде сирек, жануарларда өте сирек қолданылады.</p>
+<p><b>Полиплоидия</b> – хромосома санын еселеп арттыру. Полиплоидты өсімдіктердің вегетативтік массасы үлкен (бидай, қарақұмық, жүгері сорттары). Мысалы, қарбыздың диплоидты, триплоидты және тетраплоидты түрлері бар.</p>
+<div class="scheme">2n – диплоид, 3n – триплоид, 4n – тетраплоид</div>
+<p><b>Г.Д. Карпеченко</b> (1924–1925) полиплоидия арқылы шомыр мен қырыққабаттың будандаспауын жеңді: будан ұрпақсыз болған, себебі хромосомалары конъюгацияланбаған. Диплоидты гаметалар мен тетраплоидты зигота алғанда мейоз қалыпты жүрді. Осы жолмен қарабидай мен бидайдың буданы – <b>тритикале</b> алынды.</p>
+<p><b>Гендік инженерия</b> – генетикалық материалдың жаңа үйлесімін мақсатты түрде жасау. Негізі: ДНҚ-ны кесетін ферменттер, ДНҚ-ны тігетін ферменттер (лигазалар), ДНҚ мен РНҚ синтездейтін вирус ферменттері. Мысалы, адам инсулинінің гені бактерияға енгізіледі.</p>
+<p class="terms"><b>Терминдер:</b> мутация, полиплоидия, гетерозис, бағытталған мутагенез, будандастыру, гендік инженерия және модификация.</p>`,
+    bookNote: "Бұл параграфта оқулық есептеу есептерін бермейді. Сұрақтар: «Гендік инженерия дегеніміз не?», «Г.Д. Карпеченко түраралық шағылыстыруды қалай жүзеге асырды?», «Өсімдіктердің жоғары өнімді сорттарын алудағы полиплоидияның рөлін бағалаңдар». Хромосома санына арналған есептер «Қосымша есептер» қойындысында.",
+    book: [],
+    extra: [
+      {
+        id: "x43-1",
+        n: "1-жаттығу",
+        q: "Қарбыздың диплоидты жасушасында 22 хромосома бар (2n = 22). Триплоидты және тетраплоидты қарбыздың жасушасында неше хромосома болады?",
+        kind: "q",
+        nums: [{ l: "Триплоид (3n)", a: 33, tol: 0 }, { l: "Тетраплоид (4n)", a: 44, tol: 0 }],
+        steps: [[1, "2n = 22 берілген. 3n және 4n табу керек."], [3, "2n = 22, демек n = 11."], [6, "Полиплоидия – хромосома санының еселеп артуы."], [8, "3n = 3 × 11 = 33; 4n = 4 × 11 = 44."], [9, "Тексеру: 2n = 2 × 11 = 22 ✓."], [10, "Триплоид – 33, тетраплоид – 44 хромосома."]]
+      },
+      {
+        id: "x43-2",
+        n: "2-жаттығу",
+        q: "Шомырда да, қырыққабатта да 2n = 18. Карпеченко алған алғашқы будан жасушасында неше хромосома болды? Тетраплоидты будан жасушасында ше?",
+        kind: "q",
+        nums: [{ l: "Алғашқы будан жасушасы", a: 18, tol: 0 }, { l: "Тетраплоидты будан жасушасы", a: 36, tol: 0 }],
+        steps: [[1, "Шомыр 2n = 18, қырыққабат 2n = 18. Будан жасушасындағы хромосома санын табу керек."], [3, "Әр түрдің гаметасында n = 9."], [7, "Алғашқы будан: шомыр гаметасы (9) + қырыққабат гаметасы (9). Тетраплоид: диплоидты гаметалар (18 + 18)."], [8, "9 + 9 = 18; 18 + 18 = 36."], [10, "Алғашқы буданда 18 хромосома (ұрпақсыз, хромосомалар жұптаспайды), тетраплоидты буданда 36 хромосома – мейоз қалыпты жүреді."]]
+      },
+      {
+        id: "x43-3",
+        n: "3-жаттығу",
+        q: "Селекция әдістеріне сұрақтар.",
+        kind: "q",
+        ch: [{ l: "Гетерозис қай ұрпақта ең жоғары көрінеді?", o: ["Бірінші ұрпақта (F₁)", "Екінші ұрпақта (F₂)", "Барлық ұрпақта бірдей"], a: 0 }, { l: "Бағытталған мутагенез қай нысанда ең тиімді?", o: ["Жануарларда", "Микроағзалар мен саңырауқұлақтарда", "Адамда"], a: 1 }],
+        steps: [[1, "Гетерозис пен мутагенездің ерекшеліктері сұралады."], [6, "Гетерозис F₁ будандарында пайда болып, келесі ұрпақта төмендейді. Микроағзалар тез көбейеді, сондықтан пайдалы мутанттарды оңай іріктеуге болады."], [10, "Гетерозис – F₁-де; бағытталған мутагенез микроағзалар мен саңырауқұлақтарда ең тиімді."]]
+      }
+    ]
+  }
+];
+const ORG_MAP = {
+  "b33-1": "pea",
+  "x33-1": "pea",
+  "x33-2": "pea",
+  "x33-3": "flower",
+  "b34-1": "mouse",
+  "b34-2": "mouse",
+  "b34-3": "mouse",
+  "b34-4": "mouse",
+  "x34-1": "tomato",
+  "x34-2": "plant",
+  "x34-3": "pea",
+  "b35-1": "human",
+  "b35-2": "human",
+  "b35-3": "human",
+  "b35-4": "human",
+  "x35-1": "pea",
+  "x35-2": "pea",
+  "x35-3": "pea",
+  "b36-1": "flower",
+  "b36-2": "mouse",
+  "b36-3": "pea",
+  "x36-1": "flower",
+  "x36-2": "flower",
+  "x36-3": "pea",
+  "b37-e1": "tomato",
+  "b37-e2": "human",
+  "b37-1": "guinea",
+  "b37-2": "chicken",
+  "b37-3": "plant",
+  "b37-4a": "capsule",
+  "b37-4b": "capsule",
+  "b37-5": "chicken",
+  "b37-6": "dog",
+  "b37-7": "pea",
+  "b37-8": "sheep",
+  "b37-9": "guinea",
+  "b37-10": "human",
+  "b37-11": "human",
+  "b37-12": "human",
+  "b37-13": "mouse",
+  "b37-d1": "melon",
+  "b37-d2a": "pea",
+  "b37-d2b": "pea",
+  "b37-d3a": "guinea",
+  "b37-d3b": "guinea",
+  "b37-d4": "chicken",
+  "b37-d5": "chicken",
+  "b37-d6": "capsule",
+  "b37-d7": "berry",
+  "b37-d8": "chicken",
+  "x37-1": "guinea",
+  "x37-2": "pea",
+  "x37-3": "human",
+  "x39-2": "cat",
+  "x39-3": "cat"
+};
+function orgOf(p) {
+  return ORG_MAP[p.id] || "human";
+}
+const ORG_NAME = { pea: "бұршақ", flower: "гүл", mouse: "тышқан", tomato: "қызанақ", plant: "бұршақ өсімдігі", human: "адам", guinea: "теңіз шошқасы", chicken: "тауық", capsule: "сасық меңдуана", dog: "ит", sheep: "қой", melon: "қарбыз", berry: "бүлдірген", cat: "мысық" };
+function hasW(name, w) {
+  return new RegExp("(^|[^A-Za-z\\u0400-\\u04FF])" + w, "i").test(name);
+}
+const COLORS = [["қызыл күрең", "#8e2f5a"], ["күрең", "#8e2f5a"], ["қызғылт", "#f4a3bd"], ["қызыл", "#d8342a"], ["сарғыш", "#f08a24"], ["тасбақа", "#f08a24"], ["сары", "#f2c230"], ["жасыл", "#5cae46"], ["қара", "#2d2a28"], ["қою", "#2d2a28"], ["қоңыр", "#8a5a2b"], ["сұр", "#a3a3a0"], ["ашық", "#e9c46a"], ["ақ", "#f7f5ef"]];
+function colorIn(name, def) {
+  for (const [w, c] of COLORS) if (hasW(name, w)) return c;
+  return def;
+}
+let SVGID = 0;
+function drawOrg(org, name, sex) {
+  const n = " " + String(name || "").toLowerCase() + " ";
+  const id = "o" + SVGID++;
+  const c = colorIn(n, null);
+  const outline = "#1b2a1f";
+  const S = (b) => `<svg viewBox="0 0 100 100" class="org" aria-hidden="true">${b}</svg>`;
+  const sh = '<ellipse cx="50" cy="92" rx="30" ry="5" fill="#00000018"/>';
+  if (org === "pea") {
+    const col = c || "#e8d17a";
+    const wr = hasW(n, "бұдыр");
+    const body = wr ? `<path d="M50 22 C60 20 64 30 72 30 C80 36 76 46 80 52 C82 62 72 66 70 74 C62 82 54 76 46 80 C36 80 34 70 26 66 C18 58 24 50 20 42 C22 32 32 34 36 26 C40 20 46 24 50 22Z" fill="${col}" stroke="${outline}" stroke-width="2"/><path d="M38 40 q6 6 0 12 M60 36 q-4 8 2 14 M48 60 q6 4 12 0" stroke="#0002" stroke-width="2" fill="none"/>` : `<circle cx="50" cy="52" r="30" fill="${col}" stroke="${outline}" stroke-width="2"/><ellipse cx="40" cy="40" rx="9" ry="6" fill="#fff8"/>`;
+    return S(sh + body + '<circle cx="42" cy="52" r="3" fill="#1b2a1f"/><circle cx="58" cy="52" r="3" fill="#1b2a1f"/><path d="M44 62 q6 5 12 0" stroke="#1b2a1f" stroke-width="2.5" fill="none" stroke-linecap="round"/>');
+  }
+  if (org === "plant") {
+    const tall = !hasW(n, "аласа");
+    const top = tall ? 12 : 48;
+    return S(sh + `<rect x="30" y="80" width="40" height="12" rx="3" fill="#b5653a"/><path d="M50 82 V${top}" stroke="#3f8a3a" stroke-width="5"/>` + [0, 1, 2].filter((i) => top + i * 18 < 74).map((i) => `<ellipse cx="${i % 2 ? 62 : 38}" cy="${top + 10 + i * 18}" rx="12" ry="6" fill="#6dbb4a" transform="rotate(${i % 2 ? -25 : 25} ${i % 2 ? 62 : 38} ${top + 10 + i * 18})"/>`).join("") + `<circle cx="50" cy="${top}" r="7" fill="#f2c230"/>`);
+  }
+  if (org === "flower") {
+    const col = c || "#d8342a";
+    return S(`<path d="M50 92 V54" stroke="#3f8a3a" stroke-width="4"/><ellipse cx="62" cy="76" rx="10" ry="4" fill="#5cae46" transform="rotate(-30 62 76)"/>` + [0, 72, 144, 216, 288].map((a) => `<ellipse cx="50" cy="26" rx="11" ry="17" fill="${col}" stroke="${outline}" stroke-width="1.5" transform="rotate(${a} 50 42)"/>`).join("") + '<circle cx="50" cy="42" r="8" fill="#f2c230" stroke="#1b2a1f" stroke-width="1.5"/>');
+  }
+  if (org === "tomato") {
+    const col = c || "#d8342a";
+    return S(sh + `<circle cx="50" cy="56" r="30" fill="${col}" stroke="${outline}" stroke-width="2"/><path d="M50 28 l-12 -6 l8 10 l-10 4 l14 -2 l0 0 l14 2 l-10 -4 l8 -10 z" fill="#3f8a3a"/><ellipse cx="40" cy="46" rx="7" ry="5" fill="#fff6"/>`);
+  }
+  if (org === "melon") {
+    const col = hasW(n, "ала") ? "#5cae46" : hasW(n, "жасыл") ? "#2f7d32" : "#5cae46";
+    const ova = hasW(n, "сопақ");
+    const rx = ova ? 40 : 31, ry = ova ? 24 : 31;
+    const stripes = hasW(n, "ала") ? [-20, -8, 4, 16].map((x) => `<path d="M${50 + x} ${56 - ry + 3} q${ova ? 6 : 4} ${ry} 0 ${2 * ry - 6}" stroke="#1d5a22" stroke-width="5" fill="none"/>`).join("") : "";
+    return S(sh + `<clipPath id="${id}"><ellipse cx="50" cy="56" rx="${rx}" ry="${ry}"/></clipPath><ellipse cx="50" cy="56" rx="${rx}" ry="${ry}" fill="${col}" stroke="${outline}" stroke-width="2"/><g clip-path="url(#${id})">${stripes}</g>`);
+  }
+  if (org === "berry") {
+    const col = c || "#d8342a";
+    const run = hasW(n, "мұртшалы") || hasW(n, "мұртшасы бар");
+    return S(sh + `<path d="M50 88 C26 70 22 44 34 34 C42 28 58 28 66 34 C78 44 74 70 50 88Z" fill="${col}" stroke="${outline}" stroke-width="2"/>` + [[40, 48], [56, 46], [48, 60], [38, 62], [60, 62], [50, 74]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="1.8" ry="2.6" fill="#f6e27a"/>`).join("") + `<path d="M50 32 l-14 -6 l10 8 l-12 2 l16 0 l16 0 l-12 -2 l10 -8 z" fill="#3f8a3a"/>` + (run ? `<path d="M70 30 q14 -8 20 4 q6 12 -6 14" stroke="#3f8a3a" stroke-width="3" fill="none"/>` : ""));
+  }
+  if (org === "capsule") {
+    const spiny = hasW(n, "тікенекті");
+    const fc = colorIn(n, null);
+    const sp = spiny ? Array.from({ length: 14 }, (_, i) => {
+      const a = i / 14 * Math.PI * 2;
+      const x1 = 50 + Math.cos(a) * 24, y1 = 58 + Math.sin(a) * 24, x2 = 50 + Math.cos(a) * 34, y2 = 58 + Math.sin(a) * 34;
+      return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="#2f6a2a" stroke-width="3" stroke-linecap="round"/>`;
+    }).join("") : "";
+    return S(sp + `<circle cx="50" cy="58" r="25" fill="#7cc35a" stroke="${outline}" stroke-width="2"/>` + (fc ? `<path d="M50 34 L40 12 L50 18 L60 12 Z" fill="${fc}" stroke="${outline}" stroke-width="1.5"/>` : ""));
+  }
+  if (org === "mouse") {
+    const col = c || "#a3a3a0";
+    return S(sh + `<path d="M78 70 q18 6 14 -10" stroke="#d48a9a" stroke-width="3" fill="none"/><ellipse cx="54" cy="66" rx="28" ry="20" fill="${col}" stroke="${outline}" stroke-width="2"/><circle cx="30" cy="52" r="18" fill="${col}" stroke="${outline}" stroke-width="2"/><circle cx="22" cy="34" r="9" fill="${col}" stroke="${outline}" stroke-width="2"/><circle cx="22" cy="34" r="5" fill="#f4b3c2"/><circle cx="38" cy="36" r="9" fill="${col}" stroke="${outline}" stroke-width="2"/><circle cx="38" cy="36" r="5" fill="#f4b3c2"/><circle cx="26" cy="52" r="3" fill="${col === "#2d2a28" ? "#fff" : "#1b2a1f"}"/><circle cx="14" cy="58" r="3" fill="#e57a8f"/>`);
+  }
+  if (org === "guinea") {
+    const col = c || "#8a5a2b";
+    const curly2 = hasW(n, "бұйра");
+    const longf = hasW(n, "ұзын");
+    const fur = curly2 ? Array.from({ length: 9 }, (_, i) => `<circle cx="${26 + i * 7}" cy="${46 + i % 2 * 3}" r="5" fill="none" stroke="${col === "#2d2a28" ? "#777" : "#0004"}" stroke-width="2"/>`).join("") : "";
+    const fr = longf ? `<path d="M22 78 l4 10 l4 -10 l4 10 l4 -10 l4 10 l4 -10 l4 10 l4 -10 l4 10 l4 -10 l4 10 l4 -10 l4 10 l4 -10" fill="${col}" stroke="${outline}" stroke-width="1.5"/>` : "";
+    return S(sh + fr + `<ellipse cx="54" cy="62" rx="34" ry="22" fill="${col}" stroke="${outline}" stroke-width="2"/>${fur}<circle cx="28" cy="58" r="3.5" fill="${col === "#2d2a28" ? "#fff" : "#1b2a1f"}"/><ellipse cx="34" cy="42" rx="6" ry="4" fill="#f4b3c2"/><circle cx="18" cy="64" r="2.5" fill="#e57a8f"/>`);
+  }
+  if (org === "cat") {
+    const tort = hasW(n, "тасбақа");
+    const col = tort ? "#f08a24" : c || "#f08a24";
+    const patch = tort ? `<path d="M30 50 q10 -10 18 0 q-2 12 -18 8z M58 64 q10 -6 16 4 q-6 10 -16 4z" fill="#2d2a28"/>` : "";
+    return S(sh + `<path d="M80 80 q16 -10 6 -30" stroke="${col}" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="56" cy="72" rx="26" ry="16" fill="${col}" stroke="${outline}" stroke-width="2"/><path d="M26 30 L30 12 L42 26 L58 26 L70 12 L74 30 Z" fill="${col}" stroke="${outline}" stroke-width="2"/><circle cx="50" cy="44" r="24" fill="${col}" stroke="${outline}" stroke-width="2"/>${patch}<ellipse cx="41" cy="42" rx="4" ry="6" fill="#8bd16a"/><ellipse cx="59" cy="42" rx="4" ry="6" fill="#8bd16a"/><path d="M47 52 h6 l-3 3z" fill="#e57a8f"/><path d="M30 52 h-14 M30 56 h-14 M70 52 h14 M70 56 h14" stroke="#1b2a1f" stroke-width="1.2"/>` + sexBadge(sex));
+  }
+  if (org === "chicken") {
+    const col = c || "#f7f5ef";
+    const crest = hasW(n, "айдарлы") || hasW(n, "айдары бар");
+    const silky = hasW(n, "жібек");
+    const fluff = silky ? Array.from({ length: 7 }, (_, i) => `<circle cx="${36 + i * 7}" cy="${74 - i % 2 * 4}" r="6" fill="${col}" stroke="#0003"/>`).join("") : "";
+    return S(sh + `<path d="M44 86 v6 M58 86 v6" stroke="#e3a917" stroke-width="3"/><ellipse cx="54" cy="64" rx="28" ry="22" fill="${col}" stroke="${outline}" stroke-width="2"/><path d="M76 52 q14 -10 10 10" fill="${col}" stroke="${outline}" stroke-width="2"/>${fluff}<circle cx="32" cy="38" r="15" fill="${col}" stroke="${outline}" stroke-width="2"/><path d="M17 38 l-9 4 l9 3z" fill="#e3a917"/><circle cx="28" cy="35" r="2.6" fill="${col === "#2d2a28" ? "#fff" : "#1b2a1f"}"/><path d="M24 48 q2 8 6 2" fill="#d8342a"/>` + (crest ? `<path d="M24 24 q-4 -14 6 -8 q2 -12 8 -2 q8 -8 6 8z" fill="${col === "#f7f5ef" ? "#d9d2c0" : col}" stroke="${outline}" stroke-width="1.5"/>` : '<path d="M27 24 q3 -6 6 0 q3 -6 6 0" fill="#d8342a"/>'));
+  }
+  if (org === "sheep") {
+    const col = c || "#f7f5ef";
+    return S(sh + `<path d="M38 80 v12 M64 80 v12" stroke="#1b2a1f" stroke-width="4"/>` + [[40, 56], [52, 50], [64, 54], [70, 64], [58, 70], [44, 70], [34, 64]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13" fill="${col}" stroke="${outline}" stroke-width="1.5"/>`).join("") + `<ellipse cx="24" cy="54" rx="11" ry="13" fill="#4a3b30"/><circle cx="21" cy="51" r="2.4" fill="#fff"/>`);
+  }
+  if (org === "dog") {
+    const shortL = hasW(n, "қысқа");
+    const lg = shortL ? 8 : 22;
+    const col = c || "#c98b4b";
+    return S(sh + `<path d="M36 ${66} v${lg} M46 66 v${lg} M64 66 v${lg} M74 66 v${lg}" stroke="${outline}" stroke-width="6" stroke-linecap="round"/><ellipse cx="56" cy="${62}" rx="28" ry="13" fill="${col}" stroke="${outline}" stroke-width="2"/><path d="M84 58 q12 -10 8 -18" stroke="${col}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="28" cy="44" r="14" fill="${col}" stroke="${outline}" stroke-width="2"/><ellipse cx="20" cy="38" rx="5" ry="10" fill="#7a4e26" transform="rotate(20 20 38)"/><circle cx="26" cy="42" r="2.5" fill="#1b2a1f"/><circle cx="15" cy="48" r="3" fill="#1b2a1f"/>`);
+  }
+  const girl = sex === "F" || hasW(n, "қыз") || hasW(n, "әйел");
+  let hair = "#3b2a1e";
+  if (hasW(n, "ашық") || hasW(n, "сары") && hasW(n, "шаш")) hair = "#e9c46a";
+  if (hasW(n, "ашық")) hair = "#e9c46a";
+  if (hasW(n, "қара") || hasW(n, "қою")) hair = "#2d2a28";
+  const curly = hasW(n, "бұйра");
+  const eye = hasW(n, "көк") ? "#3b7dd8" : "#5a3418";
+  const thin = hasW(n, "жұқа");
+  const hairShape = curly ? Array.from({ length: 9 }, (_, i) => `<circle cx="${30 + i * 5}" cy="${26 + i % 2 * 3}" r="7" fill="${hair}"/>`).join("") + `<circle cx="28" cy="40" r="7" fill="${hair}"/><circle cx="72" cy="40" r="7" fill="${hair}"/>` : `<path d="M26 44 Q26 16 50 16 Q74 16 74 44 L70 34 Q50 26 30 34Z" fill="${hair}"/>` + (girl ? `<path d="M26 40 Q22 70 30 78 L34 46Z M74 40 Q78 70 70 78 L66 46Z" fill="${hair}"/>` : "");
+  let badge = "";
+  const grp = (n.match(/(^|[^a-z])(iv|iii|ii|i)\s*топ/i) || [])[2];
+  if (grp) badge = `<rect x="62" y="70" width="34" height="20" rx="10" fill="#b3372b"/><text x="79" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="PT Sans,sans-serif">${grp.toUpperCase()}</text>`;
+  if (hasW(n, "оң резус")) badge = `<rect x="60" y="70" width="38" height="20" rx="10" fill="#b3372b"/><text x="79" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="PT Sans,sans-serif">Rh+</text>`;
+  if (hasW(n, "теріс резус")) badge = `<rect x="60" y="70" width="38" height="20" rx="10" fill="#5b6b5e"/><text x="79" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="PT Sans,sans-serif">Rh−</text>`;
+  if (hasW(n, "гемофилик") || hasW(n, "дальтоник") || hasW(n, "ауру")) badge = `<circle cx="82" cy="78" r="12" fill="#b3372b"/><path d="M82 71 v14 M75 78 h14" stroke="#fff" stroke-width="4"/>`;
+  else if (hasW(n, "сау")) badge = `<circle cx="82" cy="78" r="12" fill="#2e6b34"/><path d="M76 78 l4 4 l8 -8" stroke="#fff" stroke-width="3.5" fill="none"/>`;
+  if (hasW(n, "солақай")) badge = `<rect x="58" y="70" width="40" height="20" rx="10" fill="#2a4fa8"/><text x="78" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="PT Sans,sans-serif">сол ✋</text>`;
+  if (hasW(n, "оңқай")) badge = `<rect x="58" y="70" width="40" height="20" rx="10" fill="#2e6b34"/><text x="78" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="PT Sans,sans-serif">оң ✋</text>`;
+  const bow = girl ? `<path d="M64 20 l10 -6 v12z M64 20 l-8 -6 v12z" fill="#e5487a"/>` : "";
+  return S(`<path d="M24 98 Q24 74 50 72 Q76 74 76 98Z" fill="${girl ? "#e5487a" : "#2a4fa8"}"/><circle cx="50" cy="46" r="22" fill="#f1c9a5" stroke="${outline}" stroke-width="1.5"/>${hairShape}${bow}<circle cx="42" cy="46" r="3" fill="${eye}"/><circle cx="58" cy="46" r="3" fill="${eye}"/><path d="M43 57 q7 ${thin ? 2 : 6} 14 0" stroke="#b0463a" stroke-width="${thin ? 1.5 : 3.5}" fill="none" stroke-linecap="round"/>${badge}` + (sex ? sexBadge(sex, true) : ""));
+}
+function sexBadge(sex, left) {
+  if (!sex) return "";
+  const x = left ? 14 : 86;
+  return `<circle cx="${x}" cy="14" r="10" fill="${sex === "F" ? "#e5487a" : "#2a4fa8"}"/><text x="${x}" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${sex === "F" ? "♀" : "♂"}</text>`;
+}
+function sexOfGeno(g, p) {
+  if (p.kind !== "x" && p.kind !== "sex") return null;
+  return /Y/.test(g) ? "M" : "F";
+}
+function parentLabel(name) {
+  return String(name).replace(/(^|\s)қыз$/, "$1әйел").replace(/(^|\s)ұл$/, "$1ер");
+}
+function parentsHTML(p) {
+  if (p.kind === "q") return "";
+  const org = orgOf(p);
+  const one = (g, i) => {
+    const ph = phenoOf(g, p);
+    const sx = p.kind === "x" || p.kind === "sex" ? i === 0 ? "F" : "M" : null;
+    const lbl = p.kind === "sex" ? i === 0 ? "ана" : "әке" : parentLabel(ph.name);
+    return `<figure class="pa pa${i}">${drawOrg(org, lbl + (p.kind === "x" || p.kind === "sex" ? i === 0 ? " әйел" : " ер" : ""), sx || (org === "human" ? i === 0 ? "F" : "M" : null))}<figcaption>${i === 0 ? "♀" : "♂"} ${esc(lbl)}</figcaption></figure>`;
+  };
+  return `<div class="parents" aria-label="Ата-аналар"><span class="ptag">${p.par ? esc(p.par) : "P"} · ${ORG_NAME[org]}</span>${one(p.P[0], 0)}<span class="heart">×</span>${one(p.P[1], 1)}<span class="q-off">?</span></div>`;
+}
+function stageHTML(p, c, f, m, label, delay) {
+  const org = orgOf(p);
+  let k = 0;
+  const par = (g, i) => {
+    const ph = phenoOf(g, p);
+    const sx = sexOfGeno(g, p) || (org === "human" ? i === 0 ? "F" : "M" : null);
+    return `<figure class="sp sp${i}" style="animation-delay:${delay}s">${drawOrg(org, ph.name + (sx === "F" ? " әйел" : sx === "M" ? " ер" : ""), sx)}<figcaption><b>${dispG(g, p)}</b><span>${esc(parentLabel(ph.name))}</span></figcaption></figure>`;
+  };
+  const gam = (arr, i) => `<div class="gams g${i}">` + arr.map((g, j) => `<span class="gam" style="animation-delay:${(delay + 0.9 + j * 0.15).toFixed(2)}s">${dispGam(g, p)}</span>`).join("") + "</div>";
+  let kids = [];
+  c.gf.forEach((a, i) => c.gm.forEach((b, j) => kids.push(c.grid[i][j])));
+  if (kids.length === 1) kids = [kids[0], kids[0], kids[0], kids[0]];
+  const t0 = delay + 1.8;
+  const kid = kids.map((g, ki) => {
+    const dead = p.lethal && p.lethal.includes(g);
+    const ph = phenoOf(g, p);
+    const sx = sexOfGeno(g, p);
+    const extra = !sx && org === "human" && ki % 2 === 0 ? " әйел" : "";
+    return `<figure class="kid${dead ? " dead" : ""}" style="animation-delay:${(t0 + k++ * 0.18).toFixed(2)}s">${dead ? '<div class="ghostx">✝</div>' : drawOrg(org, ph.name + extra, sx)}<figcaption><b>${dispG(g, p)}</b><span>${dead ? "өледі" : esc(ph.name)}</span></figcaption></figure>`;
+  }).join("");
+  const S = solveFromCross(c, p);
+  const uni = S.pr.parts.length === 1;
+  const banner = uni ? `<b>Біркелкілік!</b> ${label} ұрпақтың бәрі – ${esc(S.pr.parts[0].label)}` : `<b>Ажырау!</b> ${label}: ${S.pr.parts.map((x) => x.n + " " + esc(x.label)).join(" : ")}`;
+  const tEnd = t0 + kids.length * 0.18 + 0.2;
+  return `<div class="stage"><div class="srow">${par(f, 0)}<span class="sx" style="animation-delay:${delay + 0.5}s">×</span>${par(m, 1)}</div><div class="grow">${gam(c.gf, 0)}<span class="gl">G</span>${gam(c.gm, 1)}</div><div class="krow">${kid}</div><div class="banner ${uni ? "uni" : "split"}" style="animation-delay:${tEnd.toFixed(2)}s">${banner}</div></div>`;
+}
+function solveFromCross(c, p) {
+  const gk = Object.keys(c.ph);
+  const pk = phOrder(gk);
+  return { pr: ratio(c.ph, pk, (k) => c.phName[k]) };
+}
+function sceneHTML(p) {
+  if (p.kind === "q") return "";
+  const S = solveP(p);
+  let h = '<div class="scene" data-scene><div class="shead"><span>Будандастыру сахнасы</span><button type="button" class="link" data-act="replay">▶ Қайта ойнату</button></div>';
+  h += stageHTML(p, S.c1, p.P[0], p.P[1], p.f2 ? "F₁" : p.off || "F₁", 0);
+  if (p.f2) {
+    const f = S.f1[0];
+    const n1 = Math.max(4, S.c1.gf.length * S.c1.gm.length);
+    const d = 1.8 + n1 * 0.18 + 1.4;
+    h += `<div class="snext" style="animation-delay:${d - 0.4}s">F₁ будандарын өзара будандастырамыз ↓</div>` + stageHTML(p, S.c2, f, f, "F₂", d);
+  }
+  return h + "</div>";
+}
+function mutantHTML(p, level) {
+  const org = p.kind === "q" ? "pea" : orgOf(p);
+  const g = p.kind === "q" ? "" : p.P[0];
+  const ph = p.kind === "q" ? { name: "жасыл" } : phenoOf(g, p);
+  return `<div class="mut lv${level}" aria-hidden="true"><div class="mfig">${drawOrg(org, ph.name, null)}</div><svg class="dna" viewBox="0 0 60 100"><path d="M10 0 C50 20 10 40 50 60 C10 80 50 90 10 100" stroke="#2a4fa8" stroke-width="4" fill="none"/><path d="M50 0 C10 20 50 40 10 60 C50 80 10 90 50 100" stroke="#b3372b" stroke-width="4" fill="none"/><path d="M18 12 h24 M14 30 h12 M34 30 h12 M18 48 h24 M20 70 h20 M16 88 h26" stroke="#888" stroke-width="3"/><path d="M26 28 l8 4 M26 32 l8 -4" stroke="#e3a917" stroke-width="3"/></svg><div class="mtxt"><b>${level >= 2 ? "Күшті мутация!" : "Мутация!"}</b><span>${level >= 2 ? "Жауаптағы «гендер» тағы бұзылды – дұрыс шешімді төменнен қара." : "Жауабыңда «бұзылған ген» бар. Ұрпақ дұрыс шықпады!"}</span></div></div>`;
+}
+function winHTML(p) {
+  if (p.kind === "q") return '<div class="win" aria-hidden="true">' + Array.from({ length: 10 }, (_, i) => `<i style="--i:${i}"></i>`).join("") + "</div>";
+  const org = orgOf(p);
+  const S = solveP(p);
+  const shown = S.pr.parts.slice(0, 4).map((x, i) => `<span class="wk" style="animation-delay:${(0.1 + i * 0.15).toFixed(2)}s">${drawOrg(org, x.label, x.k.split("|")[0] === "F" ? "F" : x.k.split("|")[0] === "M" ? "M" : null)}</span>`).join("");
+  return `<div class="win" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i style="--i:${i}"></i>`).join("")}<div class="wrow">${shown}</div></div>`;
+}
+{
+  let fieldsOf2 = function(p, mode) {
+    if (p.kind === "q") return [];
+    const f = mode === "photo" ? [] : ["P"].concat(p.f2 ? ["F1"] : [], ["G"]);
+    return f.concat(["geno", "pheno"]);
+  }, phHolder2 = function(p) {
+    if (p.kind === "x") return p.sexWords ? "мысалы: 1 … аналық : 1 … аталық" : "мысалы: 1 сау қыз : 1 ауру ұл";
+    if (p.kind === "blood") return "мысалы: 1 II : 1 III";
+    if (p.kind === "sex") return "мысалы: 1 қыз : 1 ұл";
+    return p.genes.length > 1 ? "мысалы: 1 сары тегіс : 1 жасыл бұдыр" : "мысалы: 3 сары : 1 жасыл";
+  }, gHolder2 = function(p) {
+    if (p.kind === "x") return "мысалы: 1 X^AX^a : 1 X^aY";
+    if (p.kind === "blood") return "мысалы: 1 A0 : 1 00";
+    if (p.kind === "sex") return "мысалы: 1 XX : 1 XY";
+    return p.genes.length > 1 ? "мысалы: 1 AaBb : 1 aabb" : "мысалы: 1AA : 2Aa : 1aa";
+  }, fieldMeta2 = function(p, f) {
+    const off = offOf(p);
+    return {
+      P: { l: "P – ата-ана генотиптері (♀ × ♂)", h: p.kind === "blood" ? "мысалы: A0 × 00" : p.kind === "x" ? "мысалы: X^AX^a × X^AY" : p.kind === "sex" ? "мысалы: XX × XY" : p.genes.length > 1 ? "мысалы: AaBb × aabb" : "мысалы: Aa × aa" },
+      F1: { l: "F₁ – бірінші ұрпақ генотипі", h: p.genes && p.genes.length > 1 ? "мысалы: AaBb" : "мысалы: Aa" },
+      G: { l: p.f2 ? "G – F₁ будандарының гаметалары" : "G – ата-ананың гаметалары", h: p.kind === "blood" ? "мысалы: A, 0; 0" : p.kind === "x" ? "мысалы: X^A, X^a; X^a, Y" : p.kind === "sex" ? "мысалы: X; X, Y" : p.genes.length > 1 ? "мысалы: AB, Ab; ab" : "мысалы: A, a; a" },
+      geno: { l: off + " – генотиптік қатынас", h: gHolder2(p) },
+      pheno: { l: off + " – фенотиптік қатынас", h: phHolder2(p) }
+    }[f];
+  }, hintOf2 = function(p, f) {
+    const H = {
+      P: "3–5-қадамды қайтала: «гомозигота» – екі бірдей аллель (AA не aa), «гетерозигота» – екі түрлі аллель (Aa). Рецессивті белгісі бар дара әрқашан рецессивті гомозигота.",
+      F1: "F₁ ата-ананың гаметаларының қосылуынан түзіледі: ♀ гаметасы + ♂ гаметасы.",
+      G: "6-қадам – гаметалар тазалығы заңы: әр гаметаға әр гендің тек бір аллелі түседі. Гомозигота гаметаның бір түрін, гетерозигота екі түрін береді.",
+      geno: "7–8-қадам: Пеннет торын қайта сыз – ♂ гаметаларын жоғарыға, ♀ гаметаларын сол жаққа жаз да, әр торшадағы генотипті сана.",
+      pheno: "8-қадам: әр генотиптің сыртқы көрінісін анықта. Доминантты аллель болса, доминантты белгі көрінеді."
+    };
+    let h = H[f] || "";
+    if (f === "pheno" || f === "geno") {
+      if (p.kind === "x") h += " Ұл X-хромосоманы тек анасынан алады; қызда бір доминантты аллель болса, белгі көрінбейді (тасымалдаушы).";
+      if (p.kind === "blood") h += " I – 00, II – AA/A0, III – BB/B0, IV – AB.";
+      if (p.genes && p.genes.some((g) => g.h)) h += " Толымсыз доминанттылықта гетерозигота аралық белгі береді.";
+      if (p.lethal) h += " Тіршілікке қабілетсіз генотиптерді санама.";
+      if (p.genes && p.genes.length > 1) h += " Дигибридте әр белгіні жазып, жұптарды бос орынмен бөл (мысалы: 9 сары тегіс : 3 сары бұдыр...).";
+    }
+    return h;
+  }, punnett2 = function(c, p) {
+    let h = '<div class="scroll"><table class="pun"><tr><th>♀ \\ ♂</th>' + c.gm.map((g) => `<th>${dispGam(g, p)}</th>`).join("") + "</tr>";
+    c.gf.forEach((gf, i) => {
+      h += `<tr><th>${dispGam(gf, p)}</th>` + c.grid[i].map((z) => {
+        const dead = p.lethal && p.lethal.includes(z);
+        const ph = phenoOf(z, p);
+        return `<td class="${dead ? "dead" : "k-" + ph.key.replace(/\|/g, "")}"><b>${dispG(z, p)}</b><small>${dead ? "өледі" : esc(ph.name)}</small></td>`;
+      }).join("") + "</tr>";
+    });
+    return h + "</table></div>";
+  }, pline2 = function(p, g) {
+    return `${dispG(g, p)} (${esc(phenoOf(g, p).name)})`;
+  }, legend2 = function(p) {
+    if (p.kind === "blood") return ["0 – рецессивті аллель; A және B – доминантты аллельдер (бірге болғанда кодоминирлеу)", "I – 00; II – AA, A0; III – BB, B0; IV – AB"];
+    if (p.kind === "sex") return ["X, Y – жыныс хромосомалары: XX – қыз, XY – ұл"];
+    return p.genes.map((G) => {
+      const S = G.s, s = S.toLowerCase(), w = (k) => words(G[k])[0];
+      if (p.kind === "x") return G.h ? `X<sup>${S}</sup>X<sup>${S}</sup> – ${w("d")}, X<sup>${S}</sup>X<sup>${s}</sup> – ${w("h")}, X<sup>${s}</sup>X<sup>${s}</sup> – ${w("r")}; X<sup>${S}</sup>Y – ${w("d")}, X<sup>${s}</sup>Y – ${w("r")}` : `X<sup>${S}</sup> – ${w("d")} (доминантты); X<sup>${s}</sup> – ${w("r")} (рецессивті); Y-хромосомада бұл ген жоқ`;
+      if (G.h) return `${S}${S} – ${w("d")}, ${S}${s} – ${w("h")}, ${s}${s} – ${w("r")} (${G.tr}, толымсыз доминанттылық)`;
+      return `${S} – ${w("d")} (доминантты); ${s} – ${w("r")} (рецессивті) – ${G.tr}`;
+    }).concat(p.lethal ? [`${p.lethal.join(", ")} – тіршілікке қабілетсіз генотип`] : []);
+  }, typeText2 = function(p) {
+    if (p.type) return p.type;
+    if (p.kind === "blood") return "Генетикалық есеп: адамның қан топтарының тұқым қуалауы (АВ0 жүйесі, кодоминирлеу).";
+    if (p.kind === "sex") return "Генетикалық есеп: жынысты генотиптік жолмен анықтау.";
+    if (p.kind === "x") return `Генетикалық есеп: жыныспен тіркес тұқым қуалау – ${p.genes[0].tr} гені X-хромосомада орналасқан${p.genes[0].h ? ", гетерозиготалы аналықта аралық белгі көрінеді" : ""}.`;
+    if (p.genes.length > 1) return `Генетикалық есеп: дигибридті будандастыру – екі жұп белгі (${p.genes.map((g) => g.tr).join(" және ")}) зерттеледі${p.genes.some((g) => g.h) ? "; түс бойынша толымсыз доминанттылық" : ""}.`;
+    const G = p.genes[0];
+    return `Генетикалық есеп: моногибридті будандастыру – бір белгі (${G.tr}) зерттеледі, ${G.h ? "толымсыз" : "толық"} доминанттылық${p.lethal ? "; гомозиготалы күйде өлімге әкелетін аллель бар" : ""}.`;
+  }, lawText2 = function(p) {
+    if (p.law) return p.law;
+    if (p.kind === "blood") return "Кодоминирлеу: A және B аллельдері бірге болғанда екеуі де көрінеді (IV топ), ал 0 аллелі рецессивті. Гаметалар тазалығы: әр гаметаға бір аллель түседі.";
+    if (p.kind === "sex") return "Жынысты генотиптік анықтау: әйел – гомогаметалы (XX, гаметасы тек X), ер – гетерогаметалы (XY, гаметалары X және Y).";
+    if (p.kind === "x") return "Жыныспен тіркес тұқым қуалау: ұл X-хромосоманы анасынан, Y-ті әкесінен алады; қыз X-хромосомалардың бірін анасынан, бірін әкесінен алады.";
+    if (p.f2) return p.genes.length > 1 ? "Мендельдің I заңы (F₁ біркелкі) және III заңы – тәуелсіз тұқым қуалау: F₂-де 9 : 3 : 3 : 1 ажырау; гаметалар тазалығы." : p.genes[0].h ? "Толымсыз доминанттылық: F₁ біркелкі (аралық белгі), F₂-де 1 : 2 : 1 ажырау; гаметалар тазалығы." : "Мендельдің I заңы (біркелкілік) – F₁-де, II заңы (ажырау) – F₂-де; гаметалар тазалығы.";
+    if (p.genes.length > 1) return "Мендельдің III заңы – тәуелсіз тұқым қуалау: әр жұп белгі бір-біріне тәуелсіз беріледі; гаметалар тазалығы заңы.";
+    const [a, b] = p.P;
+    const het = (g) => g[0] !== g[1];
+    if (p.genes[0].h) return "Толымсыз доминанттылық: гетерозиготада аралық белгі көрінеді; гаметалар тазалығы заңы.";
+    if (het(a) && het(b)) return "Мендельдің II заңы – ажырау заңы және гаметалар тазалығы заңы.";
+    if (het(a) && b === b.toLowerCase() || het(b) && a === a.toLowerCase()) return "Талдаушы будандастыру типі (рецессивті гомозиготамен): гетерозигота 1 : 1 ажырау береді. Гаметалар тазалығы заңы.";
+    if (!het(a) && !het(b) && a !== b) return "Мендельдің I заңы – біркелкілік (басымдылық) заңы: екі түрлі гомозиготадан біркелкі ұрпақ шығады.";
+    return "Басымдылық заңы және гаметалар тазалығы заңы: әр гаметаға бір аллель түседі.";
+  }, solutionHTML2 = function(p) {
+    if (p.kind === "q") return '<ol class="pass">' + p.steps.map(([n, t]) => `<li value="${n}"><b>${n}. ${STEP_T[n - 1]}.</b> ${t}</li>`).join("") + "</ol>";
+    const S = solveP(p);
+    const c = S.main;
+    const off = offOf(p);
+    const s1 = p.s1 || (p.kind === "g" ? `Есепте ${p.genes.map((G) => `${G.tr} (${words(G.d)[0]} / ${words(G.r)[0]})`).join(" және ")} белгісі қарастырылады.` : p.kind === "x" ? `Белгі – ${p.genes[0].tr}; оның гені X-хромосомада.` : p.kind === "blood" ? "Ата-ананың қан топтары берілген, балалардың қан тобын анықтау керек." : "Ата-ананың жыныс хромосомалары берілген.") + (p.f2 ? " F₁ будандары өзара шағылыстырылады (өздігінен тозаңданады)." : "");
+    const given = legend2(p).concat(p.given || [`${p.par || "P"}: ♀ ${pline2(p, p.P[0])} × ♂ ${pline2(p, p.P[1])}`]);
+    const find = (p.find || `${off} ұрпақтың генотиптері мен фенотиптері, олардың арақатынасы`) + (p.ch ? "; " + p.ch.map((x) => x.l.replace(/\?$/, "")).join("; ") : "") + (p.nums ? "; " + p.nums.map((x) => x.l).join("; ") : "");
+    const letters = p.kind === "g" ? p.genes.map((G) => `${G.s}, ${G.s.toLowerCase()}`).join("; ") + " – аллельдер" : p.kind === "x" ? `X<sup>${p.genes[0].s}</sup>, X<sup>${p.genes[0].s.toLowerCase()}</sup>, Y` : p.kind === "blood" ? "A, B, 0 – аллельдер" : "X, Y";
+    let m7 = p.reason ? `<p>${p.reason}</p>` : "";
+    m7 += `<div class="scheme">${p.par || "P"}: ♀ ${pline2(p, p.P[0])} × ♂ ${pline2(p, p.P[1])}<br>G: ${S.c1.gf.map((g) => dispGam(g, p)).join(", ")} &nbsp;|&nbsp; ${S.c1.gm.map((g) => dispGam(g, p)).join(", ")}`;
+    if (p.f2) {
+      const f = S.f1[0];
+      m7 += `<br>F₁: ${pline2(p, f)} – 100%</div><p>F₁ будандарын өзара будандастырамыз:</p><div class="scheme">F₁: ♀ ${pline2(p, f)} × ♂ ${pline2(p, f)}<br>G: ${c.gf.map((g) => dispGam(g, p)).join(", ")} &nbsp;|&nbsp; ${c.gm.map((g) => dispGam(g, p)).join(", ")}</div>`;
+    } else m7 += "</div>";
+    m7 += "<p>Пеннет торы:</p>" + punnett2(c, p);
+    const N = c.gf.length * c.gm.length;
+    const deadN = Object.values(c.dead).reduce((a, b) => a + b, 0);
+    let t8 = '<div class="scroll"><table class="mini"><tr><th>Генотип</th><th>Саны</th><th>Үлесі</th><th>Фенотип</th></tr>' + S.gk.map((g) => `<tr><td>${dispG(g, p)}</td><td>${c.counts[g]} / ${c.total}</td><td>${fmtPct(c.counts[g] / c.total * 100)}</td><td>${esc(phenoOf(g, p).name)}</td></tr>`).join("") + "</table></div>";
+    const gr = S.gr.parts.map((x) => `${x.n} ${x.label}`).join(" : ");
+    const pr = S.pr.parts.map((x) => `${x.n} ${esc(x.label)}`).join(" : ");
+    const prp = S.pr.parts.map((x) => x.pct).join(" : ");
+    t8 += `<p>Генотиптік қатынас: <b>${gr}</b><br>Фенотиптік қатынас: <b>${pr}</b> (${prp})</p>`;
+    const sumG = S.gk.map((g) => c.counts[g]).join(" + ");
+    let s9 = `<ul><li>Торда ${c.gf.length} × ${c.gm.length} = ${N} қосылыс${deadN ? `, оның ${deadN}-і тіршілікке қабілетсіз, тірі ұрпақ – ${c.total}` : ""}.</li><li>Генотиптер қосындысы: ${sumG} = ${c.total} ✓</li><li>Үлестер қосындысы: ${S.gk.map((g) => fmtPct(c.counts[g] / c.total * 100)).join(" + ")} = 100% ✓</li>`;
+    const pn = S.pr.nums.join(":");
+    const known = { "3:1": "3 : 1 – Мендельдің II заңына сәйкес ✓", "1:2:1": "1 : 2 : 1 – толымсыз доминанттылықта фенотип генотипке сәйкес ✓", "9:3:3:1": "9 : 3 : 3 : 1 – тәуелсіз тұқым қуалау заңына сәйкес ✓", "2:1": "2 : 1 – летальді аллель жағдайына сәйкес ✓" };
+    if (known[pn]) s9 += `<li>Фенотиптік қатынас ${known[pn]}</li>`;
+    s9 += "</ul>";
+    let s10 = `<p>Генотиптік қатынас: ${gr}; фенотиптік қатынас: ${pr} (${prp}).</p>`;
+    if (p.ch) s10 += p.ch.map((x) => `<p>${x.l} – <b>${x.o[x.a]}</b>.</p>`).join("");
+    if (p.nums) s10 += p.nums.map((x) => `<p>${x.l}: <b>${String(x.a).replace(".", ",")}</b>.</p>`).join("");
+    s10 += `<p><b>Биологиялық қорытынды:</b> ${p.concl || (S.pr.parts.length === 1 ? `${off} ұрпақтың бәрі ${esc(S.pr.parts[0].label)}.` : `${off} ұрпақта белгілер ${pr} арақатынасында ажырайды.`)}</p>`;
+    const steps = [s1, typeText2(p), "<ul>" + given.map((x) => `<li>${x}</li>`).join("") + "</ul>", find, `P – ата-ана; G – гаметалар; ${p.f2 ? "F₁ – бірінші ұрпақ; F₂ – екінші ұрпақ" : "F₁ – ұрпақ"}; × – будандастыру; ♀ – аналық; ♂ – аталық; ${letters}.`, lawText2(p), m7, t8, s9, s10];
+    return '<ol class="pass">' + steps.map((t, i) => `<li><b>${i + 1}. ${STEP_T[i]}.</b> ${t}</li>`).join("") + "</ol>";
+  }, correctText2 = function(p, f) {
+    const S = solveP(p);
+    if (f === "P") return `♀ ${dispG(p.P[0], p)} × ♂ ${dispG(p.P[1], p)}`;
+    if (f === "F1") return S.f1.map((g) => dispG(g, p)).join(", ");
+    if (f === "G") return `♀: ${S.main.gf.map((g) => dispGam(g, p)).join(", ")}; ♂: ${S.main.gm.map((g) => dispGam(g, p)).join(", ")}`;
+    if (f === "geno") return S.gr.parts.map((x) => `${x.n} ${x.label}`).join(" : ");
+    if (f === "pheno") return S.pr.parts.map((x) => `${x.n} ${esc(x.label)}`).join(" : ");
+  }, symbols2 = function(p) {
+    let b = ["♀", "♂", "×", "P", "G", "F₁", "F₂", ":", "%"];
+    if (p.kind === "g") p.genes.forEach((G) => b.push(G.s, G.s.toLowerCase()));
+    if (p.kind === "x") {
+      const s = p.genes[0].s;
+      b.push("X^" + s, "X^" + s.toLowerCase(), "Y");
+    }
+    if (p.kind === "blood") b.push("A", "B", "0", "I", "II", "III", "IV");
+    if (p.kind === "sex") b.push("X", "Y");
+    return b.map((x) => `<button type="button" class="sym" data-sym="${esc(x)}">${sup(esc(x))}</button>`).join("");
+  }, parentOpts2 = function(p, i) {
+    if (p.kind === "blood") return ["00", "A0", "AA", "B0", "BB", "AB"];
+    if (p.kind === "sex") return ["XX", "XY"];
+    if (p.kind === "x") {
+      const L = geneLetters(p.genes[0]), S = L[0], s = L[1];
+      return i === 0 ? ["X" + S + "X" + S, "X" + S + "X" + s, "X" + s + "X" + s] : ["X" + S + "Y", "X" + s + "Y"];
+    }
+    let res = [""];
+    p.genes.forEach((G) => {
+      const L = geneLetters(G);
+      const n = [];
+      res.forEach((r) => [L[0] + L[0], L[0] + L[1], L[1] + L[1]].forEach((x) => n.push(r + x)));
+      res = n;
+    });
+    return res;
+  }, gamOpts2 = function(p, i) {
+    if (p.kind === "blood") return ["A", "B", "0"];
+    if (p.kind === "sex") return ["X", "Y"];
+    if (p.kind === "x") {
+      const L = geneLetters(p.genes[0]);
+      return i === 0 ? ["X" + L[0], "X" + L[1]] : ["X" + L[0], "X" + L[1], "Y"];
+    }
+    let res = [""];
+    p.genes.forEach((G) => {
+      const L = geneLetters(G);
+      const n = [];
+      res.forEach((r) => L.forEach((x) => n.push(r + x)));
+      res = n;
+    });
+    return res;
+  }, sigOf2 = function(c) {
+    const n = (m) => {
+      const t = Object.values(m).reduce((a, b) => a + b, 0);
+      return Object.keys(m).sort().map((k) => k + "=" + (m[k] / t).toFixed(3)).join(",");
+    };
+    return n(c.ph) + "|" + n(c.counts);
+  }, hashStr2 = function(s) {
+    let h = 7;
+    for (const ch of String(s)) h = h * 31 + ch.charCodeAt(0) >>> 0;
+    return h;
+  }, offOptions2 = function(p) {
+    if (p._off) return p._off;
+    const S = solveP(p);
+    const correct = S.main;
+    const csig = sigOf2(correct);
+    const o0 = parentOpts2(p, 0), o1 = p.f2 ? parentOpts2(p, 0) : parentOpts2(p, 1);
+    const seen = {};
+    seen[csig] = 1;
+    const cands = [];
+    const ck = Object.keys(correct.ph).sort().join();
+    o0.forEach((a) => o1.forEach((b) => {
+      const c = cross(a, b, p);
+      if (!c.total) return;
+      const sg = sigOf2(c);
+      if (seen[sg]) return;
+      seen[sg] = 1;
+      const same = Object.keys(c.ph).sort().join() === ck;
+      cands.push({ c, score: (same ? 0 : 1) + hashStr2(p.id + sg) % 1e3 / 1e3 });
+    }));
+    cands.sort((x, y) => x.score - y.score);
+    const list = [{ c: correct, ok: true }].concat(cands.slice(0, 3).map((x) => ({ c: x.c, ok: false })));
+    list.sort((x, y) => hashStr2(p.id + sigOf2(x.c)) - hashStr2(p.id + sigOf2(y.c)));
+    p._off = list;
+    return list;
+  }, offParts2 = function(p, c) {
+    const keys = phOrder(Object.keys(c.ph));
+    const r = ratio(c.ph, keys, (k) => c.phName[k]);
+    const gk = Object.keys(c.counts).sort((a, b) => genoOrder(a, b, p));
+    const gr = ratio(c.counts, gk, (k) => dispG(k, p));
+    return { r, gr };
+  }, offCard2 = function(p, c, i, sel, locked) {
+    const org = orgOf(p);
+    const o = offParts2(p, c);
+    return `<button type="button" class="offc${sel ? " on" : ""}" data-off="${i}" ${locked ? "disabled" : ""}><span class="offp">${o.r.parts.map((x) => `<span class="og"><b>${o.r.parts.length === 1 ? "бәрі" : x.n}</b>${drawOrg(org, x.label, sexKey(x.k))}<small>${esc(x.label)}</small></span>`).join("<i>:</i>")}</span><span class="offg">${o.gr.parts.map((x) => x.n + " " + x.label).join(" : ")}</span></button>`;
+  }, numOpts2 = function(c) {
+    const a = c.a;
+    let set;
+    if (/%/.test(c.l)) set = [a, 0, 25, 50, 75, 100];
+    else if (String(a).indexOf(".") > -1) set = [a, +(a - 0.5).toFixed(2), +(a + 0.5).toFixed(2), 3];
+    else if (a >= 100) set = [a, Math.round(a * 0.75), Math.round(a * 1.25), a * 2];
+    else if (a >= 5) set = [a, a - 1, a + 1, a * 2];
+    else set = [a, a + 1, a * 2, Math.max(0, a - 1), a + 2];
+    set = set.filter((v, i, arr) => arr.indexOf(v) === i).slice(0, 5);
+    return set.sort((x, y) => x - y);
+  }, tile2 = function(val, label, sel, attrs, locked, cls) {
+    return `<button type="button" class="tile${cls ? " " + cls : ""}${sel ? " on" : ""}" ${attrs} ${locked ? "disabled" : ""}>${label}</button>`;
+  }, gst2 = function(s) {
+    s.g = s.g || { gam: [[], []], ch: {}, num: {} };
+    if (!s.g.gam) s.g.gam = [[], []];
+    if (!s.g.ch) s.g.ch = {};
+    if (!s.g.num) s.g.num = {};
+    return s.g;
+  }, cardHTML2 = function(p) {
+    const s = st(p.id);
+    const G = gst2(s);
+    const locked = s.solved || s.att >= 2;
+    let h = `<article class="card${s.solved ? " ok" : ""}" id="c-${p.id}" data-id="${p.id}"><header class="ch"><span class="num">${esc(p.n)}</span><span class="cnt" title="Әрекет саны">Әрекет: <b>${s.att}/2</b></span></header><p class="q">${p.q}</p>`;
+    let r = 0;
+    if (p.kind !== "q") {
+      const org = orgOf(p);
+      const col = (key, title, pic, opts) => `<div class="pcol"><div class="ppic">${pic}</div><div class="pt">${title}</div><div class="slot${G[key] ? " full" : ""}">${G[key] ? dispG(G[key], p) : "?"}</div><div class="tiles">${opts.map((v) => tile2(v, dispG(v, p), G[key] === v, `data-k="${key}" data-v="${v}"`, locked)).join("")}</div></div>`;
+      h += `<section class="round"><h5><span class="rn">${++r}</span>${p.f2 ? "Ата-аналар мен F₁ будандарының генотипін таңда" : "Ата-аналардың генотипін таңда"}</h5><div class="pcols${p.f2 ? " three" : ""}">`;
+      [0, 1].forEach((i) => {
+        const g = p.P[i];
+        const ph = phenoOf(g, p);
+        const sx = p.kind === "x" || p.kind === "sex" || org === "human" ? i ? "M" : "F" : null;
+        const lbl = p.kind === "sex" ? i ? "әке" : "ана" : parentLabel(ph.name);
+        h += col("p" + i, `${i ? "♂" : "♀"} ${esc(lbl)}`, drawOrg(org, lbl + (sx === "F" ? " әйел" : ""), sx), parentOpts2(p, i));
+      });
+      if (p.f2) {
+        const f = solveP(p).f1[0];
+        const nm = phenoOf(f, p).name;
+        h += col("f1", `F₁ – ${esc(nm)}`, drawOrg(org, nm, null), parentOpts2(p, 0));
+      }
+      h += "</div></section>";
+      h += `<section class="round"><h5><span class="rn">${++r}</span>${p.f2 ? "F₁ будандарының гаметаларын жина" : "Әр ата-ананың гаметаларын жина"}</h5><p class="rhint">Гаметаны басып таңда – бірнешеуін таңдауға болады.</p><div class="gcols">`;
+      (p.f2 ? [0] : [0, 1]).forEach((i) => {
+        const cur = G.gam[i] || [];
+        h += `<div class="gcol"><div class="pt">${p.f2 ? "F₁ (♀ және ♂)" : i ? "♂ әке" : "♀ ана"}</div><div class="tiles">${gamOpts2(p, i).map((v) => tile2(v, dispGam(v, p), cur.indexOf(v) > -1, `data-gam="${i}" data-v="${v}"`, locked, "gt")).join("")}</div></div>`;
+      });
+      h += "</div></section>";
+      h += `<section class="round"><h5><span class="rn">${++r}</span>${p.off || (p.f2 ? "F₂" : "F₁")} ұрпақ қандай болады? Дұрыс нұсқаны тап</h5><div class="offs">${offOptions2(p).map((o, i) => offCard2(p, o.c, i, String(G.off) === String(i), locked)).join("")}</div></section>`;
+    }
+    if (p.ch && p.ch.length || p.nums && p.nums.length) {
+      h += `<section class="round"><h5><span class="rn">${++r}</span>Сұрақтарға жауап бер</h5>`;
+      (p.ch || []).forEach((c, i) => {
+        h += `<div class="qq"><div class="ql">${c.l}</div><div class="tiles col">${c.o.map((o, j) => tile2(j, o, String(G.ch[i]) === String(j), `data-ch="${i}" data-v="${j}"`, locked, "wide")).join("")}</div></div>`;
+      });
+      (p.nums || []).forEach((c, i) => {
+        h += `<div class="qq"><div class="ql">${c.l}</div><div class="tiles">${numOpts2(c).map((v) => tile2(v, String(v).replace(".", ","), String(G.num[i]) === String(v), `data-num="${i}" data-v="${v}"`, locked)).join("")}</div></div>`;
+      });
+      h += "</section>";
+    }
+    h += `<div class="acts"><button type="button" class="btn main" data-act="check" ${locked ? "disabled" : ""}>${p.kind === "q" ? "Тексеру" : "Ұрпақты шығару!"}</button><button type="button" class="btn ghost" data-act="giveup" ${locked ? "disabled" : ""}>Шығара алмадым</button></div><div class="fb" data-fb aria-live="polite">${fbHTML2(p)}</div>`;
+    h += `<div class="sol" data-sol ${s.open ? "" : "hidden"}>${s.open ? solBlock2(p) : ""}</div></article>`;
+    return h;
+  }, fbHTML2 = function(p) {
+    const s = st(p.id);
+    if (s.solved) return winHTML(p) + `<p class="good">Дұрыс! Ұрпақ дұрыс шықты – жарайсың.</p>` + (p.kind === "q" ? "" : sceneHTML(p)) + `<button type="button" class="link" data-act="toggle">${s.open ? "Шешім паспортын жасыру" : "Шешім паспортын көру"}</button>`;
+    if (s.att >= 2) return mutantHTML(p, 2) + `<p class="bad">Екі мүмкіндік те пайдаланылды. Төменде есептің толық шығару жолы ашылды – оны дәптеріңмен салыстыр.</p>`;
+    if (s.att === 1) return mutantHTML(p, 1) + `<div class="warn"><p><b>Қате кетті, тағы 1 мүмкіндігің бар.</b></p>${(s.hints || []).map((x) => `<p>• ${x}</p>`).join("")}</div>`;
+    return "";
+  }, solBlock2 = function(p) {
+    const s = st(p.id);
+    const G = gst2(s);
+    let h = (s.solved ? "" : sceneHTML(p)) + "<h4>Шешім паспорты – «БиоШешім» алгоритмі</h4>";
+    if (p.kind !== "q" && s.res && Object.keys(s.res).length) {
+      const ok = (k) => s.res[k] ? "✓" : "✗";
+      const dg = (v) => v ? dispG(v, p) : "—";
+      const gl = (a) => a && a.length ? a.map((x) => dispGam(x, p)).join(", ") : "—";
+      const off = offOptions2(p)[G.off];
+      const rows = [["Ата-аналар (♀ × ♂)", `${dg(G.p0)} × ${dg(G.p1)}`, correctText2(p, "P"), ok("P")]];
+      if (p.f2) rows.push(["F₁ генотипі", dg(G.f1), correctText2(p, "F1"), ok("F1")]);
+      rows.push(["Гаметалар", p.f2 ? gl(G.gam[0]) : `♀: ${gl(G.gam[0])}; ♂: ${gl(G.gam[1])}`, correctText2(p, "G"), ok("G")]);
+      rows.push(["Ұрпақ", off ? offParts2(p, off.c).r.parts.map((x) => `${x.n} ${esc(x.label)}`).join(" : ") : "—", correctText2(p, "pheno"), ok("off")]);
+      h += `<div class="scroll"><table class="cmp stack"><thead><tr><th>Раунд</th><th>Сенің таңдауың</th><th>Дұрыс жауап</th><th></th></tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    }
+    return h + solutionHTML2(p);
+  }, evaluate2 = function(p, s) {
+    const G = gst2(s);
+    const res = {};
+    if (p.kind !== "q") {
+      const S = solveP(p);
+      const want = p.P.map((x) => canonStr(x, p)).sort().join();
+      res.P = !!(G.p0 && G.p1) && [G.p0, G.p1].sort().join() === want;
+      if (p.f2) res.F1 = G.f1 === S.f1[0];
+      const corr = p.f2 ? [gametesOf(S.f1[0], p)] : [gametesOf(p.P[0], p), gametesOf(p.P[1], p)];
+      const setEq = (a, b) => a.length === b.length && a.every((x) => b.indexOf(x) > -1);
+      const g0 = G.gam[0] || [], g1 = G.gam[1] || [];
+      res.G = p.f2 ? setEq(g0, corr[0]) : setEq(g0, corr[0]) && setEq(g1, corr[1]) || p.kind === "g" && setEq(g0, corr[1]) && setEq(g1, corr[0]);
+      const off = offOptions2(p)[G.off];
+      res.off = !!(off && off.ok);
+    }
+    (p.ch || []).forEach((c, i) => res["ch" + i] = String(G.ch[i]) === String(c.a));
+    (p.nums || []).forEach((c, i) => res["num" + i] = G.num[i] !== void 0 && Math.abs(+G.num[i] - c.a) <= c.tol + 1e-9);
+    return res;
+  }, act2 = function(card, what) {
+    const p = ALL[card.dataset.id];
+    const s = st(p.id);
+    if (what === "toggle") {
+      s.open = !s.open;
+      save();
+      rerender2(card);
+      return;
+    }
+    if (what === "replay") {
+      const sc = card.querySelector("[data-scene]");
+      if (sc) sc.replaceWith(sc.cloneNode(true));
+      return;
+    }
+    if (s.solved || s.att >= 2) return;
+    const G = gst2(s);
+    let res;
+    if (role() !== "teacher" && !ST._student) {
+      openLogin2(() => act2(card, what));
+      return;
+    }
+    if (what !== "giveup") {
+      const any = G.p0 || G.p1 || G.f1 || G.gam[0].length || G.gam[1] && G.gam[1].length || G.off !== void 0 || Object.keys(G.ch).length || Object.keys(G.num).length;
+      if (!any) {
+        card.querySelector("[data-fb]").innerHTML = '<p class="warn1">Алдымен карточкаларды таңда – бос жауап тексерілмейді.</p>';
+        return;
+      }
+      res = evaluate2(p, s);
+      if (Object.values(res).every(Boolean)) {
+        s.solved = true;
+        s.res = res;
+        s.hist = (s.hist || []).concat([[]]);
+        save();
+        queueRec2(makeRec2(p, s));
+        rerender2(card);
+        refreshNav2();
+        return;
+      }
+    } else res = {};
+    s.att++;
+    s.res = res;
+    const LBL = { P: "ата-аналар (1-раунд)", F1: "F₁ генотипі (1-раунд)", G: "гаметалар (2-раунд)", off: "ұрпақ (3-раунд)" };
+    const HK = { P: "P", F1: "F1", G: "G", off: "geno" };
+    const hs = [];
+    Object.keys(res).filter((k) => !res[k]).forEach((k) => {
+      if (LBL[k]) hs.push(`<b>${LBL[k]}</b>: ${hintOf2(p, HK[k])}`);
+      else if (k.indexOf("ch") === 0) hs.push(`<b>${p.ch[+k.slice(2)].l}</b> – теорияны қайта оқып, шартпен салыстыр.`);
+      else if (k.indexOf("num") === 0) hs.push(`<b>${p.nums[+k.slice(3)].l}</b> – есептеуді қайта тексер (8-қадам).`);
+    });
+    if (what === "giveup") hs.push("Алгоритмнің 1–5-қадамдарынан баста: шартты оқы, берілгенді ажырат, ата-ананың генотипін белгіле.");
+    if (p.hint) hs.push(p.hint);
+    s.hints = hs;
+    if (s.att >= 2) s.open = true;
+    s.hist = (s.hist || []).concat([what === "giveup" ? ["шығара алмадым"] : Object.keys(res).filter((k) => !res[k]).map((k) => LBL[k] || (k.indexOf("ch") === 0 ? "сұрақ: " + p.ch[+k.slice(2)].l : "сан: " + p.nums[+k.slice(3)].l))]);
+    save();
+    if (s.att >= 2) queueRec2(makeRec2(p, s));
+    rerender2(card);
+    refreshNav2();
+  }, pick2 = function(card, el) {
+    const p = ALL[card.dataset.id];
+    const s = st(p.id);
+    if (s.solved || s.att >= 2) return;
+    const G = gst2(s);
+    const v = el.dataset.v;
+    if (el.dataset.k) {
+      G[el.dataset.k] = G[el.dataset.k] === v ? void 0 : v;
+    } else if (el.dataset.gam !== void 0) {
+      const i = +el.dataset.gam;
+      const a = G.gam[i] = G.gam[i] || [];
+      const j = a.indexOf(v);
+      if (j > -1) a.splice(j, 1);
+      else a.push(v);
+    } else if (el.dataset.off !== void 0) {
+      G.off = +el.dataset.off;
+    } else if (el.dataset.ch !== void 0) {
+      G.ch[el.dataset.ch] = v;
+    } else if (el.dataset.num !== void 0) {
+      G.num[el.dataset.num] = v;
+    }
+    save();
+    const y = card.getBoundingClientRect().top;
+    rerender2(card);
+    const nc = document.getElementById("c-" + p.id);
+    if (nc) {
+      const dy = nc.getBoundingClientRect().top - y;
+      if (Math.abs(dy) > 2) window.scrollBy(0, dy);
+    }
+  }, rerender2 = function(card) {
+    const p = ALL[card.dataset.id];
+    card.outerHTML = cardHTML2(p);
+  }, navHTML2 = function(cur) {
+    return PARAS.map((p) => {
+      const list = [...p.book, ...p.extra].filter((q) => q.kind);
+      const done = list.filter((q) => st(q.id).solved).length;
+      return `<a href="#${p.id}" class="nv${p.id === cur ? " on" : ""}"><span class="pn">${p.num}</span><span class="pt">${p.title}</span><span class="pr">${done}/${list.length}</span></a>`;
+    }).join("") + (role() === "teacher" ? `<a href="#teacher" class="nv tlink${cur === "teacher" ? " on" : ""}"><span class="pn">Ж</span><span class="pt">Оқушылар журналы</span><span class="pr"></span></a>` : "");
+  }, refreshNav2 = function() {
+    const cur = (location.hash.slice(1) || "p33").split("-")[0];
+    $("#nav").innerHTML = navHTML2(cur);
+  }, sixCrosses2 = function() {
+    const P = { kind: "g", genes: [PEA] };
+    const cs = [["AA", "AA"], ["AA", "Aa"], ["AA", "aa"], ["Aa", "Aa"], ["Aa", "aa"], ["aa", "aa"]];
+    return '<div class="scroll"><table class="mini"><tr><th>P</th><th>Генотиптік қатынас</th><th>Фенотиптік қатынас</th></tr>' + cs.map(([a, b]) => {
+      const S = solveP(__spreadProps(__spreadValues({}, P), { P: [a, b] }));
+      return `<tr><td>${a} × ${b}</td><td>${S.gr.parts.map((x) => x.n + " " + x.label).join(" : ")}</td><td>${S.pr.parts.map((x) => x.n + " " + x.label).join(" : ")}</td></tr>`;
+    }).join("") + "</table></div>";
+  }, diGrid2 = function() {
+    const P = { kind: "g", genes: [PEA, { s: "B", d: "тегіс", r: "бұдыр" }], P: ["AaBb", "AaBb"] };
+    const c = cross("AaBb", "AaBb", P);
+    return "<p>F₂ Пеннет торы (AaBb × AaBb):</p>" + punnett2(c, P);
+  }, paraHTML2 = function(id, tab) {
+    const p = PARAS.find((x) => x.id === id) || PARAS[0];
+    let h = `<div class="ptitle"><span class="pnum">${p.num}</span><h2>${p.title}</h2></div><div class="tabs" role="tablist">` + TABS.map(([k, l]) => `<a role="tab" href="#${p.id}-${k}" class="tab${tab === k ? " on" : ""}" aria-selected="${tab === k}">${l}</a>`).join("") + '</div><div class="tbody">';
+    if (tab === "theory") h += `<div class="theory">${p.theory}</div>`;
+    if (tab === "book") {
+      if (p.bookNote) h += `<div class="info">${p.bookNote}</div>`;
+      if (p.book.length) h += `<p class="lead">Оқулықтың ${p.num} соңындағы есептер мен тапсырмалар. Ойын үш раундтан тұрады: ата-аналардың генотипін таңда, гаметаларды жина, сосын дұрыс ұрпақты тап. Әр есепке 2 мүмкіндік беріледі, толық шығару жолы содан кейін ғана ашылады.</p>` + p.book.map(cardHTML2).join("");
+    }
+    if (tab === "extra") h += `<p class="lead">Осы тақырыптың заңдылықтары мен белгілеулеріне арналған қосымша жаттығулар. Карточкаларды басып таңда да, «Ұрпақты шығару!» батырмасын бас.</p>` + p.extra.map(cardHTML2).join("");
+    if (tab === "video") {
+      const url = p.youtubeUrl || "https://www.youtube.com/results?search_query=" + encodeURIComponent(p.ytQuery);
+      h += `<div class="video"><svg viewBox="0 0 120 84" class="yt" aria-hidden="true"><rect x="2" y="2" width="116" height="80" rx="18" fill="var(--accent)"/><path d="M48 24 L84 42 L48 60 Z" fill="var(--paper)"/></svg><div><h3>${p.num} бойынша видеосабақ</h3><p>${p.youtubeUrl ? "Тақырыпқа арналған видеосабақ YouTube-та ашылады." : "Бұл параграфқа әзірге нақты видео қойылмаған. Батырма YouTube-та осы тақырып бойынша қазақша видеосабақтарды іздейді."}</p><a class="btn main" href="${esc(url)}" target="_blank" rel="noopener">${p.youtubeUrl ? "Видеосабақты ашу" : "YouTube-тан видеосабақ табу"}</a><p class="note">Мұғалімге: сайт кодындағы <code>${p.id}</code> параграфының <code>youtubeUrl</code> өрісіне видео сілтемесін қойсаңыз, батырма тікелей сол видеоны ашады.</p></div></div>`;
+    }
+    return h + "</div>";
+  }, route2 = function() {
+    const hs = location.hash.slice(1);
+    document.body.classList.toggle("land", !role() || hs.indexOf("teacher") === 0);
+    topBar2();
+    if (!role()) {
+      $("#nav").innerHTML = "";
+      $("#main").innerHTML = landingHTML2();
+      return;
+    }
+    if (hs.indexOf("teacher") === 0) {
+      if (role() !== "teacher") {
+        $("#nav").innerHTML = navHTML2("");
+        $("#main").innerHTML = '<div class="info"><b>Бұл бөлім тек мұғалімге арналған.</b> Мұғалім ретінде кіру үшін «Шығу» батырмасын басып, бастапқы беттен «Мұғаліммін» бөлімін таңдаңыз.</div>';
+        return;
+      }
+      $("#nav").innerHTML = navHTML2("teacher");
+      if (hs === "teacher-setup") {
+        $("#main").innerHTML = teacherSetup2();
+        refreshClassList();
+        return;
+      }
+      $("#main").innerHTML = hs === "teacher-tasks" ? teacherTasks2() : teacherDash2();
+      if (TROWS.length) {
+        renderTeacher2();
+        renderTasks2();
+      } else teacherLoad2();
+      return;
+    }
+    const h2 = hs || "p33";
+    const parts = h2.split("-");
+    const id = parts[0], tab = parts[1] || "theory";
+    $("#nav").innerHTML = navHTML2(id);
+    $("#main").innerHTML = paraHTML2(id, TABS.some((t) => t[0] === tab) ? tab : "theory");
+    const six = $("#six-crosses");
+    if (six) six.innerHTML = sixCrosses2();
+    const dg = $("#di-grid");
+    if (dg) dg.innerHTML = diGrid2();
+    if (window.innerWidth < 900) $("#main").scrollIntoView({ block: "start" });
+  }, jurl2 = function() {
+    let u = JOURNAL_URL;
+    if (!u) {
+      try {
+        u = localStorage.getItem("bioshesim-jurl") || "";
+      } catch (e) {
+      }
+    }
+    return u;
+  }, maxScore2 = function(p) {
+    return (p.kind !== "q" ? 3 + (p.f2 ? 1 : 0) : 0) + (p.ch || []).length + (p.nums || []).length;
+  }, scoreOf2 = function(p, s) {
+    const max = maxScore2(p);
+    if (s.solved) return s.att === 0 ? max : Math.max(0, max - 1);
+    const r = s.res || {};
+    return Object.keys(r).filter((k) => r[k]).length;
+  }, errText2 = function(s) {
+    return (s.hist || []).map((h, i) => `${i + 1}-әрекет: ${h.length ? h.join(", ") : "қатесіз"}`).join("; ");
+  }, makeRec2 = function(p, s) {
+    const me = ST._student || {};
+    return {
+      t: (/* @__PURE__ */ new Date()).toISOString(),
+      name: me.name || "",
+      cls: me.cls || "",
+      para: PARA_OF[p.id] || "",
+      task: p.n,
+      id: p.id,
+      status: s.solved ? "дұрыс шешті" : "шеше алмады",
+      attempts: s.solved ? s.att + 1 : 2,
+      score: scoreOf2(p, s),
+      max: maxScore2(p),
+      errors: errText2(s)
+    };
+  }, queueRec2 = function(rec) {
+    if (role() === "teacher") return;
+    ST._queue = ST._queue || [];
+    ST._queue.push(rec);
+    save();
+    topBar2();
+    flushQueue2();
+  }, flushQueue2 = async function() {
+    if (!sb || flushing || !ST._queue || !ST._queue.length || !ST._student?.class_id) return;
+    flushing = true;
+    const me = ST._student;
+    try {
+      while (ST._queue.length) {
+        const rec = ST._queue[0];
+        const {error} = await sb.rpc("submit_bioshesim_result", {
+          p_class_code: me.class_code, p_student_name: me.name, p_class_name: me.cls,
+          p_para: rec.para, p_task_name: rec.task, p_task_id: rec.id,
+          p_status: rec.status, p_attempts: rec.attempts, p_score: rec.score,
+          p_max_score: rec.max, p_errors: rec.errors
+        });
+        if (error) throw error;
+        ST._queue.shift(); save();
+      }
+    } catch(err) { console.warn("Нәтиже жіберілмеді:",err.message); }
+    finally { flushing = false; topBar2(); }
+  }, setTKey2 = function(k) {
+    TKEY = k;
+    try {
+      if (k) sessionStorage.setItem("bioshesim-tkey", k);
+      else sessionStorage.removeItem("bioshesim-tkey");
+    } catch (e) {
+    }
+  }, topBar2 = function() {
+    const el = document.getElementById("stbar");
+    if (!el) return;
+    if (!role()) {
+      el.hidden = true;
+      return;
+    }
+    el.hidden = false;
+    if (role() === "teacher") {
+      const cur = location.hash.slice(1);
+      el.innerHTML = `<span class="who t">Мұғалім</span><a class="tl${cur === "teacher" ? " on" : ""}" href="#teacher">Журнал</a><a class="tl${cur === "teacher-tasks" ? " on" : ""}" href="#teacher-tasks">Есептер талдауы</a><a class="tl${cur === "teacher-setup" ? " on" : ""}" href="#teacher-setup">Баптау</a><a class="tl" href="#p33">Сайттағы есептер</a><button type="button" class="link" data-act2="logout">Шығу</button>`;
+      return;
+    }
+    const me = ST._student || {};
+    const q = (ST._queue || []).length;
+    el.innerHTML = `<span class="who">Оқушы</span><span><b>${esc(me.name || "")}</b>${me.cls ? " · " + esc(me.cls) : ""}</span>${q ? `<span class="qn">${jurl2() ? "Мұғалімге жіберілуде" : "Мұғалімге жіберілмеген нәтиже"}: ${q}</span>` : ""}<button type="button" class="link" data-act2="login">Аты-жөнін өзгерту</button><button type="button" class="link" data-act2="logout">Шығу</button>`;
+  }, landingHTML2 = function(err) {
+    const u = jurl2();
+    const me = ST._student || {};
+    return `<div class="landing"><h2>bioшешімге қош келдің!</h2><p class="lead">Кім ретінде кіресің?</p><div class="lcards">
+<form class="lcard" data-land="student"><div class="lic" aria-hidden="true">${drawOrg("pea", "сары", null)}</div><h3>Оқушымын</h3><p>Есептерді ойын түрінде шығарамын. Нәтижелерім мұғалімнің журналына жазылады.</p>
+<label class="fl"><span>Аты-жөнің</span><input name="nm" required maxlength="60" autocomplete="name" value="${esc(me.name || "")}" placeholder="мысалы: Сейітқали Айбек"></label>
+<label class="fl"><span>Мұғалім берген сынып коды</span><input name="class_code" required maxlength="12" autocomplete="off" placeholder="Мысалы: BIO-AB12"></label>
+<button class="btn main" type="submit">Оқушы ретінде кіру</button></form>
+<form class="lcard tc" data-land="teacher"><div class="lic" aria-hidden="true">${drawOrg("human", "қара әйел", "F")}</div><h3>Мұғаліммін</h3><p>Жеке кабинетке кіріп, сынып ашыңыз. Әр мұғалім тек өз журналын көреді.</p>
+<label class="fl"><span>Email</span><input name="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
+<label class="fl"><span>Құпиясөз</span><input name="password" type="password" required minlength="6" autocomplete="current-password"></label>
+<button class="btn main" type="submit">Мұғалім ретінде кіру</button>
+<button class="btn ghost" type="button" data-act2="teacher-signup">Мұғалім ретінде тіркелу</button><p class="note" data-lmsg aria-live="polite">${err ? esc(err) : ""}</p></form>
+</div></div>`;
+  }, loginHTML2 = function() {
+    const me = ST._student || {};
+    return `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="lgT"><form class="mbox" data-login><h3 id="lgT">Аты-жөнің</h3><p>Есеп нәтижелерің мұғалімнің журналына осы атпен жазылады.</p><label class="fl"><span>Аты-жөнің</span><input name="nm" required maxlength="60" autocomplete="name" value="${esc(me.name || "")}"></label><label class="fl"><span>Сыныбың</span><input name="cl" maxlength="10" value="${esc(me.cls || "")}"></label><div class="acts"><button class="btn main" type="submit">Сақтау</button><button class="btn ghost" type="button" data-act2="close">Болдырмау</button></div></form></div>`;
+  }, openLogin2 = function(cb) {
+    afterLogin = cb || null;
+    const d = document.createElement("div");
+    d.id = "lgwrap";
+    d.innerHTML = loginHTML2();
+    document.body.appendChild(d);
+    const i = d.querySelector("input");
+    if (i) i.focus();
+  }, closeLogin2 = function() {
+    const d = document.getElementById("lgwrap");
+    if (d) d.remove();
+  }, fetchJournal2 = function(u, key) {
+    return new Promise((res, rej) => {
+      let done = false;
+      const tm = setTimeout(() => {
+        if (!done) {
+          done = true;
+          rej(new Error("timeout"));
+        }
+      }, 15e3);
+      fetch(u + (u.indexOf("?") > -1 ? "&" : "?") + "key=" + encodeURIComponent(key)).then((r) => r.json()).then((d) => {
+        if (!done) {
+          done = true;
+          clearTimeout(tm);
+          res(d);
+        }
+      }).catch((e) => {
+        if (!done) {
+          done = true;
+          clearTimeout(tm);
+          rej(e);
+        }
+      });
+    });
+  }, teacherLoad2 = async function() {
+    const m = document.getElementById("tMsg"); if(m) m.textContent="Жүктелуде…";
+    if(!sb){if(m)m.textContent="Supabase баптауы толық емес.";return;}
+    try {
+      const {data:{user}} = await sb.auth.getUser();
+      if(!user) throw new Error("Қайта кіріңіз.");
+      const {data,error} = await sb.from("results").select("*").order("created_at",{ascending:false});
+      if(error) throw error;
+      TROWS=(data||[]).map(r=>({t:r.created_at,name:r.student_name,cls:r.class_name,para:r.para,task:r.task_name,id:r.task_id,status:r.status,attempts:r.attempts,score:r.score,max:r.max_score,errors:r.errors}));
+      if(m)m.textContent=`Жаңартылды. Барлығы ${TROWS.length} жазба.`;
+      renderTeacher2();renderTasks2();
+    } catch(err){if(m)m.textContent=err.message||"Журнал жүктелмеді.";}
+  }, classes2 = function() {
+    const s = {};
+    TROWS.forEach((r) => {
+      if (r.cls !== "" && r.cls != null) s[r.cls] = 1;
+    });
+    return Object.keys(s).sort();
+  }, curRows2 = function() {
+    const el = document.getElementById("tClass");
+    const c = el ? el.value : "";
+    return TROWS.filter((r) => !c || String(r.cls) === c);
+  }, toolbar2 = function() {
+    return `<div class="tbar"><label class="fl"><span>Сынып</span><select id="tClass"><option value="">Барлық сынып</option>${classes2().map((c) => `<option>${esc(c)}</option>`).join("")}</select></label><label class="fl grow"><span>Оқушыны іздеу</span><input id="tSearch" type="search" placeholder="аты-жөні"></label><button type="button" class="btn ghost" data-act2="trefresh">Жаңарту</button><button type="button" class="btn ghost" data-act2="tcopy">Кестені көшіру</button></div><p id="tMsg" class="note" aria-live="polite">Барлығы ${TROWS.length} жазба.</p>`;
+  }, grade2 = function(pc) {
+    return pc >= 85 ? 5 : pc >= 65 ? 4 : pc >= 40 ? 3 : 2;
+  }, teacherDash2 = function() {
+    return `<div class="ptitle"><span class="pnum">Ж</span><h2>Оқушылар журналы</h2></div>${toolbar2()}<div id="tStats"></div><div id="tOut"></div>
+<p class="note"><b>Балл:</b> әр раунд пен әр сұрақ – 1 балл. Бірінші әрекетте дұрыс шешсе – толық балл, екінші әрекетте – 1 балл кем. Шеше алмаса – екінші әрекетте дұрыс орындаған раундтарының саны («Шығара алмадым» – 0). <b>Ұсынылатын баға</b> үлгерім пайызынан шығады: 85% және жоғары – 5, 65% – 4, 40% – 3, одан төмен – 2. Бұл – шартты ұсыныс, соңғы бағаны мұғалім қояды.</p>`;
+  }, errCounts2 = function(rows) {
+    const c = {};
+    rows.forEach((r) => {
+      String(r.errors || "").split(";").forEach((part) => {
+        const x = part.split(":").slice(1).join(":");
+        x.split(",").map((s) => s.trim()).filter((s) => s && s !== "қатесіз").forEach((s) => {
+          const k = s.replace(/\s*\(.*\)$/, "").replace(/^сұрақ.*/, "сұрақтар").replace(/^сан.*/, "сандық сұрақтар");
+          c[k] = (c[k] || 0) + 1;
+        });
+      });
+    });
+    return c;
+  }, topErr2 = function(rows) {
+    const c = errCounts2(rows);
+    const k = Object.keys(c).sort((a, b) => c[b] - c[a]);
+    return k.length ? `${k[0]} (${c[k[0]]})` : "—";
+  }, renderTeacher2 = function() {
+    const out = document.getElementById("tOut");
+    if (!out) return;
+    const q = (document.getElementById("tSearch") || {}).value || "";
+    const rows = curRows2();
+    const by = {};
+    rows.forEach((r) => {
+      const k = String(r.cls || "") + "" + String(r.name || "");
+      (by[k] = by[k] || { name: r.name, cls: r.cls, rows: [] }).rows.push(r);
+    });
+    let list = Object.values(by).sort((a, b) => String(a.cls).localeCompare(String(b.cls)) || String(a.name).localeCompare(String(b.name)));
+    const allSc = rows.reduce((a, r) => a + (+r.score || 0), 0), allMx = rows.reduce((a, r) => a + (+r.max || 0), 0);
+    const st2 = document.getElementById("tStats");
+    if (st2) st2.innerHTML = `<div class="stats"><div><b>${list.length}</b><span>оқушы</span></div><div><b>${rows.length}</b><span>аяқталған есеп</span></div><div><b>${allMx ? Math.round(allSc / allMx * 100) : 0}%</b><span>орташа үлгерім</span></div><div><b class="sm">${esc(topErr2(rows))}</b><span>ең жиі қате</span></div></div>`;
+    if (q.trim()) list = list.filter((x) => String(x.name).toLowerCase().indexOf(q.trim().toLowerCase()) > -1);
+    if (!list.length) {
+      out.innerHTML = '<p class="note">Көрсететін жазба жоқ.</p>';
+      return;
+    }
+    let h = `<div class="scroll"><table class="mini jt"><thead><tr><th>Оқушы</th><th>Сынып</th><th>Есеп</th><th>Дұрыс</th><th>Балл</th><th>Үлгерім</th><th>Ұсынылатын баға</th><th>Жиі қате</th><th></th></tr></thead><tbody>`;
+    list.forEach((s3, i) => {
+      const sc = s3.rows.reduce((a, r) => a + (+r.score || 0), 0), mx = s3.rows.reduce((a, r) => a + (+r.max || 0), 0), ok = s3.rows.filter((r) => String(r.status).indexOf("дұрыс") === 0).length;
+      const pc = mx ? Math.round(sc / mx * 100) : 0;
+      h += `<tr><td><b>${esc(s3.name)}</b></td><td>${esc(s3.cls)}</td><td>${s3.rows.length}</td><td>${ok}</td><td>${sc} / ${mx}</td><td><span class="bar"><i style="width:${pc}%"></i></span> ${pc}%</td><td><span class="gr g${grade2(pc)}">${grade2(pc)}</span></td><td>${esc(topErr2(s3.rows))}</td><td><button type="button" class="link" data-act2="tdet" data-row="tr${i}">Толығырақ</button></td></tr>`;
+      h += `<tr id="tr${i}" hidden class="det"><td colspan="9"><table class="mini"><tr><th>Уақыты</th><th>Параграф</th><th>Есеп</th><th>Нәтиже</th><th>Әрекет</th><th>Балл</th><th>Қате кеткен жерлері</th></tr>${s3.rows.slice().sort((a, b) => new Date(b.t) - new Date(a.t)).map((r) => `<tr><td>${esc(fmtT2(r.t))}</td><td>${esc(r.para)}</td><td>${esc(r.task)}</td><td class="${String(r.status).indexOf("дұрыс") === 0 ? "okc" : "badc"}">${esc(r.status)}</td><td>${esc(r.attempts)}</td><td>${esc(r.score)}/${esc(r.max)}</td><td>${esc(r.errors)}</td></tr>`).join("")}</table></td></tr>`;
+    });
+    out.innerHTML = h + "</tbody></table></div>";
+  }, teacherTasks2 = function() {
+    return `<div class="ptitle"><span class="pnum">Т</span><h2>Есептер бойынша талдау</h2></div>${toolbar2()}<p class="lead">Қай есепте оқушылар көбірек қиналғанын және қай раундта жиі қателескенін көрсетеді.</p><div id="tTasks"></div>`;
+  }, renderTasks2 = function() {
+    const out = document.getElementById("tTasks");
+    if (!out) return;
+    const rows = curRows2();
+    const by = {};
+    rows.forEach((r) => {
+      (by[r.id] = by[r.id] || { para: r.para, task: r.task, id: r.id, rows: [] }).rows.push(r);
+    });
+    const order = {};
+    let i = 0;
+    PARAS.forEach((pp) => [...pp.book, ...pp.extra].forEach((q) => order[q.id] = i++));
+    const list = Object.values(by).sort((a, b) => (order[a.id] || 0) - (order[b.id] || 0));
+    if (!list.length) {
+      out.innerHTML = '<p class="note">Көрсететін жазба жоқ.</p>';
+      return;
+    }
+    out.innerHTML = `<div class="scroll"><table class="mini stack"><thead><tr><th>Параграф</th><th>Есеп</th><th>Оқушы саны</th><th>Дұрыс шешкені</th><th>Орташа балл</th><th>Жиі қате</th></tr></thead><tbody>${list.map((t) => {
+      const ok = t.rows.filter((r) => String(r.status).indexOf("дұрыс") === 0).length;
+      const pc = Math.round(ok / t.rows.length * 100);
+      const av = t.rows.reduce((a, r) => a + (+r.score || 0), 0) / t.rows.length;
+      return `<tr><td>${esc(t.para)}</td><td>${esc(t.task)}</td><td>${t.rows.length}</td><td><span class="bar"><i style="width:${pc}%"></i></span> ${pc}%</td><td>${String(Math.round(av * 10) / 10).replace(".", ",")} / ${esc(t.rows[0].max)}</td><td>${esc(topErr2(t.rows))}</td></tr>`;
+    }).join("")}</tbody></table></div>`;
+  }, teacherSetup2 = function() {
+    return `<div class="ptitle"><span class="pnum">Б</span><h2>Сыныпты басқару</h2></div>
+<p class="lead">Жаңа сынып ашыңыз. Оқушыларға сынып атауын және жасалған кодты беріңіз.</p>
+<label class="fl"><span>Сынып атауы</span><input id="newClassName" maxlength="20" placeholder="Мысалы: 9А"></label>
+<div class="acts"><button type="button" class="btn main" data-act2="class-create">Сынып ашу</button></div>
+<div id="classList" class="info">Сыныптар жүктелуде…</div><p id="tMsg" class="note" aria-live="polite"></p>
+<p class="note">Сынып коды тек осы мұғалімге тиесілі. Оқушы сайтқа кіргенде осы кодты енгізеді.</p>`;
+  }, fmtT2 = function(t) {
+    const d = new Date(t);
+    if (isNaN(d)) return String(t);
+    const z = (n) => (n < 10 ? "0" : "") + n;
+    return `${z(d.getDate())}.${z(d.getMonth() + 1)}.${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`;
+  }, teacherCopy2 = function(btn) {
+    const rows = curRows2();
+    if (!rows.length) {
+      btn.textContent = "Жазба жоқ";
+      return;
+    }
+    const head = ["Уақыты", "Аты-жөні", "Сынып", "Параграф", "Есеп", "Нәтиже", "Әрекет", "Балл", "Ең жоғары балл", "Қате кеткен жерлері"];
+    const txt = [head].concat(rows.map((r) => [fmtT2(r.t), r.name, r.cls, r.para, r.task, r.status, r.attempts, r.score, r.max, r.errors])).map((a) => a.map((x) => String(x == null ? "" : x).replace(/\t|\n/g, " ")).join("	")).join("\n");
+    try {
+      navigator.clipboard.writeText(txt).then(() => {
+        btn.textContent = "Көшірілді";
+      }, () => {
+        btn.textContent = "Көшіру мүмкін болмады";
+      });
+    } catch (_) {
+      btn.textContent = "Көшіру мүмкін болмады";
+    }
+  };
+  var fieldsOf = fieldsOf2, phHolder = phHolder2, gHolder = gHolder2, fieldMeta = fieldMeta2, hintOf = hintOf2, punnett = punnett2, pline = pline2, legend = legend2, typeText = typeText2, lawText = lawText2, solutionHTML = solutionHTML2, correctText = correctText2, symbols = symbols2, parentOpts = parentOpts2, gamOpts = gamOpts2, sigOf = sigOf2, hashStr = hashStr2, offOptions = offOptions2, offParts = offParts2, offCard = offCard2, numOpts = numOpts2, tile = tile2, gst = gst2, cardHTML = cardHTML2, fbHTML = fbHTML2, solBlock = solBlock2, evaluate = evaluate2, act = act2, pick = pick2, rerender = rerender2, navHTML = navHTML2, refreshNav = refreshNav2, sixCrosses = sixCrosses2, diGrid = diGrid2, paraHTML = paraHTML2, route = route2, jurl = jurl2, maxScore = maxScore2, scoreOf = scoreOf2, errText = errText2, makeRec = makeRec2, queueRec = queueRec2, flushQueue = flushQueue2, setTKey = setTKey2, topBar = topBar2, landingHTML = landingHTML2, loginHTML = loginHTML2, openLogin = openLogin2, closeLogin = closeLogin2, fetchJournal = fetchJournal2, teacherLoad = teacherLoad2, classes = classes2, curRows = curRows2, toolbar = toolbar2, grade = grade2, teacherDash = teacherDash2, errCounts = errCounts2, topErr = topErr2, renderTeacher = renderTeacher2, teacherTasks = teacherTasks2, renderTasks = renderTasks2, teacherSetup = teacherSetup2, fmtT = fmtT2, teacherCopy = teacherCopy2;
+  const STEP_T = ["Есептің шартын оқу", "Есептің түрін анықтау", "Берілген ақпаратты ажырату", "Белгісіз шаманы анықтау", "Белгілеулер енгізу", "Биологиялық заңдылықты таңдау", "Шешу моделін құру", "Есептеуді орындау", "Нәтижені тексеру", "Жауап пен биологиялық қорытынды"];
+  const KEY = "bioshesim-v1";
+  let ST = {};
+  try {
+    ST = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+  } catch (e) {
+    ST = {};
+  }
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(ST));
+    } catch (e) {
+    }
+  };
+  const st = (id) => ST[id] = ST[id] || { att: 0, solved: false, open: false, mode: "text", ans: {} };
+  const $ = (s) => document.querySelector(s);
+  const ALL = {};
+  PARAS.forEach((p) => [...p.book, ...p.extra].forEach((q) => ALL[q.id] = q));
+  const offOf = (p) => p.off || (p.f2 ? "F₂" : "F₁");
+  const sup = (s) => String(s).replace(/X\^?([A-Za-z])/g, "X<sup>$1</sup>");
+  const geneLetters = (G) => [G.s, G.s.toLowerCase()];
+  const sexKey = (k) => {
+    const f = String(k).split("|")[0];
+    return f === "F" || f === "M" ? f : null;
+  };
+  const TABS = [["theory", "Теория"], ["book", "Кітап есептері"], ["extra", "Қосымша есептер"], ["video", "YouTube сабақ"]];
+  const JOURNAL_URL = "";
+  const PARA_OF = {};
+  PARAS.forEach((pp) => [...pp.book, ...pp.extra].forEach((q) => PARA_OF[q.id] = pp.num));
+  let flushing = false;
+  const role = () => ST._role || "";
+  let TKEY = "";
+  try {
+    TKEY = sessionStorage.getItem("bioshesim-tkey") || "";
+  } catch (e) {
+  }
+  let afterLogin = null;
+  const NETERR = "Журналға қосылу мүмкін болмады. Интернетті тексеріңіз. Сайт claude.ai сілтемесі арқылы ашылса, журнал жұмыс істемейді – оны HTML файл немесе GitHub Pages арқылы ашыңыз.";
+  async function ensureTeacherProfile(user){
+    const meta = user.user_metadata || {};
+    const {error}=await sb.from("teacher_profiles").upsert({id:user.id,full_name:meta.full_name||user.email,school:meta.school||"",city:meta.city||""},{onConflict:"id"});
+    if(error) throw error;
+  }
+  async function refreshClassList(){
+    const box=document.getElementById("classList"); if(!box||!sb)return;
+    const {data,error}=await sb.from("classes").select("id,class_name,class_code,created_at").order("created_at");
+    if(error){box.textContent=error.message;return;}
+    box.innerHTML=(data||[]).length?(data||[]).map(c=>`<p><b>${esc(c.class_name)}</b> — код: <code>${esc(c.class_code)}</code></p>`).join(""):'<p>Әзірге сынып ашылмаған.</p>';
+  }
+  function teacherSignup(){
+    const form=document.querySelector('[data-land="teacher"]');
+    if(!form)return;
+    form.outerHTML=`<form class="lcard tc" data-teacher-register>
+      <div class="lic" aria-hidden="true">${drawOrg("human", "қара әйел", "F")}</div>
+      <h3>Мұғалім ретінде тіркелу</h3>
+      <p>Жеке кабинет ашып, өз сыныптарыңыз бен оқушыларыңыздың нәтижелерін басқарыңыз.</p>
+      <label class="fl"><span>Аты-жөніңіз</span><input name="full_name" required maxlength="100" autocomplete="name"></label>
+      <label class="fl"><span>Мектеп</span><input name="school" maxlength="150"></label>
+      <label class="fl"><span>Қала / аудан</span><input name="city" maxlength="100"></label>
+      <label class="fl"><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+      <label class="fl"><span>Құпиясөз (кемінде 6 таңба)</span><input name="password" type="password" required minlength="6" autocomplete="new-password"></label>
+      <button class="btn main" type="submit">Тіркелу</button>
+      <button class="btn ghost" type="button" data-act2="teacher-back">Кіруге қайту</button>
+      <p class="note" data-lmsg aria-live="polite"></p>
+    </form>`;
+  }
+  // Robust teacher registration handlers (capture phase)
+  document.addEventListener("click", (e) => {
+    const button = e.target && e.target.closest ? e.target.closest('[data-act2="teacher-signup"]') : null;
+    if (!button) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    teacherSignup();
+  }, true);
+
+  document.addEventListener("submit", async (e) => {
+    const form = e.target;
+    if (!form || !form.matches || !form.matches("[data-teacher-register]")) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const msg = form.querySelector("[data-lmsg]");
+    const submit = form.querySelector('button[type="submit"]');
+    const values = new FormData(form);
+    const full_name = String(values.get("full_name") || "").trim();
+    const school = String(values.get("school") || "").trim();
+    const city = String(values.get("city") || "").trim();
+    const email = String(values.get("email") || "").trim();
+    const password = String(values.get("password") || "");
+    if (!full_name || !email || password.length < 6) {
+      if (msg) msg.textContent = "Аты-жөніңізді, email және кемінде 6 таңбалы құпиясөзді толтырыңыз.";
+      return;
+    }
+    if (!sb) {
+      if (msg) msg.textContent = "Supabase қосылымы жүктелмеді. Бетті жаңартып көріңіз.";
+      return;
+    }
+    if (submit) { submit.disabled = true; submit.textContent = "Тіркелу орындалуда…"; }
+    if (msg) msg.textContent = "Тіркелу орындалуда…";
+    try {
+      const { data, error } = await sb.auth.signUp({
+        email, password,
+        options: {
+          data: { full_name, school, city },
+          emailRedirectTo: location.origin + location.pathname
+        }
+      });
+      if (error) throw error;
+      if (data.user && data.session) {
+        await ensureTeacherProfile(data.user);
+        ST._role = "teacher";
+        save();
+        location.hash = "#teacher";
+        await route2();
+      } else if (msg) {
+        msg.textContent = "Растау хаты email-ге жіберілді. Email-ді ашып, тіркелуді растаңыз. Содан кейін осы беттен кіріңіз.";
+      }
+    } catch (err) {
+      if (msg) msg.textContent = err && err.message ? err.message : "Тіркелу орындалмады.";
+    } finally {
+      if (submit && submit.isConnected) { submit.disabled = false; submit.textContent = "Тіркелу"; }
+    }
+  }, true);
+
+  document.addEventListener("submit", async (e) => {
+    const f = e.target;
+    if (f.matches("[data-login]")) {
+      e.preventDefault();
+      const nm = f.nm.value.trim().replace(/\s+/g, " ");
+      if (!nm) {
+        f.nm.focus();
+        return;
+      }
+      ST._student = { name: nm.slice(0, 60), cls: f.cl.value.trim().slice(0, 10) };
+      save();
+      closeLogin2();
+      topBar2();
+      const cb = afterLogin;
+      afterLogin = null;
+      if (cb) cb();
+      return;
+    }
+    if (f.matches("[data-land=student]")) {
+      e.preventDefault();
+      const nm = f.nm.value.trim().replace(/\s+/g, " ");
+      const code = (f.class_code.value || "").trim().toUpperCase();
+      if (!nm || !code) return;
+      if (!sb) { alert("Сайттың Supabase баптауы толық емес."); return; }
+      const {data: clsRows, error: clsErr} = await sb.rpc("lookup_bioshesim_class", {p_code:code});
+      const clsRow = clsRows && clsRows[0];
+      if (clsErr || !clsRow) { alert("Сынып коды табылмады. Мұғалім берген кодты тексер."); return; }
+      ST._student = { name: nm.slice(0, 60), cls: clsRow.class_name, class_id: clsRow.id, class_code: code };
+      ST._role = "student"; save(); location.hash = "#p33"; route2();
+      return;
+    }
+    if (f.matches("[data-teacher-register]")) {
+      e.preventDefault();
+      const msg = f.querySelector("[data-lmsg]");
+      if (!sb) { if (msg) msg.textContent = "Supabase баптауы толық емес."; return; }
+      const full_name = f.full_name.value.trim();
+      const school = f.school.value.trim();
+      const city = f.city.value.trim();
+      const email = f.email.value.trim();
+      const password = f.password.value;
+      if (!full_name || !email || password.length < 6) return;
+      if (msg) msg.textContent = "Тіркелу орындалуда…";
+      try {
+        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name, school, city }, emailRedirectTo: location.origin + location.pathname } });
+        if (error) throw error;
+        if (data.user && data.session) {
+          await ensureTeacherProfile(data.user);
+          ST._role = "teacher"; save(); location.hash = "#teacher"; await route2();
+        } else if (msg) {
+          msg.textContent = "Растау хаты email-ге жіберілді. Email-ді ашып, тіркелуді растаңыз. Содан кейін осы беттен кіріңіз.";
+        }
+      } catch (err) { if (msg) msg.textContent = err.message || "Тіркелу орындалмады."; }
+      return;
+    }
+    if (f.matches("[data-land=teacher]")) {
+      e.preventDefault();
+      const msg = f.querySelector("[data-lmsg]");
+      if (!sb) { msg.textContent = "Supabase баптауы толық емес: URL және Publishable key енгізу керек."; return; }
+      msg.textContent = "Кіру тексерілуде…";
+      sb.auth.signInWithPassword({email:f.email.value.trim(),password:f.password.value}).then(async ({data,error})=>{
+        if(error) throw error;
+        await ensureTeacherProfile(data.user);
+        ST._role="teacher"; save(); location.hash="#teacher"; await route2();
+      }).catch(err=>{msg.textContent = err.message || "Кіру орындалмады.";});
+    }
+  });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act2]");
+    if (!b) return;
+    const a = b.dataset.act2;
+    if (a === "login") openLogin2();
+    if (a === "close") {
+      closeLogin2();
+      afterLogin = null;
+    }
+    if (a === "logout") {
+      if(sb) sb.auth.signOut();
+      ST._role = "";
+      setTKey2("");
+      TROWS = [];
+      save();
+      location.hash = "";
+      route2();
+    }
+    if (a === "trefresh") teacherLoad2();
+    if (a === "teacher-signup") teacherSignup();
+    if (a === "teacher-back") { location.hash = ""; route2(); }
+    if (a === "class-create") (async()=>{
+      const input=document.getElementById("newClassName"), msg=document.getElementById("tMsg");
+      const name=(input?.value||"").trim(); if(!name){if(msg)msg.textContent="Сынып атауын енгізіңіз.";return;}
+      const {data:{user}}=await sb.auth.getUser(); if(!user){if(msg)msg.textContent="Қайта кіріңіз.";return;}
+      const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const bytes=new Uint8Array(8); crypto.getRandomValues(bytes);
+      const code="BIO-"+Array.from(bytes,b=>alphabet[b%alphabet.length]).join("");
+      const {error}=await sb.from("classes").insert({teacher_id:user.id,class_name:name,class_code:code});
+      if(error){if(msg)msg.textContent=error.message;return;}
+      if(msg)msg.textContent="Сынып ашылды."; input.value=""; refreshClassList();
+    })();
+    if (a === "tsave") {
+      const v = document.getElementById("tUrl").value.trim();
+      const m = document.getElementById("tMsg");
+      if (v && !/^https?:\/\//.test(v)) {
+        m.textContent = "Сілтеме https:// деп басталуы керек.";
+        return;
+      }
+      try {
+        localStorage.setItem("bioshesim-jurl", v);
+      } catch (_) {
+      }
+      m.textContent = v ? "Сілтеме осы құрылғыда сақталды." : "Сілтеме өшірілді.";
+      flushQueue2();
+    }
+    if (a === "tcopy") teacherCopy2(b);
+    if (a === "tdet") {
+      const r = document.getElementById(b.dataset.row);
+      if (r) {
+        r.hidden = !r.hidden;
+        b.textContent = r.hidden ? "Толығырақ" : "Жасыру";
+      }
+    }
+  });
+  document.addEventListener("input", (e) => {
+    if (e.target.id === "tSearch") renderTeacher2();
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target.id === "tClass") {
+      renderTeacher2();
+      renderTasks2();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.getElementById("lgwrap")) {
+      closeLogin2();
+      afterLogin = null;
+    }
+  });
+  let TROWS = [];
+  let lastInput = null;
+  document.addEventListener("focusin", (e) => {
+    if (e.target.matches(".card input[type=text]")) lastInput = e.target;
+  });
+  document.addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (!card) return;
+    const t = e.target.closest(".tile,.offc");
+    if (t && !t.disabled) {
+      pick2(card, t);
+      return;
+    }
+    const b = e.target.closest("[data-act]");
+    if (b) act2(card, b.dataset.act);
+  });
+  window.addEventListener("hashchange", route2);
+  route2();
+  flushQueue2();
+  window.addEventListener("online", flushQueue2);
+}
+
+</script>
+</body>
+</html>
