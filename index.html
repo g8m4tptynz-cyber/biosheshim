@@ -2235,7 +2235,10 @@ function winHTML(p) {
         if (error) throw error;
         ST._queue.shift(); save();
       }
-    } catch(err) { console.warn("Нәтиже жіберілмеді:",err.message); }
+    } catch(err) {
+  console.warn("Нәтиже жіберілмеді:", err);
+  alert("Нәтиже жіберілмеді: " + (err.message || JSON.stringify(err)));
+}
     finally { flushing = false; topBar2(); }
   }, setTKey2 = function(k) {
     TKEY = k;
