@@ -2222,16 +2222,19 @@ function winHTML(p) {
   }, flushQueue2 = async function() {
     if (!sb || flushing || !ST._queue || !ST._queue.length || !ST._student?.class_id) return;
     flushing = true;
-    const rec = ST._queue[0], me = ST._student;
+    const me = ST._student;
     try {
-      const {error} = await sb.rpc("submit_bioshesim_result", {
-        p_class_code: me.class_code, p_student_name: me.name, p_class_name: me.cls,
-        p_para: rec.para, p_task_name: rec.task, p_task_id: rec.id,
-        p_status: rec.status, p_attempts: rec.attempts, p_score: rec.score,
-        p_max_score: rec.max, p_errors: rec.errors
-      });
-      if (error) throw error;
-      ST._queue.shift(); save();
+      while (ST._queue.length) {
+        const rec = ST._queue[0];
+        const {error} = await sb.rpc("submit_bioshesim_result", {
+          p_class_code: me.class_code, p_student_name: me.name, p_class_name: me.cls,
+          p_para: rec.para, p_task_name: rec.task, p_task_id: rec.id,
+          p_status: rec.status, p_attempts: rec.attempts, p_score: rec.score,
+          p_max_score: rec.max, p_errors: rec.errors
+        });
+        if (error) throw error;
+        ST._queue.shift(); save();
+      }
     } catch(err) { console.warn("Нәтиже жіберілмеді:",err.message); }
     finally { flushing = false; topBar2(); }
   }, setTKey2 = function(k) {
@@ -2263,7 +2266,6 @@ function winHTML(p) {
     return `<div class="landing"><h2>bioшешімге қош келдің!</h2><p class="lead">Кім ретінде кіресің?</p><div class="lcards">
 <form class="lcard" data-land="student"><div class="lic" aria-hidden="true">${drawOrg("pea", "сары", null)}</div><h3>Оқушымын</h3><p>Есептерді ойын түрінде шығарамын. Нәтижелерім мұғалімнің журналына жазылады.</p>
 <label class="fl"><span>Аты-жөнің</span><input name="nm" required maxlength="60" autocomplete="name" value="${esc(me.name || "")}" placeholder="мысалы: Сейітқали Айбек"></label>
-<label class="fl"><span>Сыныбың</span><input name="cl" required maxlength="10" value="${esc(me.cls || "")}" placeholder="мысалы: 9А"></label>
 <label class="fl"><span>Мұғалім берген сынып коды</span><input name="class_code" required maxlength="12" autocomplete="off" placeholder="Мысалы: BIO-AB12"></label>
 <button class="btn main" type="submit">Оқушы ретінде кіру</button></form>
 <form class="lcard tc" data-land="teacher"><div class="lic" aria-hidden="true">${drawOrg("human", "қара әйел", "F")}</div><h3>Мұғаліммін</h3><p>Жеке кабинетке кіріп, сынып ашыңыз. Әр мұғалім тек өз журналын көреді.</p>
@@ -2475,7 +2477,8 @@ function winHTML(p) {
   let afterLogin = null;
   const NETERR = "Журналға қосылу мүмкін болмады. Интернетті тексеріңіз. Сайт claude.ai сілтемесі арқылы ашылса, журнал жұмыс істемейді – оны HTML файл немесе GitHub Pages арқылы ашыңыз.";
   async function ensureTeacherProfile(user){
-    const {error}=await sb.from("teacher_profiles").upsert({id:user.id,full_name:user.user_metadata?.full_name||user.email,school:user.user_metadata?.school||"",city:user.user_metadata?.city||""});
+    const meta = user.user_metadata || {};
+    const {error}=await sb.from("teacher_profiles").upsert({id:user.id,full_name:meta.full_name||user.email,school:meta.school||"",city:meta.city||""},{onConflict:"id"});
     if(error) throw error;
   }
   async function refreshClassList(){
@@ -2484,16 +2487,80 @@ function winHTML(p) {
     if(error){box.textContent=error.message;return;}
     box.innerHTML=(data||[]).length?(data||[]).map(c=>`<p><b>${esc(c.class_name)}</b> — код: <code>${esc(c.class_code)}</code></p>`).join(""):'<p>Әзірге сынып ашылмаған.</p>';
   }
-  async function teacherSignup(){
-    const form=document.querySelector('[data-land="teacher"]'); const msg=form?.querySelector('[data-lmsg]');
-    if(!sb){if(msg)msg.textContent="Supabase баптауы толық емес.";return;}
-    if(!form.reportValidity())return;
-    if(msg)msg.textContent="Тіркелу…";
-    const {data,error}=await sb.auth.signUp({email:form.email.value.trim(),password:form.password.value,options:{data:{full_name:form.email.value.trim()}}});
-    if(error){if(msg)msg.textContent=error.message;return;}
-    if(data.user && data.session){await ensureTeacherProfile(data.user);ST._role="teacher";save();location.hash="#teacher";route2();}
-    else if(msg)msg.textContent="Растау хаты жіберілді. Email-ді ашып, тіркелуді растаңыз, содан кейін кіріңіз.";
+  function teacherSignup(){
+    const form=document.querySelector('[data-land="teacher"]');
+    if(!form)return;
+    form.outerHTML=`<form class="lcard tc" data-teacher-register>
+      <div class="lic" aria-hidden="true">${drawOrg("human", "қара әйел", "F")}</div>
+      <h3>Мұғалім ретінде тіркелу</h3>
+      <p>Жеке кабинет ашып, өз сыныптарыңыз бен оқушыларыңыздың нәтижелерін басқарыңыз.</p>
+      <label class="fl"><span>Аты-жөніңіз</span><input name="full_name" required maxlength="100" autocomplete="name"></label>
+      <label class="fl"><span>Мектеп</span><input name="school" maxlength="150"></label>
+      <label class="fl"><span>Қала / аудан</span><input name="city" maxlength="100"></label>
+      <label class="fl"><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+      <label class="fl"><span>Құпиясөз (кемінде 6 таңба)</span><input name="password" type="password" required minlength="6" autocomplete="new-password"></label>
+      <button class="btn main" type="submit">Тіркелу</button>
+      <button class="btn ghost" type="button" data-act2="teacher-back">Кіруге қайту</button>
+      <p class="note" data-lmsg aria-live="polite"></p>
+    </form>`;
   }
+  // Robust teacher registration handlers (capture phase)
+  document.addEventListener("click", (e) => {
+    const button = e.target && e.target.closest ? e.target.closest('[data-act2="teacher-signup"]') : null;
+    if (!button) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    teacherSignup();
+  }, true);
+
+  document.addEventListener("submit", async (e) => {
+    const form = e.target;
+    if (!form || !form.matches || !form.matches("[data-teacher-register]")) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const msg = form.querySelector("[data-lmsg]");
+    const submit = form.querySelector('button[type="submit"]');
+    const values = new FormData(form);
+    const full_name = String(values.get("full_name") || "").trim();
+    const school = String(values.get("school") || "").trim();
+    const city = String(values.get("city") || "").trim();
+    const email = String(values.get("email") || "").trim();
+    const password = String(values.get("password") || "");
+    if (!full_name || !email || password.length < 6) {
+      if (msg) msg.textContent = "Аты-жөніңізді, email және кемінде 6 таңбалы құпиясөзді толтырыңыз.";
+      return;
+    }
+    if (!sb) {
+      if (msg) msg.textContent = "Supabase қосылымы жүктелмеді. Бетті жаңартып көріңіз.";
+      return;
+    }
+    if (submit) { submit.disabled = true; submit.textContent = "Тіркелу орындалуда…"; }
+    if (msg) msg.textContent = "Тіркелу орындалуда…";
+    try {
+      const { data, error } = await sb.auth.signUp({
+        email, password,
+        options: {
+          data: { full_name, school, city },
+          emailRedirectTo: location.origin + location.pathname
+        }
+      });
+      if (error) throw error;
+      if (data.user && data.session) {
+        await ensureTeacherProfile(data.user);
+        ST._role = "teacher";
+        save();
+        location.hash = "#teacher";
+        await route2();
+      } else if (msg) {
+        msg.textContent = "Растау хаты email-ге жіберілді. Email-ді ашып, тіркелуді растаңыз. Содан кейін осы беттен кіріңіз.";
+      }
+    } catch (err) {
+      if (msg) msg.textContent = err && err.message ? err.message : "Тіркелу орындалмады.";
+    } finally {
+      if (submit && submit.isConnected) { submit.disabled = false; submit.textContent = "Тіркелу"; }
+    }
+  }, true);
+
   document.addEventListener("submit", async (e) => {
     const f = e.target;
     if (f.matches("[data-login]")) {
@@ -2515,15 +2582,37 @@ function winHTML(p) {
     if (f.matches("[data-land=student]")) {
       e.preventDefault();
       const nm = f.nm.value.trim().replace(/\s+/g, " ");
-      const cl = f.cl.value.trim();
-      if (!nm || !cl) return;
       const code = (f.class_code.value || "").trim().toUpperCase();
+      if (!nm || !code) return;
       if (!sb) { alert("Сайттың Supabase баптауы толық емес."); return; }
       const {data: clsRows, error: clsErr} = await sb.rpc("lookup_bioshesim_class", {p_code:code});
       const clsRow = clsRows && clsRows[0];
       if (clsErr || !clsRow) { alert("Сынып коды табылмады. Мұғалім берген кодты тексер."); return; }
-      ST._student = { name: nm.slice(0, 60), cls: cl.slice(0, 10), class_id: clsRow.id, class_code: code };
+      ST._student = { name: nm.slice(0, 60), cls: clsRow.class_name, class_id: clsRow.id, class_code: code };
       ST._role = "student"; save(); location.hash = "#p33"; route2();
+      return;
+    }
+    if (f.matches("[data-teacher-register]")) {
+      e.preventDefault();
+      const msg = f.querySelector("[data-lmsg]");
+      if (!sb) { if (msg) msg.textContent = "Supabase баптауы толық емес."; return; }
+      const full_name = f.full_name.value.trim();
+      const school = f.school.value.trim();
+      const city = f.city.value.trim();
+      const email = f.email.value.trim();
+      const password = f.password.value;
+      if (!full_name || !email || password.length < 6) return;
+      if (msg) msg.textContent = "Тіркелу орындалуда…";
+      try {
+        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name, school, city }, emailRedirectTo: location.origin + location.pathname } });
+        if (error) throw error;
+        if (data.user && data.session) {
+          await ensureTeacherProfile(data.user);
+          ST._role = "teacher"; save(); location.hash = "#teacher"; await route2();
+        } else if (msg) {
+          msg.textContent = "Растау хаты email-ге жіберілді. Email-ді ашып, тіркелуді растаңыз. Содан кейін осы беттен кіріңіз.";
+        }
+      } catch (err) { if (msg) msg.textContent = err.message || "Тіркелу орындалмады."; }
       return;
     }
     if (f.matches("[data-land=teacher]")) {
@@ -2558,11 +2647,14 @@ function winHTML(p) {
     }
     if (a === "trefresh") teacherLoad2();
     if (a === "teacher-signup") teacherSignup();
+    if (a === "teacher-back") { location.hash = ""; route2(); }
     if (a === "class-create") (async()=>{
       const input=document.getElementById("newClassName"), msg=document.getElementById("tMsg");
       const name=(input?.value||"").trim(); if(!name){if(msg)msg.textContent="Сынып атауын енгізіңіз.";return;}
       const {data:{user}}=await sb.auth.getUser(); if(!user){if(msg)msg.textContent="Қайта кіріңіз.";return;}
-      const code="BIO-"+Math.random().toString(36).slice(2,10).toUpperCase();
+      const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const bytes=new Uint8Array(8); crypto.getRandomValues(bytes);
+      const code="BIO-"+Array.from(bytes,b=>alphabet[b%alphabet.length]).join("");
       const {error}=await sb.from("classes").insert({teacher_id:user.id,class_name:name,class_code:code});
       if(error){if(msg)msg.textContent=error.message;return;}
       if(msg)msg.textContent="Сынып ашылды."; input.value=""; refreshClassList();
