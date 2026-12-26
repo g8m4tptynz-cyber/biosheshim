@@ -279,6 +279,95 @@ const sb = (window.supabase && SUPABASE_URL.startsWith('https://') && !SUPABASE_
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 </script>
 <script>
+// Independent teacher registration UI: runs before the main application bundle.
+(function () {
+  if (window.__bioshesimTeacherSignupPatch) return;
+  window.__bioshesimTeacherSignupPatch = true;
+
+  function showTeacherSignup() {
+    const oldForm = document.querySelector('form[data-land="teacher"]');
+    if (!oldForm) return;
+    oldForm.outerHTML = `
+      <form class="lcard tc" data-bioshesim-signup>
+        <h3>Мұғалім ретінде тіркелу</h3>
+        <p>Жеке кабинет ашып, өз сыныптарыңыз бен оқушыларыңыздың нәтижелерін басқарыңыз.</p>
+        <label class="fl"><span>Аты-жөніңіз</span><input name="full_name" required maxlength="100" autocomplete="name"></label>
+        <label class="fl"><span>Мектеп</span><input name="school" maxlength="150"></label>
+        <label class="fl"><span>Қала / аудан</span><input name="city" maxlength="100"></label>
+        <label class="fl"><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+        <label class="fl"><span>Құпиясөз (кемінде 6 таңба)</span><input name="password" type="password" required minlength="6" autocomplete="new-password"></label>
+        <button class="btn main" type="submit">Тіркелу</button>
+        <button class="btn ghost" type="button" data-bioshesim-back>Кіруге қайту</button>
+        <p class="note" data-bioshesim-msg aria-live="polite"></p>
+      </form>`;
+  }
+
+  document.addEventListener('click', function (event) {
+    const button = event.target && event.target.closest
+      ? event.target.closest('[data-act2="teacher-signup"]') : null;
+    if (button) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      showTeacherSignup();
+      return;
+    }
+    const back = event.target && event.target.closest
+      ? event.target.closest('[data-bioshesim-back]') : null;
+    if (back) {
+      event.preventDefault();
+      const card = back.closest('form');
+      const landing = document.querySelector('.landing');
+      if (card && landing) location.reload();
+    }
+  }, true);
+
+  document.addEventListener('submit', async function (event) {
+    const form = event.target;
+    if (!form || !form.matches || !form.matches('[data-bioshesim-signup]')) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const msg = form.querySelector('[data-bioshesim-msg]');
+    const submit = form.querySelector('button[type="submit"]');
+    const values = new FormData(form);
+    const full_name = String(values.get('full_name') || '').trim();
+    const school = String(values.get('school') || '').trim();
+    const city = String(values.get('city') || '').trim();
+    const email = String(values.get('email') || '').trim();
+    const password = String(values.get('password') || '');
+    if (!full_name || !email || password.length < 6) {
+      if (msg) msg.textContent = 'Аты-жөніңізді, email және кемінде 6 таңбалы құпиясөзді толтырыңыз.';
+      return;
+    }
+    const url = 'https://vnwxbvgcyelhuazduzoc.supabase.co';
+    const key = 'sb_publishable_N9D4rXvZt25Os0JUvDVjIA_jNoUC_m1';
+    if (!window.supabase || !window.supabase.createClient) {
+      if (msg) msg.textContent = 'Supabase кітапханасы жүктелмеді. Интернетті тексеріп, бетті жаңартыңыз.';
+      return;
+    }
+    if (submit) { submit.disabled = true; submit.textContent = 'Тіркелу орындалуда…'; }
+    if (msg) msg.textContent = 'Тіркелу орындалуда…';
+    try {
+      const client = window.supabase.createClient(url, key);
+      const result = await client.auth.signUp({
+        email, password,
+        options: {
+          data: { full_name, school, city },
+          emailRedirectTo: location.origin + location.pathname
+        }
+      });
+      if (result.error) throw result.error;
+      if (msg) msg.textContent = result.data && result.data.session
+        ? 'Тіркелу сәтті өтті. Енді мұғалім ретінде кіре аласыз.'
+        : 'Растау хаты email-ге жіберілді. Хатты ашып, тіркелуді растаңыз.';
+    } catch (error) {
+      if (msg) msg.textContent = error && error.message ? error.message : 'Тіркелу орындалмады.';
+    } finally {
+      if (submit && submit.isConnected) { submit.disabled = false; submit.textContent = 'Тіркелу'; }
+    }
+  }, true);
+})();
+</script>
+<script>
 var __defProp = Object.defineProperty;
 var __defProps = Object.defineProperties;
 var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
@@ -2220,13 +2309,24 @@ function winHTML(p) {
     topBar2();
     flushQueue2();
   }, flushQueue2 = async function() {
-    if (!sb || flushing || !ST._queue || !ST._queue.length || !ST._student?.class_id) return;
+    if (flushing || !ST._queue || !ST._queue.length) return;
+    const me = ST._student || {};
+    if (!sb) {
+      console.error("Supabase клиенті іске қосылмаған. SUPABASE_URL және Publishable key баптауын тексеріңіз.");
+      topBar2();
+      return;
+    }
+    if (!me.class_id || !me.class_code || !me.name || !me.cls) {
+      console.error("Оқушы деректері толық емес:", {hasClassId: !!me.class_id, hasClassCode: !!me.class_code, hasName: !!me.name, hasClass: !!me.cls});
+      alert("Нәтиже жіберілмеді: оқушының сынып коды немесе сынып дерегі табылмады. Сайттан шығып, мұғалім берген кодпен қайта кіріңіз.");
+      topBar2();
+      return;
+    }
     flushing = true;
-    const me = ST._student;
     try {
       while (ST._queue.length) {
         const rec = ST._queue[0];
-        const {error} = await sb.rpc("submit_bioshesim_result", {
+        const {data, error} = await sb.rpc("submit_bioshesim_result", {
           p_class_code: me.class_code, p_student_name: me.name, p_class_name: me.cls,
           p_para: rec.para, p_task_name: rec.task, p_task_id: rec.id,
           p_status: rec.status, p_attempts: rec.attempts, p_score: rec.score,
@@ -2235,11 +2335,15 @@ function winHTML(p) {
         if (error) throw error;
         ST._queue.shift(); save();
       }
+      console.info("БиоШешім: оқушы нәтижесі Supabase-ке сәтті жіберілді.");
     } catch(err) {
-  console.warn("Нәтиже жіберілмеді:", err);
-  alert("Нәтиже жіберілмеді: " + (err.message || JSON.stringify(err)));
-}
-    finally { flushing = false; topBar2(); }
+      console.error("Нәтиже Supabase-ке жіберілмеді:", err);
+      const detail = err && (err.message || err.details || err.hint || err.code) ? [err.message, err.details, err.hint, err.code].filter(Boolean).join(" | ") : String(err);
+      alert("Нәтиже мұғалімге жіберілмеді. Қате: " + detail);
+    } finally {
+      flushing = false;
+      topBar2();
+    }
   }, setTKey2 = function(k) {
     TKEY = k;
     try {
@@ -2262,7 +2366,7 @@ function winHTML(p) {
     }
     const me = ST._student || {};
     const q = (ST._queue || []).length;
-    el.innerHTML = `<span class="who">Оқушы</span><span><b>${esc(me.name || "")}</b>${me.cls ? " · " + esc(me.cls) : ""}</span>${q ? `<span class="qn">${jurl2() ? "Мұғалімге жіберілуде" : "Мұғалімге жіберілмеген нәтиже"}: ${q}</span>` : ""}<button type="button" class="link" data-act2="login">Аты-жөнін өзгерту</button><button type="button" class="link" data-act2="logout">Шығу</button>`;
+    el.innerHTML = `<span class="who">Оқушы</span><span><b>${esc(me.name || "")}</b>${me.cls ? " · " + esc(me.cls) : ""}</span>${q ? `<span class="qn">${flushing ? "Мұғалімге жіберілуде" : "Жіберілмеген нәтиже"}: ${q}</span>` : ""}<button type="button" class="link" data-act2="login">Аты-жөнін өзгерту</button><button type="button" class="link" data-act2="logout">Шығу</button>`;
   }, landingHTML2 = function(err) {
     const u = jurl2();
     const me = ST._student || {};
