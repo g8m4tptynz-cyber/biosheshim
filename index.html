@@ -1,19 +1,8 @@
 <!DOCTYPE html>
 <html lang="kk">
 <head>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
- <meta charset="utf-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<script>
-const SUPABASE_URL = 'https://vnwxbvgcyelhuazduzoc.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_N9D4rXvZt25Os0JUvDVjIA_jNoUC_m1';
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-</script>  
 <title>bioшешім</title>
 <meta name="claude:search" content="bioшешім – 9-сынып биологиясының 12-бөліміне (тұқымқуалаушылық пен өзгергіштік заңдылықтары, §33–§43) арналған қазақ тіліндегі интерактивті оқу сайты. Әр параграфта теория, оқулық есептері, қосымша генетикалық жаттығулар және YouTube видеосабақ сілтемесі бар. Оқушы жауабын генетикалық белгілермен жазады немесе дәптер суретін жүктейді; екі әрекеттен кейін 10 қадамдық «Шешім паспорты» түріндегі толық шығару жолы ашылады. Мектеп дәптері стиліндегі генетика тренажері.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -280,6 +269,103 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--m
 <footer>Сайт мазмұны: Н.Г. Асанов, А.Р. Соловьева, Б.Т. Ибраимова. Биология: 9-сыныпқа арналған оқулық. – Алматы: Атамұра, 2019 (12-бөлім, 146–191-беттер). Есептерді шығару «БиоШешім» авторлық әдістемесінің 10 қадамдық алгоритміне сүйенеді. Есеп нәтижелері оқушының аты-жөнімен мұғалім журналына жіберіледі.</footer>
 <script>
 window.onerror=function(m){var x=document.getElementById('main');if(x&&document.getElementById('loading'))x.innerHTML='<p><b>Сайт бұл браузерде іске қосылмады.</b> Файлды Chrome немесе Safari браузерінің жаңа нұсқасында ашып көріңіз.</p><p style="color:#888;font-size:13px">'+String(m).replace(/</g,'&lt;')+'</p>';};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Supabase public configuration. Fill these two values from Project Settings → API.
+const SUPABASE_URL = 'https://vnwxbvgcyelhuazduzoc.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_N9D4rXvZt25Os0JUvDVjIA_jNoUC_m1';
+const sb = (window.supabase && SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && !SUPABASE_ANON_KEY.includes('PASTE_'))
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+</script>
+<script>
+// Independent teacher registration UI: runs before the main application bundle.
+(function () {
+  if (window.__bioshesimTeacherSignupPatch) return;
+  window.__bioshesimTeacherSignupPatch = true;
+
+  function showTeacherSignup() {
+    const oldForm = document.querySelector('form[data-land="teacher"]');
+    if (!oldForm) return;
+    oldForm.outerHTML = `
+      <form class="lcard tc" data-bioshesim-signup>
+        <h3>Мұғалім ретінде тіркелу</h3>
+        <p>Жеке кабинет ашып, өз сыныптарыңыз бен оқушыларыңыздың нәтижелерін басқарыңыз.</p>
+        <label class="fl"><span>Аты-жөніңіз</span><input name="full_name" required maxlength="100" autocomplete="name"></label>
+        <label class="fl"><span>Мектеп</span><input name="school" maxlength="150"></label>
+        <label class="fl"><span>Қала / аудан</span><input name="city" maxlength="100"></label>
+        <label class="fl"><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+        <label class="fl"><span>Құпиясөз (кемінде 6 таңба)</span><input name="password" type="password" required minlength="6" autocomplete="new-password"></label>
+        <button class="btn main" type="submit">Тіркелу</button>
+        <button class="btn ghost" type="button" data-bioshesim-back>Кіруге қайту</button>
+        <p class="note" data-bioshesim-msg aria-live="polite"></p>
+      </form>`;
+  }
+
+  document.addEventListener('click', function (event) {
+    const button = event.target && event.target.closest
+      ? event.target.closest('[data-act2="teacher-signup"]') : null;
+    if (button) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      showTeacherSignup();
+      return;
+    }
+    const back = event.target && event.target.closest
+      ? event.target.closest('[data-bioshesim-back]') : null;
+    if (back) {
+      event.preventDefault();
+      const card = back.closest('form');
+      const landing = document.querySelector('.landing');
+      if (card && landing) location.reload();
+    }
+  }, true);
+
+  document.addEventListener('submit', async function (event) {
+    const form = event.target;
+    if (!form || !form.matches || !form.matches('[data-bioshesim-signup]')) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const msg = form.querySelector('[data-bioshesim-msg]');
+    const submit = form.querySelector('button[type="submit"]');
+    const values = new FormData(form);
+    const full_name = String(values.get('full_name') || '').trim();
+    const school = String(values.get('school') || '').trim();
+    const city = String(values.get('city') || '').trim();
+    const email = String(values.get('email') || '').trim();
+    const password = String(values.get('password') || '');
+    if (!full_name || !email || password.length < 6) {
+      if (msg) msg.textContent = 'Аты-жөніңізді, email және кемінде 6 таңбалы құпиясөзді толтырыңыз.';
+      return;
+    }
+    const url = 'https://vnwxbvgcyelhuazduzoc.supabase.co';
+    const key = 'sb_publishable_N9D4rXvZt25Os0JUvDVjIA_jNoUC_m1';
+    if (!window.supabase || !window.supabase.createClient) {
+      if (msg) msg.textContent = 'Supabase кітапханасы жүктелмеді. Интернетті тексеріп, бетті жаңартыңыз.';
+      return;
+    }
+    if (submit) { submit.disabled = true; submit.textContent = 'Тіркелу орындалуда…'; }
+    if (msg) msg.textContent = 'Тіркелу орындалуда…';
+    try {
+      const client = window.supabase.createClient(url, key);
+      const result = await client.auth.signUp({
+        email, password,
+        options: {
+          data: { full_name, school, city },
+          emailRedirectTo: location.origin + location.pathname
+        }
+      });
+      if (result.error) throw result.error;
+      if (msg) msg.textContent = result.data && result.data.session
+        ? 'Тіркелу сәтті өтті. Енді мұғалім ретінде кіре аласыз.'
+        : 'Растау хаты email-ге жіберілді. Хатты ашып, тіркелуді растаңыз.';
+    } catch (error) {
+      if (msg) msg.textContent = error && error.message ? error.message : 'Тіркелу орындалмады.';
+    } finally {
+      if (submit && submit.isConnected) { submit.disabled = false; submit.textContent = 'Тіркелу'; }
+    }
+  }, true);
+})();
 </script>
 <script>
 var __defProp = Object.defineProperty;
@@ -2162,14 +2248,9 @@ function winHTML(p) {
       $("#nav").innerHTML = navHTML2("teacher");
       if (hs === "teacher-setup") {
         $("#main").innerHTML = teacherSetup2();
+        refreshClassList();
         return;
       }
-      if (!TKEY) {
-        ST._role = "";
-        save();
-        route2();
-        return;
-      }  
       $("#main").innerHTML = hs === "teacher-tasks" ? teacherTasks2() : teacherDash2();
       if (TROWS.length) {
         renderTeacher2();
@@ -2222,26 +2303,48 @@ function winHTML(p) {
     };
   }, queueRec2 = function(rec) {
     if (role() === "teacher") return;
-    ST._queue = ST._queue || [];
-    ST._queue.push(rec);
+    const q = activeQueue();
+    q.push(rec);
     save();
     topBar2();
     flushQueue2();
-  }, flushQueue2 = function() {
-    const u = jurl2();
-    if (!u || flushing || !ST._queue || !ST._queue.length) return;
+  }, flushQueue2 = async function() {
+    const q = activeQueue();
+    if (flushing || !q.length) return;
+    const me = ST._student || {};
+    if (!sb) {
+      console.error("Supabase клиенті іске қосылмаған. SUPABASE_URL және Publishable key баптауын тексеріңіз.");
+      topBar2();
+      return;
+    }
+    if (!me.class_id || !me.class_code || !me.name || !me.cls) {
+      console.error("Оқушы деректері толық емес:", {hasClassId: !!me.class_id, hasClassCode: !!me.class_code, hasName: !!me.name, hasClass: !!me.cls});
+      alert("Нәтиже жіберілмеді: оқушының сынып коды немесе сынып дерегі табылмады. Сайттан шығып, мұғалім берген кодпен қайта кіріңіз.");
+      topBar2();
+      return;
+    }
     flushing = true;
-    const rec = ST._queue[0];
-    fetch(u, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(rec) }).then(() => {
-      ST._queue.shift();
-      save();
+    try {
+      while (q.length) {
+        const rec = q[0];
+        const {data, error} = await sb.rpc("submit_bioshesim_result", {
+          p_class_code: me.class_code, p_student_name: me.name, p_class_name: me.cls,
+          p_para: rec.para, p_task_name: rec.task, p_task_id: rec.id,
+          p_status: rec.status, p_attempts: rec.attempts, p_score: rec.score,
+          p_max_score: rec.max, p_errors: rec.errors
+        });
+        if (error) throw error;
+        q.shift(); save();
+      }
+      console.info("БиоШешім: оқушы нәтижесі Supabase-ке сәтті жіберілді.");
+    } catch(err) {
+      console.error("Нәтиже Supabase-ке жіберілмеді:", err);
+      const detail = err && (err.message || err.details || err.hint || err.code) ? [err.message, err.details, err.hint, err.code].filter(Boolean).join(" | ") : String(err);
+      alert("Нәтиже мұғалімге жіберілмеді. Қате: " + detail);
+    } finally {
       flushing = false;
-      flushQueue2();
       topBar2();
-    }).catch(() => {
-      flushing = false;
-      topBar2();
-    });
+    }
   }, setTKey2 = function(k) {
     TKEY = k;
     try {
@@ -2263,35 +2366,23 @@ function winHTML(p) {
       return;
     }
     const me = ST._student || {};
-    const q = (ST._queue || []).length;
-    el.innerHTML = `<span class="who">Оқушы</span><span><b>${esc(me.name || "")}</b>${me.cls ? " · " + esc(me.cls) : ""}</span>${q ? `<span class="qn">${jurl2() ? "Мұғалімге жіберілуде" : "Мұғалімге жіберілмеген нәтиже"}: ${q}</span>` : ""}<button type="button" class="link" data-act2="login">Аты-жөнін өзгерту</button><button type="button" class="link" data-act2="logout">Шығу</button>`;
+    const q = activeQueue().length;
+    el.innerHTML = `<span class="who">Оқушы</span><span><b>${esc(me.name || "")}</b>${me.cls ? " · " + esc(me.cls) : ""}</span>${q ? `<span class="qn">${flushing ? "Мұғалімге жіберілуде" : "Жіберілмеген нәтиже"}: ${q}</span>` : ""}<button type="button" class="link" data-act2="login">Аты-жөнін өзгерту</button><button type="button" class="link" data-act2="logout">Шығу</button>`;
   }, landingHTML2 = function(err) {
     const u = jurl2();
     const me = ST._student || {};
     return `<div class="landing"><h2>bioшешімге қош келдің!</h2><p class="lead">Кім ретінде кіресің?</p><div class="lcards">
 <form class="lcard" data-land="student"><div class="lic" aria-hidden="true">${drawOrg("pea", "сары", null)}</div><h3>Оқушымын</h3><p>Есептерді ойын түрінде шығарамын. Нәтижелерім мұғалімнің журналына жазылады.</p>
 <label class="fl"><span>Аты-жөнің</span><input name="nm" required maxlength="60" autocomplete="name" value="${esc(me.name || "")}" placeholder="мысалы: Сейітқали Айбек"></label>
-<label class="fl"><span>Сыныбың</span><input name="cl" required maxlength="10" value="${esc(me.cls || "")}" placeholder="мысалы: 9А"></label>
+<label class="fl"><span>Мұғалім берген сынып коды</span><input name="class_code" required maxlength="12" autocomplete="off" placeholder="Мысалы: BIO-AB12"></label>
 <button class="btn main" type="submit">Оқушы ретінде кіру</button></form>
-<form class="lcard tc" data-land="teacher"><div class="lic" aria-hidden="true">${drawOrg("human", "қара әйел", "F")}</div><h3>Мұғаліммін</h3><p>Оқушылардың нәтижелерін, балын және қателескен жерлерін тексеремін.</p>
-${u ? "" : `<label class="fl"><span>Журнал сілтемесі (Apps Script)</span><input name="url" type="url" placeholder="https://script.google.com/macros/s/.../exec"></label>`}
-<label class="fl">
-  <span>Email</span>
-  <input name="email" type="email" required>
-</label>
-<label class="fl">
-  <span>Құпиясөз</span>
-  <input name="password" type="password" required minlength="6">
-</label>
+<form class="lcard tc" data-land="teacher"><div class="lic" aria-hidden="true">${drawOrg("human", "қара әйел", "F")}</div><h3>Мұғаліммін</h3><p>Жеке кабинетке кіріп, сынып ашыңыз. Әр мұғалім тек өз журналын көреді.</p>
+<label class="fl"><span>Email</span><input name="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
+<label class="fl"><span>Құпиясөз</span><input name="password" type="password" required minlength="6" autocomplete="current-password"></label>
 <button class="btn main" type="submit">Мұғалім ретінде кіру</button>
-<button class="btn ghost" type="button" data-act2="teacher-signup">
-  Мұғалім ретінде тіркелу
-</button>
-<p class="note" data-lmsg aria-live="polite"></p>
-</form>
+<button class="btn ghost" type="button" data-act2="teacher-signup">Мұғалім ретінде тіркелу</button><p class="note" data-lmsg aria-live="polite">${err ? esc(err) : ""}</p></form>
 </div></div>`;
-  },
-  loginHTML2 = function() {
+  }, loginHTML2 = function() {
     const me = ST._student || {};
     return `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="lgT"><form class="mbox" data-login><h3 id="lgT">Аты-жөнің</h3><p>Есеп нәтижелерің мұғалімнің журналына осы атпен жазылады.</p><label class="fl"><span>Аты-жөнің</span><input name="nm" required maxlength="60" autocomplete="name" value="${esc(me.name || "")}"></label><label class="fl"><span>Сыныбың</span><input name="cl" maxlength="10" value="${esc(me.cls || "")}"></label><div class="acts"><button class="btn main" type="submit">Сақтау</button><button class="btn ghost" type="button" data-act2="close">Болдырмау</button></div></form></div>`;
   }, openLogin2 = function(cb) {
@@ -2328,24 +2419,18 @@ ${u ? "" : `<label class="fl"><span>Журнал сілтемесі (Apps Script
         }
       });
     });
-  }, teacherLoad2 = function() {
-    const m = document.getElementById("tMsg");
-    if (m) m.textContent = "Жүктелуде…";
-    fetchJournal2(jurl2(), TKEY).then((d) => {
-      if (!d || !d.ok) {
-        setTKey2("");
-        ST._role = "";
-        save();
-        route2();
-        return;
-      }
-      TROWS = d.rows || [];
-      if (m) m.textContent = `Жаңартылды: ${fmtT2(/* @__PURE__ */ new Date())}. Барлығы ${TROWS.length} жазба.`;
-      renderTeacher2();
-      renderTasks2();
-    }).catch(() => {
-      if (m) m.textContent = NETERR;
-    });
+  }, teacherLoad2 = async function() {
+    const m = document.getElementById("tMsg"); if(m) m.textContent="Жүктелуде…";
+    if(!sb){if(m)m.textContent="Supabase баптауы толық емес.";return;}
+    try {
+      const {data:{user}} = await sb.auth.getUser();
+      if(!user) throw new Error("Қайта кіріңіз.");
+      const {data,error} = await sb.from("results").select("*").order("created_at",{ascending:false});
+      if(error) throw error;
+      TROWS=(data||[]).map(r=>({t:r.created_at,name:r.student_name,cls:r.class_name,para:r.para,task:r.task_name,id:r.task_id,status:r.status,attempts:r.attempts,score:r.score,max:r.max_score,errors:r.errors}));
+      if(m)m.textContent=`Жаңартылды. Барлығы ${TROWS.length} жазба.`;
+      renderTeacher2();renderTasks2();
+    } catch(err){if(m)m.textContent=err.message||"Журнал жүктелмеді.";}
   }, classes2 = function() {
     const s = {};
     TROWS.forEach((r) => {
@@ -2431,10 +2516,12 @@ ${u ? "" : `<label class="fl"><span>Журнал сілтемесі (Apps Script
       return `<tr><td>${esc(t.para)}</td><td>${esc(t.task)}</td><td>${t.rows.length}</td><td><span class="bar"><i style="width:${pc}%"></i></span> ${pc}%</td><td>${String(Math.round(av * 10) / 10).replace(".", ",")} / ${esc(t.rows[0].max)}</td><td>${esc(topErr2(t.rows))}</td></tr>`;
     }).join("")}</tbody></table></div>`;
   }, teacherSetup2 = function() {
-    return `<div class="ptitle"><span class="pnum">Б</span><h2>Журналды баптау</h2></div>
-<ol class="steps"><li>Google Sheets-те жаңа кесте ашыңыз.</li><li>«Кеңейтімдер → Apps Script» мәзірін ашып, <code>bioshesim-journal.gs</code> кодын қойыңыз. <code>KEY</code> мәнін өз құпия кодыңызға ауыстырыңыз.</li><li>«Іске қосу → Жаңа іске қосу → Веб-қосымша»: «Орындаушы – Мен», «Қол жеткізу – Барлығы». Берілген сілтемені көшіріңіз.</li><li>Сілтемені сайт кодындағы <code>JOURNAL_URL</code> ішіне қойыңыз – сонда ол барлық оқушыда жұмыс істейді.</li></ol>
-<label class="fl"><span>Журнал сілтемесі (осы құрылғы үшін)</span><input id="tUrl" type="url" value="${esc(jurl2())}" placeholder="https://script.google.com/macros/s/.../exec"></label><div class="acts"><button type="button" class="btn ghost" data-act2="tsave">Сақтау</button></div><p id="tMsg" class="note" aria-live="polite"></p>
-<p class="note">claude.ai сілтемесі арқылы ашылған сайт сыртқы сайттарға дерек жібере алмайды. Журнал жұмыс істеуі үшін сайтты HTML файл ретінде немесе GitHub Pages сияқты хостингтен ашыңыз.</p>`;
+    return `<div class="ptitle"><span class="pnum">Б</span><h2>Сыныпты басқару</h2></div>
+<p class="lead">Жаңа сынып ашыңыз. Оқушыларға сынып атауын және жасалған кодты беріңіз.</p>
+<label class="fl"><span>Сынып атауы</span><input id="newClassName" maxlength="20" placeholder="Мысалы: 9А"></label>
+<div class="acts"><button type="button" class="btn main" data-act2="class-create">Сынып ашу</button></div>
+<div id="classList" class="info">Сыныптар жүктелуде…</div><p id="tMsg" class="note" aria-live="polite"></p>
+<p class="note">Сынып коды тек осы мұғалімге тиесілі. Оқушы сайтқа кіргенде осы кодты енгізеді.</p>`;
   }, fmtT2 = function(t) {
     const d = new Date(t);
     if (isNaN(d)) return String(t);
@@ -2473,38 +2560,49 @@ ${u ? "" : `<label class="fl"><span>Журнал сілтемесі (Apps Script
     } catch (e) {
     }
   };
-  // Әр оқушының есеп прогресін аты-жөні мен сыныбы бойынша бөлек сақтау.
-  const studentProgressKey = (student) => {
-    const name = String(student && student.name || "").trim().replace(/\s+/g, " ").toLocaleLowerCase();
-    const cls = String(student && student.cls || "").trim().replace(/\s+/g, " ").toLocaleLowerCase();
-    return cls + "|" + name;
+  // Оқушының есептері мен жіберілмеген нәтижелері жеке кілтпен сақталады.
+  const studentKey = (student) => {
+    const norm = v => String(v || "").trim().replace(/\s+/g, " ").toLocaleLowerCase();
+    return norm(student && student.class_id) + "|" + norm(student && student.name);
   };
-  const activateStudentProgress = (student) => {
-    const key = studentProgressKey(student);
+  const activateStudent = (student) => {
+    const key = studentKey(student);
     if (!key || key === "|") return;
-    ST._studentProgress = ST._studentProgress || {};
-    // Бұрынғы ортақ прогресті жаңартудан кейін алғаш кірген оқушыға сақтап қалу.
-    if (!ST._legacyProgressMigrated) {
-      const oldProgress = {};
-      Object.keys(ST).forEach((k) => {
+    ST._progressByStudent = ST._progressByStudent || {};
+    ST._queueByStudent = ST._queueByStudent || {};
+    // Бұрынғы ортақ прогресті алғашқы кірген оқушының профиліне бір рет көшіреміз.
+    if (!ST._legacyStudentDataMigrated) {
+      const old = {};
+      Object.keys(ST).forEach(k => {
         if (!k.startsWith("_") && ST[k] && typeof ST[k] === "object" && ("att" in ST[k] || "solved" in ST[k])) {
-          oldProgress[k] = ST[k];
-          delete ST[k];
+          old[k] = ST[k]; delete ST[k];
         }
       });
-      if (Object.keys(oldProgress).length && !ST._studentProgress[key]) ST._studentProgress[key] = oldProgress;
-      ST._legacyProgressMigrated = true;
+      if (Object.keys(old).length) ST._progressByStudent[key] = old;
+      if (Array.isArray(ST._queue) && ST._queue.length) ST._queueByStudent[key] = ST._queue;
+      delete ST._queue;
+      ST._legacyStudentDataMigrated = true;
     }
     ST._activeStudentKey = key;
-    ST._studentProgress[key] = ST._studentProgress[key] || {};
+    ST._progressByStudent[key] = ST._progressByStudent[key] || {};
+    ST._queueByStudent[key] = ST._queueByStudent[key] || [];
     save();
   };
-  const st = (id) => {
-    const box = ST._role === "student" && ST._activeStudentKey
-      ? (ST._studentProgress = ST._studentProgress || {}, ST._studentProgress[ST._activeStudentKey] = ST._studentProgress[ST._activeStudentKey] || {})
-      : ST;
-    return box[id] = box[id] || { att: 0, solved: false, open: false, mode: "text", ans: {} };
+  const activeProgress = () => {
+    const key = ST._activeStudentKey;
+    if (ST._role === "student" && key) {
+      ST._progressByStudent = ST._progressByStudent || {};
+      return ST._progressByStudent[key] = ST._progressByStudent[key] || {};
+    }
+    return ST;
   };
+  const activeQueue = () => {
+    ST._queueByStudent = ST._queueByStudent || {};
+    const key = ST._activeStudentKey;
+    if (!key) return [];
+    return ST._queueByStudent[key] = ST._queueByStudent[key] || [];
+  };
+  const st = (id) => { const box = activeProgress(); return box[id] = box[id] || { att: 0, solved: false, open: false, mode: "text", ans: {} }; };
   const $ = (s) => document.querySelector(s);
   const ALL = {};
   PARAS.forEach((p) => [...p.book, ...p.extra].forEach((q) => ALL[q.id] = q));
@@ -2516,7 +2614,7 @@ ${u ? "" : `<label class="fl"><span>Журнал сілтемесі (Apps Script
     return f === "F" || f === "M" ? f : null;
   };
   const TABS = [["theory", "Теория"], ["book", "Кітап есептері"], ["extra", "Қосымша есептер"], ["video", "YouTube сабақ"]];
-  const JOURNAL_URL = "https://script.google.com/macros/s/AKfycbzHw-TvaxuZmioZ7L6-9MVUtAQvFfTh12ZdPCHFw5lGWJd0T4H6FU_-J5e1PIMU0TQQSg/exec";
+  const JOURNAL_URL = "";
   const PARA_OF = {};
   PARAS.forEach((pp) => [...pp.book, ...pp.extra].forEach((q) => PARA_OF[q.id] = pp.num));
   let flushing = false;
@@ -2528,7 +2626,92 @@ ${u ? "" : `<label class="fl"><span>Журнал сілтемесі (Apps Script
   }
   let afterLogin = null;
   const NETERR = "Журналға қосылу мүмкін болмады. Интернетті тексеріңіз. Сайт claude.ai сілтемесі арқылы ашылса, журнал жұмыс істемейді – оны HTML файл немесе GitHub Pages арқылы ашыңыз.";
-  document.addEventListener("submit", (e) => {
+  async function ensureTeacherProfile(user){
+    const meta = user.user_metadata || {};
+    const {error}=await sb.from("teacher_profiles").upsert({id:user.id,full_name:meta.full_name||user.email,school:meta.school||"",city:meta.city||""},{onConflict:"id"});
+    if(error) throw error;
+  }
+  async function refreshClassList(){
+    const box=document.getElementById("classList"); if(!box||!sb)return;
+    const {data,error}=await sb.from("classes").select("id,class_name,class_code,created_at").order("created_at");
+    if(error){box.textContent=error.message;return;}
+    box.innerHTML=(data||[]).length?(data||[]).map(c=>`<p><b>${esc(c.class_name)}</b> — код: <code>${esc(c.class_code)}</code></p>`).join(""):'<p>Әзірге сынып ашылмаған.</p>';
+  }
+  function teacherSignup(){
+    const form=document.querySelector('[data-land="teacher"]');
+    if(!form)return;
+    form.outerHTML=`<form class="lcard tc" data-teacher-register>
+      <div class="lic" aria-hidden="true">${drawOrg("human", "қара әйел", "F")}</div>
+      <h3>Мұғалім ретінде тіркелу</h3>
+      <p>Жеке кабинет ашып, өз сыныптарыңыз бен оқушыларыңыздың нәтижелерін басқарыңыз.</p>
+      <label class="fl"><span>Аты-жөніңіз</span><input name="full_name" required maxlength="100" autocomplete="name"></label>
+      <label class="fl"><span>Мектеп</span><input name="school" maxlength="150"></label>
+      <label class="fl"><span>Қала / аудан</span><input name="city" maxlength="100"></label>
+      <label class="fl"><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+      <label class="fl"><span>Құпиясөз (кемінде 6 таңба)</span><input name="password" type="password" required minlength="6" autocomplete="new-password"></label>
+      <button class="btn main" type="submit">Тіркелу</button>
+      <button class="btn ghost" type="button" data-act2="teacher-back">Кіруге қайту</button>
+      <p class="note" data-lmsg aria-live="polite"></p>
+    </form>`;
+  }
+  // Robust teacher registration handlers (capture phase)
+  document.addEventListener("click", (e) => {
+    const button = e.target && e.target.closest ? e.target.closest('[data-act2="teacher-signup"]') : null;
+    if (!button) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    teacherSignup();
+  }, true);
+
+  document.addEventListener("submit", async (e) => {
+    const form = e.target;
+    if (!form || !form.matches || !form.matches("[data-teacher-register]")) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const msg = form.querySelector("[data-lmsg]");
+    const submit = form.querySelector('button[type="submit"]');
+    const values = new FormData(form);
+    const full_name = String(values.get("full_name") || "").trim();
+    const school = String(values.get("school") || "").trim();
+    const city = String(values.get("city") || "").trim();
+    const email = String(values.get("email") || "").trim();
+    const password = String(values.get("password") || "");
+    if (!full_name || !email || password.length < 6) {
+      if (msg) msg.textContent = "Аты-жөніңізді, email және кемінде 6 таңбалы құпиясөзді толтырыңыз.";
+      return;
+    }
+    if (!sb) {
+      if (msg) msg.textContent = "Supabase қосылымы жүктелмеді. Бетті жаңартып көріңіз.";
+      return;
+    }
+    if (submit) { submit.disabled = true; submit.textContent = "Тіркелу орындалуда…"; }
+    if (msg) msg.textContent = "Тіркелу орындалуда…";
+    try {
+      const { data, error } = await sb.auth.signUp({
+        email, password,
+        options: {
+          data: { full_name, school, city },
+          emailRedirectTo: location.origin + location.pathname
+        }
+      });
+      if (error) throw error;
+      if (data.user && data.session) {
+        await ensureTeacherProfile(data.user);
+        ST._role = "teacher";
+        save();
+        location.hash = "#teacher";
+        await route2();
+      } else if (msg) {
+        msg.textContent = "Растау хаты email-ге жіберілді. Email-ді ашып, тіркелуді растаңыз. Содан кейін осы беттен кіріңіз.";
+      }
+    } catch (err) {
+      if (msg) msg.textContent = err && err.message ? err.message : "Тіркелу орындалмады.";
+    } finally {
+      if (submit && submit.isConnected) { submit.disabled = false; submit.textContent = "Тіркелу"; }
+    }
+  }, true);
+
+  document.addEventListener("submit", async (e) => {
     const f = e.target;
     if (f.matches("[data-login]")) {
       e.preventDefault();
@@ -2537,8 +2720,8 @@ ${u ? "" : `<label class="fl"><span>Журнал сілтемесі (Apps Script
         f.nm.focus();
         return;
       }
-      ST._student = { name: nm.slice(0, 60), cls: f.cl.value.trim().slice(0, 10) };
-      activateStudentProgress(ST._student);
+      ST._student = { name: nm.slice(0, 60), cls: f.cl.value.trim().slice(0, 10), class_id: (ST._student || {}).class_id, class_code: (ST._student || {}).class_code };
+      activateStudent(ST._student);
       save();
       closeLogin2();
       topBar2();
@@ -2550,50 +2733,49 @@ ${u ? "" : `<label class="fl"><span>Журнал сілтемесі (Apps Script
     if (f.matches("[data-land=student]")) {
       e.preventDefault();
       const nm = f.nm.value.trim().replace(/\s+/g, " ");
-      const cl = f.cl.value.trim();
-      if (!nm || !cl) return;
-      ST._student = { name: nm.slice(0, 60), cls: cl.slice(0, 10) };
-      ST._role = "student";
-      activateStudentProgress(ST._student);
-      save();
-      location.hash = "#p33";
-      route2();
+      const code = (f.class_code.value || "").trim().toUpperCase();
+      if (!nm || !code) return;
+      if (!sb) { alert("Сайттың Supabase баптауы толық емес."); return; }
+      const {data: clsRows, error: clsErr} = await sb.rpc("lookup_bioshesim_class", {p_code:code});
+      const clsRow = clsRows && clsRows[0];
+      if (clsErr || !clsRow) { alert("Сынып коды табылмады. Мұғалім берген кодты тексер."); return; }
+      ST._student = { name: nm.slice(0, 60), cls: clsRow.class_name, class_id: clsRow.id, class_code: code };
+      ST._role = "student"; activateStudent(ST._student); save(); location.hash = "#p33"; route2();
+      return;
+    }
+    if (f.matches("[data-teacher-register]")) {
+      e.preventDefault();
+      const msg = f.querySelector("[data-lmsg]");
+      if (!sb) { if (msg) msg.textContent = "Supabase баптауы толық емес."; return; }
+      const full_name = f.full_name.value.trim();
+      const school = f.school.value.trim();
+      const city = f.city.value.trim();
+      const email = f.email.value.trim();
+      const password = f.password.value;
+      if (!full_name || !email || password.length < 6) return;
+      if (msg) msg.textContent = "Тіркелу орындалуда…";
+      try {
+        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name, school, city }, emailRedirectTo: location.origin + location.pathname } });
+        if (error) throw error;
+        if (data.user && data.session) {
+          await ensureTeacherProfile(data.user);
+          ST._role = "teacher"; save(); location.hash = "#teacher"; await route2();
+        } else if (msg) {
+          msg.textContent = "Растау хаты email-ге жіберілді. Email-ді ашып, тіркелуді растаңыз. Содан кейін осы беттен кіріңіз.";
+        }
+      } catch (err) { if (msg) msg.textContent = err.message || "Тіркелу орындалмады."; }
       return;
     }
     if (f.matches("[data-land=teacher]")) {
       e.preventDefault();
       const msg = f.querySelector("[data-lmsg]");
-      if (f.url) {
-        const v = f.url.value.trim();
-        if (!/^https?:\/\//.test(v)) {
-          msg.textContent = "Журнал сілтемесін енгізіңіз (https://script.google.com/... деп басталады).";
-          return;
-        }
-        try {
-          localStorage.setItem("bioshesim-jurl", v);
-        } catch (_) {
-        }
-      }
-      const u = jurl2(), key = f.key.value;
-      if (!u) {
-        msg.textContent = "Журнал сілтемесі жоқ.";
-        return;
-      }
-      msg.textContent = "Тексерілуде…";
-      fetchJournal2(u, key).then((d) => {
-        if (!d || !d.ok) {
-          msg.textContent = "Құпия код қате.";
-          return;
-        }
-        TROWS = d.rows || [];
-        setTKey2(key);
-        ST._role = "teacher";
-        save();
-        location.hash = "#teacher";
-        route2();
-      }).catch(() => {
-        msg.textContent = NETERR;
-      });
+      if (!sb) { msg.textContent = "Supabase баптауы толық емес: URL және Publishable key енгізу керек."; return; }
+      msg.textContent = "Кіру тексерілуде…";
+      sb.auth.signInWithPassword({email:f.email.value.trim(),password:f.password.value}).then(async ({data,error})=>{
+        if(error) throw error;
+        await ensureTeacherProfile(data.user);
+        ST._role="teacher"; save(); location.hash="#teacher"; await route2();
+      }).catch(err=>{msg.textContent = err.message || "Кіру орындалмады.";});
     }
   });
   document.addEventListener("click", (e) => {
@@ -2606,6 +2788,7 @@ ${u ? "" : `<label class="fl"><span>Журнал сілтемесі (Apps Script
       afterLogin = null;
     }
     if (a === "logout") {
+      if(sb) sb.auth.signOut();
       ST._role = "";
       setTKey2("");
       TROWS = [];
@@ -2614,6 +2797,19 @@ ${u ? "" : `<label class="fl"><span>Журнал сілтемесі (Apps Script
       route2();
     }
     if (a === "trefresh") teacherLoad2();
+    if (a === "teacher-signup") teacherSignup();
+    if (a === "teacher-back") { location.hash = ""; route2(); }
+    if (a === "class-create") (async()=>{
+      const input=document.getElementById("newClassName"), msg=document.getElementById("tMsg");
+      const name=(input?.value||"").trim(); if(!name){if(msg)msg.textContent="Сынып атауын енгізіңіз.";return;}
+      const {data:{user}}=await sb.auth.getUser(); if(!user){if(msg)msg.textContent="Қайта кіріңіз.";return;}
+      const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const bytes=new Uint8Array(8); crypto.getRandomValues(bytes);
+      const code="BIO-"+Array.from(bytes,b=>alphabet[b%alphabet.length]).join("");
+      const {error}=await sb.from("classes").insert({teacher_id:user.id,class_name:name,class_code:code});
+      if(error){if(msg)msg.textContent=error.message;return;}
+      if(msg)msg.textContent="Сынып ашылды."; input.value=""; refreshClassList();
+    })();
     if (a === "tsave") {
       const v = document.getElementById("tUrl").value.trim();
       const m = document.getElementById("tMsg");
@@ -2676,3 +2872,4 @@ ${u ? "" : `<label class="fl"><span>Журнал сілтемесі (Apps Script
 
 </script>
 </body>
+</html>
